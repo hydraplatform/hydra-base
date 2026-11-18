@@ -849,3 +849,54 @@ class TestiUtilities:
     ])
     def test_flatten_dict(self, client, test_input, expected):
         assert flatten_dict(test_input) == expected
+
+
+class TestSearchDatasets:
+
+    def test_hidden_datasets_are_only_visible_to_those_with_access(self, client, network_with_data):
+        """
+            A hidden dataset must only be returned to its owner and to the users
+            it has been shared with, not to every user.
+        """
+        client.share_network(network_with_data.id, ["UserB", "UserC"], 'Y', 'N')
+        data_to_hide = network_with_data.scenarios[0].resourcescenarios[-1].dataset.id
+        client.hide_dataset(data_to_hide, ["UserB"], 'Y', 'Y', 'Y')
+
+        root_user_id = client.user_id
+        try:
+            found = client.search_datasets(dataset_id=data_to_hide)
+            assert data_to_hide in [d.id for d in found]
+
+            client.user_id = pytest.user_b.id
+            found = client.search_datasets(dataset_id=data_to_hide)
+            assert data_to_hide in [d.id for d in found]
+
+            client.user_id = pytest.user_c.id
+            found = client.search_datasets(dataset_id=data_to_hide)
+            assert data_to_hide not in [d.id for d in found]
+            #and it must not leak through an unfiltered search either
+            found = client.search_datasets()
+            assert data_to_hide not in [d.id for d in found]
+        finally:
+            client.user_id = root_user_id
+
+    def test_search_including_metadata(self, client, network_with_data):
+        """ Asking for metadata must not fail, and every result carries a metadata dict. """
+        found = client.search_datasets(inc_metadata='Y', page_size=20)
+        assert len(found) > 0
+        for d in found:
+            assert isinstance(d.metadata, dict)
+
+    def test_search_by_attribute_and_type_together(self, client, network_with_data):
+        """ Two filters that both need the resource scenario table must be usable together. """
+        node = network_with_data.nodes[0]
+        attr_id = node.attributes[0].attr_id
+        type_id = node.types[0].id
+        found = client.search_datasets(attr_id=attr_id, type_id=type_id,
+                                       scenario_id=network_with_data.scenarios[0].id)
+        assert isinstance(found, list)
+
+    def test_search_by_name_and_page_size_default(self, client, network_with_data):
+        dataset = network_with_data.scenarios[0].resourcescenarios[0].dataset
+        found = client.search_datasets(dataset_name=dataset.name, page_size=None)
+        assert dataset.id in [d.id for d in found]
