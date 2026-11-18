@@ -22,8 +22,10 @@ from ..exceptions import HydraError
 from ..import config
 import base64
 import logging
+from ..api.registry import expose
 log = logging.getLogger(__name__)
 
+@expose
 def add_image(name, file,**kwargs):
     path = config.get('filesys', 'img_src')
     try:
@@ -66,6 +68,7 @@ def add_image(name, file,**kwargs):
 
     return True
 
+@expose
 def get_image(name,**kwargs):
     path = config.get('filesys', 'img_src')
 
@@ -86,6 +89,7 @@ def get_image(name,**kwargs):
 
     return imageFile
 
+@expose
 def remove_image(name,**kwargs):
     path = config.get('filesys', 'img_src')
 
@@ -98,6 +102,7 @@ def remove_image(name,**kwargs):
     return True
 
 
+@expose
 def add_file(resource_type, resource_id, name, file,**kwargs):
     path = config.get('filesys', 'file_src')
     path = os.path.join(path, resource_type)
@@ -147,6 +152,7 @@ def add_file(resource_type, resource_id, name, file,**kwargs):
 
     return True
 
+@expose
 def get_file(resource_type, resource_id, name,**kwargs):
     path = config.get('filesys', 'file_src')
 
@@ -169,6 +175,7 @@ def get_file(resource_type, resource_id, name,**kwargs):
 
     return file_to_send
 
+@expose
 def remove_file(resource_type, resource_id, name,**kwargs):
     path = config.get('filesys', 'file_src')
 

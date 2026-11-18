@@ -36,6 +36,7 @@ from ..util.permissions import required_perms
 
 import numpy
 import logging
+from ..api.registry import expose
 log = logging.getLogger(__name__)
 
 
@@ -58,6 +59,7 @@ def exists_dimension(dimension_name,**kwargs):
         # The dimension does not exist
         raise False
 
+@expose
 def is_global_dimension(dimension_id,**kwargs):
     """
         Returns True if the dimension is Global, False is it is assigned to a project
@@ -87,6 +89,7 @@ def _parse_unit(measure_or_unit_abbreviation):
         # The measure just contains the unit_abbreviation
         return measure_or_unit_abbreviation, 1.0
 
+@expose
 def is_global_unit(unit_id,**kwargs):
     """
         Returns True if the Unit is Global, False is it is assigned to a project
@@ -160,6 +163,7 @@ def convert(values, source_measure_or_unit_abbreviation, target_measure_or_unit_
 | DIMENSION FUNCTIONS - GET |
 +---------------------------+
 """
+@expose
 def get_empty_dimension(**kwargs):
     """
         Returns a dimension object initialized with empty values
@@ -174,6 +178,7 @@ def get_empty_dimension(**kwargs):
 
 
 
+@expose
 def get_dimension(dimension_id, do_accept_dimension_id_none=False,**kwargs):
     """
         Given a dimension id returns all its data
@@ -194,6 +199,7 @@ def get_dimension(dimension_id, do_accept_dimension_id_none=False,**kwargs):
         raise ResourceNotFoundError("Dimension %s not found"%(dimension_id))
 
 
+@expose
 def get_dimensions(**kwargs):
     """
         Returns a list of objects describing all the dimensions with all the units.
@@ -207,6 +213,7 @@ def get_dimensions(**kwargs):
     return return_list
 
 
+@expose
 def get_dimension_by_name(dimension_name,**kwargs):
     """
         Given a dimension name returns all its data. Used in convert functions
@@ -230,6 +237,7 @@ def get_dimension_by_name(dimension_name,**kwargs):
 """
 
 
+@expose
 def get_unit(unit_id, **kwargs):
     """
         Returns a single unit
@@ -241,6 +249,7 @@ def get_unit(unit_id, **kwargs):
         # The dimension does not exist
         raise ResourceNotFoundError("Unit %s not found"%(unit_id))
 
+@expose
 def get_units(**kwargs):
     """
         Returns all the units
@@ -253,6 +262,7 @@ def get_units(**kwargs):
 
     return units
 
+@expose
 def get_dimension_by_unit_measure_or_abbreviation(measure_or_unit_abbreviation,**kwargs):
     """
         Return the physical dimension a given unit abbreviation of a measure, or the measure itself, refers to.
@@ -271,6 +281,7 @@ def get_dimension_by_unit_measure_or_abbreviation(measure_or_unit_abbreviation,*
         dimension = db.DBSession.query(Dimension).filter(Dimension.id==units[0].dimension_id).one()
         return dimension
 
+@expose
 def get_dimension_by_unit_id(unit_id, do_accept_unit_id_none=False, **kwargs):
     """
         Return the physical dimension a given unit id refers to.
@@ -308,6 +319,7 @@ def get_unit_by_abbreviation(unit_abbreviation, **kwargs):
 +---------------------------------------+
 """
 
+@expose
 @required_perms("add_dimension")
 def add_dimension(dimension,**kwargs):
     """
@@ -341,6 +353,7 @@ def add_dimension(dimension,**kwargs):
 
     return JSONObject(db_dimension)
 
+@expose
 @required_perms("update_dimension")
 def update_dimension(dimension,**kwargs):
     """
@@ -365,6 +378,7 @@ def update_dimension(dimension,**kwargs):
     db.DBSession.flush()
     return JSONObject(db_dimension)
 
+@expose
 @required_perms("delete_dimension")
 def delete_dimension(dimension_id,**kwargs):
     """
@@ -399,6 +413,7 @@ def bulk_add_dimensions(dimension_list, **kwargs):
 +----------------------------------+
 """
 
+@expose
 @required_perms("add_unit")
 def add_unit(unit,**kwargs):
     """
@@ -465,6 +480,7 @@ def bulk_add_units(unit_list, **kwargs):
 
 
 
+@expose
 @required_perms("delete_unit")
 def delete_unit(unit_id, **kwargs):
     """
@@ -482,6 +498,7 @@ def delete_unit(unit_id, **kwargs):
         raise ResourceNotFoundError("Unit (ID=%s) does not exist"%(unit_id))
 
 
+@expose
 @required_perms("update_unit")
 def update_unit(unit, **kwargs):
     """

@@ -56,6 +56,7 @@ from ..util.permissions import required_perms, required_role
 from . import units
 from .objects import JSONObject
 from .cache import cache
+from ..api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -111,6 +112,7 @@ def _get_resource_id(ra):
     elif ref_key == 'PROJECT':
         return ra.project_id
 
+@expose
 def get_attribute_by_id(attr_id, **kwargs):
     """
         Get a specific attribute by its ID.
@@ -122,6 +124,7 @@ def get_attribute_by_id(attr_id, **kwargs):
 
     return attr_i
 
+@expose
 def get_attributes_by_id(attr_ids, **kwargs):
     """
         Get a list of specific attributes by their IDs.
@@ -132,6 +135,7 @@ def get_attributes_by_id(attr_ids, **kwargs):
     attributes = db.DBSession.query(Attr).filter(Attr.id.in_(attr_ids)).all()
     return [JSONObject(a) for a in attributes]
 
+@expose
 def get_template_attributes(template_id, **kwargs):
     """
         Get all attributes linked to a template via template types.
@@ -500,6 +504,7 @@ def add_attribute(attr, check_existing=True, **kwargs):
 
     return JSONObject(attr_i)
 
+@expose
 @required_perms('edit_attribute')
 def update_attribute(attr, **kwargs):
     """
@@ -550,6 +555,7 @@ def update_attribute(attr, **kwargs):
     return JSONObject(attr_i)
 
 
+@expose
 def delete_attribute(attr_id, **kwargs):
     try:
         attribute = db.DBSession.query(Attr).filter(Attr.id == attr_id).one()
@@ -604,6 +610,7 @@ def _get_projects_referenced_by_project_id(project_id, **kwargs):
     return parent_project_ids
 
 
+@expose
 def add_attributes(attrs, **kwargs):
     """
     Add a list of generic attributes, which can then be used in creating
@@ -849,6 +856,7 @@ def _get_templatetype(type_id):
     except NoResultFound:
         raise ResourceNotFoundError("Template Type with ID %s not found"%(type_id,))
 
+@expose
 def update_resource_attribute(resource_attr_id, is_var, **kwargs):
     """
         Deletes a resource attribute and all associated data.
@@ -865,6 +873,7 @@ def update_resource_attribute(resource_attr_id, is_var, **kwargs):
 
     return 'OK'
 
+@expose
 def delete_resource_attribute(resource_attr_id, **kwargs):
     """
         Deletes a resource attribute and all associated data.
@@ -883,6 +892,7 @@ def delete_resource_attribute(resource_attr_id, **kwargs):
         cache.delete(f'network_resource_attributes_{network.id}')
     return 'OK'
 
+@expose
 def add_resource_attributes(resource_attributes, **kwargs):
     """
     Adds a list of resource_attributes to the specified resource.
@@ -1054,6 +1064,7 @@ def add_resource_attribute(resource_type, resource_id, attr_id, is_var, error_on
 
     return new_ra
 
+@expose
 def add_resource_attrs_from_type(type_id, resource_type, resource_id, **kwargs):
     """
         adds all the attributes defined by a type to a node.
@@ -1178,6 +1189,7 @@ def get_all_network_resourceattributes(network_id, template_id=None, return_orm=
     return network_attributes
 
 
+@expose
 def get_all_network_attributes(network_id, template_id=None, **kwargs):
     """
         Get all the attributes for all the nodes, links and groups in the network
@@ -1356,6 +1368,7 @@ def get_all_resource_attributes(ref_key, network_id, template_id=None, **kwargs)
 
     return result_objects
 
+@expose
 def get_resource_attributes(ref_key, ref_id, type_id=None, **kwargs):
     """
         Get all the resource attributes for a given resource.
@@ -1386,6 +1399,7 @@ def get_resource_attributes(ref_key, ref_id, type_id=None, **kwargs):
 
     return resource_attrs
 
+@expose
 def check_attr_dimension(attr_id, **kwargs):
     """
         Check that the dimension of the resource attribute data is consistent
@@ -1441,6 +1455,7 @@ def get_resource_attribute(resource_attr_id, **kwargs):
 
     return resource_attr
 
+@expose
 def set_attribute_mapping(resource_attr_a, resource_attr_b, **kwargs):
     """
         Define one resource attribute from one network as being the same as
@@ -1463,6 +1478,7 @@ def set_attribute_mapping(resource_attr_a, resource_attr_b, **kwargs):
 
     return mapping
 
+@expose
 def delete_attribute_mapping(resource_attr_a, resource_attr_b, **kwargs):
     """
         Define one resource attribute from one network as being the same as
@@ -1483,6 +1499,7 @@ def delete_attribute_mapping(resource_attr_a, resource_attr_b, **kwargs):
 
     return 'OK'
 
+@expose
 def delete_mappings_in_network(network_id, network_2_id=None, **kwargs):
     """
         Delete all the resource attribute mappings in a network. If another network
@@ -1505,6 +1522,7 @@ def delete_mappings_in_network(network_id, network_2_id=None, **kwargs):
 
     return 'OK'
 
+@expose
 def get_mappings_in_network(network_id, network_2_id=None, **kwargs):
     """
         Get all the resource attribute mappings in a network. If another network
@@ -1517,6 +1535,7 @@ def get_mappings_in_network(network_id, network_2_id=None, **kwargs):
 
     return qry.all()
 
+@expose
 def get_node_mappings(node_id, node_2_id=None, **kwargs):
     """
         Get all the resource attribute mappings in a network. If another network
@@ -1597,6 +1616,7 @@ def get_network_mappings(network_id, network_2_id=None, **kwargs):
 
     return qry.all()
 
+@expose
 def check_attribute_mapping_exists(resource_attr_id_source, resource_attr_id_target, **kwargs):
     """
         Check whether an attribute mapping exists between a source and target resource attribute.
@@ -1612,6 +1632,7 @@ def check_attribute_mapping_exists(resource_attr_id_source, resource_attr_id_tar
         return 'N'
 
 
+@expose
 def get_attribute_group(group_id, **kwargs):
     """
         Get a specific attribute group
@@ -1629,6 +1650,7 @@ def get_attribute_group(group_id, **kwargs):
     return group_i
 
 
+@expose
 def add_attribute_group(attributegroup, **kwargs):
     """
         Add a new attribute group.
@@ -1673,6 +1695,7 @@ def add_attribute_group(attributegroup, **kwargs):
 
     return group_i
 
+@expose
 def update_attribute_group(attributegroup, **kwargs):
     """
         Add a new attribute group.
@@ -1716,6 +1739,7 @@ def update_attribute_group(attributegroup, **kwargs):
 
     return group_i
 
+@expose
 def delete_attribute_group(group_id, **kwargs):
     """
         Delete an attribute group.
@@ -1739,6 +1763,7 @@ def delete_attribute_group(group_id, **kwargs):
 
     return 'OK'
 
+@expose
 def get_network_attributegroup_items(network_id, **kwargs):
     """
         Get all the group items in a network
@@ -1756,6 +1781,7 @@ def get_network_attributegroup_items(network_id, **kwargs):
 
     return group_items_i
 
+@expose
 def get_group_attributegroup_items(network_id, group_id, **kwargs):
     """
         Get all the items in a specified group, within a network
@@ -1773,6 +1799,7 @@ def get_group_attributegroup_items(network_id, group_id, **kwargs):
     return group_items_i
 
 
+@expose
 def get_attribute_item_groups(network_id, attr_id, **kwargs):
     """
         Get all the group items in a network with a given attribute_id
@@ -1801,6 +1828,7 @@ def _get_attributegroupitems(network_id):
     existing_agis = db.DBSession.query(AttrGroupItem).filter(AttrGroupItem.network_id==network_id).all()
     return existing_agis
 
+@expose
 def add_attribute_group_items(attributegroupitems, **kwargs):
 
     """
@@ -1911,6 +1939,7 @@ def add_attribute_group_items(attributegroupitems, **kwargs):
 
     return new_agis_i
 
+@expose
 def delete_attribute_group_items(attributegroupitems, **kwargs):
 
     """
@@ -1959,6 +1988,7 @@ def delete_attribute_group_items(attributegroupitems, **kwargs):
 
     return 'OK'
 
+@expose
 @required_role('admin')
 def delete_all_duplicate_attributes(**kwargs):
     """

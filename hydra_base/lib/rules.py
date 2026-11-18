@@ -25,6 +25,7 @@ from .. import db
 from ..exceptions import HydraError, ResourceNotFoundError
 
 from ..util.permissions import required_perms
+from ..api.registry import expose
 
 LOG = logging.getLogger(__name__)
 
@@ -176,6 +177,7 @@ def get_resource_rules(ref_key, ref_id, summary=True, **kwargs):
     return rules
 
 
+@expose
 @required_perms("get_rules")
 def get_rules_of_type(typecode, scenario_id=None, **kwargs):
     """
@@ -203,6 +205,7 @@ def get_rules_of_type(typecode, scenario_id=None, **kwargs):
 
     return rules
 
+@expose
 @required_perms("get_rules")
 def get_rule(rule_id, **kwargs):
     """
@@ -260,6 +263,7 @@ def add_rule(rule, **kwargs):
 
     return rule_i
 
+@expose
 @required_perms("update_rules")
 def update_rule(rule, **kwargs):
     """
@@ -296,6 +300,7 @@ def update_rule(rule, **kwargs):
 
     return rule_i
 
+@expose
 @required_perms("update_rules")
 def set_rule_type(rule_id, typecode, **kwargs):
     """
@@ -400,6 +405,7 @@ def clone_rule(rule_id, target_ref_key=None, target_ref_id=None, **kwargs):
 
     return cloned_rule
 
+@expose
 @required_perms("update_rules")
 def delete_rule(rule_id, **kwargs):
     """
@@ -417,6 +423,7 @@ def delete_rule(rule_id, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_perms("update_rules")
 def activate_rule(rule_id, **kwargs):
     """
@@ -434,6 +441,7 @@ def activate_rule(rule_id, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_perms("delete_rules")
 def purge_rule(rule_id, **kwargs):
     """
@@ -450,6 +458,7 @@ def purge_rule(rule_id, **kwargs):
     db.DBSession.delete(rule_i)
     db.DBSession.flush()
 
+@expose
 @required_perms("update_rules")
 def add_rule_type_definition(ruletypedefinition, **kwargs):
     """
@@ -480,6 +489,7 @@ def add_rule_type_definition(ruletypedefinition, **kwargs):
     else:
         return existing_rtd
 
+@expose
 @required_perms("get_rules")
 def get_rule_type_definitions(**kwargs):
     """
@@ -493,6 +503,7 @@ def get_rule_type_definitions(**kwargs):
 
     return all_rule_type_definitions_i
 
+@expose
 @required_perms("get_rules")
 def get_rule_type_definition(typecode, **kwargs):
     """
@@ -512,6 +523,7 @@ def get_rule_type_definition(typecode, **kwargs):
 
     return rule_type_definition_i
 
+@expose
 @required_perms("update_rules")
 def purge_rule_type_definition(typecode, **kwargs):
     """

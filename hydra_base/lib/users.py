@@ -29,6 +29,7 @@ from ..util.permissions import required_perms
 
 import bcrypt
 import logging
+from ..api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -63,6 +64,7 @@ def _get_perm(perm_id,**kwargs):
 
     return perm_i
 
+@expose
 @required_perms("get_user")
 def get_username(uid,**kwargs):
     """
@@ -93,6 +95,7 @@ def get_users_like(username,**kwargs):
     rs = db.DBSession.query(User.username, User.id).filter(User.username.like(checkname)).all()
     return [JSONObject({'username': r.username, 'id': r.id}) for r in rs]
 
+@expose
 @required_perms("add_user")
 def add_user(user, **kwargs):
     """
@@ -117,6 +120,7 @@ def add_user(user, **kwargs):
 
     return u
 
+@expose
 @required_perms("edit_user")
 def update_user_display_name(user, **kwargs):
     """
@@ -191,6 +195,7 @@ def delete_user(deleted_user_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("get_user")
 def get_failed_login_count(username, **kwargs):
     try:
@@ -221,6 +226,7 @@ def get_max_login_attempts(*args, **kwargs):
     return max_login_attempts
 
 
+@expose
 @required_perms("get_user")
 def get_remaining_login_attempts(username, **kwargs):
     """
@@ -298,6 +304,7 @@ def reset_failed_logins(username, flush=True, **kwargs):
         db.DBSession.flush()
 
 
+@expose
 @required_perms("add_role")
 def add_role(role,**kwargs):
     """
@@ -309,6 +316,7 @@ def add_role(role,**kwargs):
 
     return role_i
 
+@expose
 @required_perms("edit_role")
 def delete_role(role_id,**kwargs):
     """
@@ -322,6 +330,7 @@ def delete_role(role_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("add_perm")
 def add_perm(perm,**kwargs):
     """
@@ -333,6 +342,7 @@ def add_perm(perm,**kwargs):
 
     return perm_i
 
+@expose
 @required_perms("edit_perm")
 def delete_perm(perm_id,**kwargs):
     """
@@ -348,6 +358,7 @@ def delete_perm(perm_id,**kwargs):
     return 'OK'
 
 
+@expose
 @required_perms("edit_user")
 def set_user_role(new_user_id, role_id, **kwargs):
     """
@@ -367,6 +378,7 @@ def set_user_role(new_user_id, role_id, **kwargs):
 
     return role_i
 
+@expose
 @required_perms("edit_user")
 def delete_user_role(deleted_user_id, role_id,**kwargs):
     """
@@ -382,6 +394,7 @@ def delete_user_role(deleted_user_id, role_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("edit_role")
 def set_role_perm(role_id, perm_id,**kwargs):
     """
@@ -399,6 +412,7 @@ def set_role_perm(role_id, perm_id,**kwargs):
     return role_i
 
 
+@expose
 @required_perms("edit_role")
 def delete_role_perm(role_id, perm_id,**kwargs):
     """
@@ -415,6 +429,7 @@ def delete_role_perm(role_id, perm_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("edit_role")
 def update_role(role,**kwargs):
     """
@@ -448,6 +463,7 @@ def update_role(role,**kwargs):
     return role_i
 
 
+@expose
 def get_all_users(**kwargs):
     """
         Get the username & ID of all users.
@@ -503,6 +519,7 @@ def get_all_users(**kwargs):
 
     return basic_user_data
 
+@expose
 def get_all_perms(**kwargs):
     """
         Get all permissions
@@ -510,6 +527,7 @@ def get_all_perms(**kwargs):
     rs = db.DBSession.query(Perm).all()
     return rs
 
+@expose
 def get_all_roles(**kwargs):
     """
         Get all roles
@@ -517,6 +535,7 @@ def get_all_roles(**kwargs):
     rs = db.DBSession.query(Role).all()
     return rs
 
+@expose
 def get_role(role_id,**kwargs):
     """
         Get a role by its ID.
@@ -557,6 +576,7 @@ def get_user_permissions(uid, **kwargs):
     except:
         raise HydraError("Permissions not found for user (user_id={})".format(uid))
 
+@expose
 @required_perms("get_role")
 def get_role_by_code(role_code,**kwargs):
     """
@@ -569,6 +589,7 @@ def get_role_by_code(role_code,**kwargs):
         raise ResourceNotFoundError("Role not found (role_code={})".format(role_code))
 
 
+@expose
 @required_perms("get_perm")
 def get_perm(perm_id,**kwargs):
     """
@@ -581,6 +602,7 @@ def get_perm(perm_id,**kwargs):
     except NoResultFound:
         raise ResourceNotFoundError("Permission not found (perm_id={})".format(perm_id))
 
+@expose
 @required_perms("get_perm")
 def get_perm_by_code(perm_code,**kwargs):
     """

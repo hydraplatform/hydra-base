@@ -21,6 +21,7 @@ from ..db.model import Note
 from .. import db
 from ..exceptions import HydraError, ResourceNotFoundError
 from sqlalchemy.orm.exc import NoResultFound
+from ..api.registry import expose
 
 def _get_note(note_id):
     try:
@@ -54,6 +55,7 @@ def get_notes(ref_key, ref_id, **kwargs):
 
     return note_rs
 
+@expose
 def get_note(note_id, **kwargs):
     """
     Get a note by ID
@@ -79,6 +81,7 @@ def add_note(note, **kwargs):
 
     return note_i
 
+@expose
 def update_note(note, **kwargs):
     """
     Update a note
@@ -96,6 +99,7 @@ def update_note(note, **kwargs):
 
     return note_i
 
+@expose
 def purge_note(note_id, **kwargs):
     """
     Remove a note from the DB permenantly

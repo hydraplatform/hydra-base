@@ -47,6 +47,7 @@ from copy import deepcopy
 from .network import get_resource
 
 from .objects import JSONObject, Dataset as JSONDataset
+from ..api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -75,6 +76,7 @@ def _get_scenario(scenario_id, user_id, check_write=False, check_can_edit=False)
     except NoResultFound:
         raise ResourceNotFoundError(f"Scenario {scenario_id} does not exist.")
 
+@expose
 @required_perms("edit_data")
 def set_rs_dataset(resource_attr_id, scenario_id, dataset_id, **kwargs):
     rs = db.DBSession.query(ResourceScenario).filter(
@@ -468,6 +470,7 @@ def update_scenario(scenario, update_data=True, update_groups=True, flush=True, 
 
     return scen
 
+@expose
 @required_perms("edit_network")
 def set_scenario_status(scenario_id, status, **kwargs):
     """
@@ -482,6 +485,7 @@ def set_scenario_status(scenario_id, status, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 @required_perms("edit_network")
 def purge_scenario(scenario_id, **kwargs):
     """
@@ -550,6 +554,7 @@ def create_child_scenario(parent_scenario_id, child_name, **kwargs):
 
     return child_scenario_j
 
+@expose
 @required_perms("edit_network")
 def clone_scenario(scenario_id, retain_results=False, scenario_name=None, **kwargs):
     """
@@ -862,6 +867,7 @@ def compare_scenarios(scenario_id_1, scenario_id_2, allow_different_networks=Fal
 
     return scenariodiff
 
+@expose
 @required_perms("get_data")
 def get_resource_scenario(resource_attr_id, scenario_id, get_parent_data=False, **kwargs):
     """
@@ -909,6 +915,7 @@ def get_resourceattr_data(resource_attr_ids, scenario_id, get_parent_data=False,
 
     return resource_scenario_dict
 
+@expose
 @required_perms("edit_network")
 def lock_scenario(scenario_id, **kwargs):
     """
@@ -928,6 +935,7 @@ def lock_scenario(scenario_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 @required_perms("edit_network")
 def unlock_scenario(scenario_id, **kwargs):
     """
@@ -946,6 +954,7 @@ def unlock_scenario(scenario_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 @required_perms("get_data")
 def get_dataset_scenarios(dataset_id, **kwargs):
 
@@ -996,6 +1005,7 @@ class _BulkAssignContext:
         self.collisions_avoided = 0
 
 
+@expose
 @required_perms("edit_data", "edit_network")
 def bulk_update_resourcedata(scenario_ids, resource_scenarios, **kwargs):
     """
@@ -1115,6 +1125,7 @@ def bulk_update_resourcedata(scenario_ids, resource_scenarios, **kwargs):
 
     return res
 
+@expose
 @required_perms("edit_data", "edit_network")
 def update_resourcedata(scenario_id, resource_scenarios, **kwargs):
     """
@@ -1171,6 +1182,7 @@ def delete_scenario_results(scenario_id, **kwargs):
 
     log.info("%s resource scenarios deleted", len(results_rs))
 
+@expose
 @required_perms("edit_data", "edit_network")
 def delete_resource_scenario(scenario_id, resource_attr_id, quiet=False, **kwargs):
     """
@@ -1182,6 +1194,7 @@ def delete_resource_scenario(scenario_id, resource_attr_id, quiet=False, **kwarg
 
     _delete_resourcescenario(scenario_id, resource_attr_id, suppress_error=quiet)
 
+@expose
 @required_perms("edit_data", "edit_network")
 def delete_resource_scenarios(scenario_id, resource_attr_ids, quiet=False, **kwargs):
     """
@@ -1436,6 +1449,7 @@ def assign_value(rs, data_type, val,
 
     return rs
 
+@expose
 @required_perms("edit_data", "edit_network")
 def add_data_to_attribute(scenario_id, resource_attr_id, dataset,**kwargs):
     """
@@ -1475,6 +1489,7 @@ def add_data_to_attribute(scenario_id, resource_attr_id, dataset,**kwargs):
 
     return new_rscen_i
 
+@expose
 @required_perms("get_data", "get_network")
 def get_scenario_data(scenario_id, get_parent_data=False, **kwargs):
     """
@@ -1702,6 +1717,7 @@ def get_resource_data(ref_key,
 
     return requested_rs
 
+@expose
 @required_perms("get_data", "get_network")
 def get_attribute_datasets(attr_id, scenario_id, get_parent_data=False, **kwargs):
     """
@@ -1733,6 +1749,7 @@ def get_attribute_datasets(attr_id, scenario_id, get_parent_data=False, **kwargs
 
     return json_rs
 
+@expose
 @required_perms("get_data", "get_network")
 def get_resourcegroupitems(group_id, scenario_id, get_parent_items=False, **kwargs):
 
@@ -1836,6 +1853,7 @@ def _add_resourcegroupitem(group_item, scenario_id):
 
     return group_item_i
 
+@expose
 @required_perms("edit_data", "edit_network")
 def update_value_from_mapping(source_resource_attr_id, target_resource_attr_id, source_scenario_id, target_scenario_id, **kwargs):
     """

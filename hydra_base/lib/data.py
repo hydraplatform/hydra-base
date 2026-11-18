@@ -47,6 +47,7 @@ from hydra_base.lib.storage import (
     MongoStorageAdapter,
     HdfStorageAdapter
 )
+from ..api.registry import expose
 
 
 global FORMAT
@@ -60,6 +61,7 @@ NS = "soap_server.hydra_complexmodels"
 
 log = logging.getLogger(__name__)
 
+@expose
 def get_dataset(dataset_id,**kwargs):
     """
         Get a single dataset, by ID
@@ -105,6 +107,7 @@ def get_dataset(dataset_id,**kwargs):
 
     return dataset
 
+@expose
 def clone_dataset(dataset_id,**kwargs):
     """
         Get a single dataset, by ID
@@ -159,6 +162,7 @@ def clone_dataset(dataset_id,**kwargs):
 
     return cloned_dataset
 
+@expose
 def get_datasets(dataset_ids,**kwargs):
     """
         Get a single dataset, by ID
@@ -710,6 +714,7 @@ def _process_incoming_data(data, user_id=None, source=None):
     return datasets
 
 
+@expose
 def get_metadata(dataset_ids, **kwargs):
     return _get_metadata(dataset_ids)
 
@@ -805,6 +810,7 @@ def _get_datasets(dataset_ids):
 
     return dataset_dict
 
+@expose
 def get_all_dataset_collections(**kwargs):
     all_collections = db.DBSession.query(DatasetCollection).all()
 
@@ -832,6 +838,7 @@ def _get_collection_item(collection_id, dataset_id):
                    DatasetCollectionItem.dataset_id==dataset_id).first()
     return collection_item
 
+@expose
 def add_dataset_to_collection(dataset_id, collection_id, **kwargs):
     """
         Add a single dataset to a dataset collection.
@@ -852,6 +859,7 @@ def add_dataset_to_collection(dataset_id, collection_id, **kwargs):
     return 'OK'
 
 
+@expose
 def add_datasets_to_collection(dataset_ids, collection_id, **kwargs):
     """
         Add multiple datasets to a dataset collection.
@@ -872,6 +880,7 @@ def add_datasets_to_collection(dataset_ids, collection_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 def remove_dataset_from_collection(dataset_id, collection_id, **kwargs):
     """
         Add a single dataset to a dataset collection.
@@ -890,6 +899,7 @@ def remove_dataset_from_collection(dataset_id, collection_id, **kwargs):
     return 'OK'
 
 
+@expose
 def check_dataset_in_collection(dataset_id, collection_id, **kwargs):
     """
         Check whether a dataset is contained inside a collection
@@ -907,6 +917,7 @@ def check_dataset_in_collection(dataset_id, collection_id, **kwargs):
 
 
 
+@expose
 def get_dataset_collection(collection_id,**kwargs):
     try:
         collection = db.DBSession.query(DatasetCollection).filter(DatasetCollection.id==collection_id).one()
@@ -916,6 +927,7 @@ def get_dataset_collection(collection_id,**kwargs):
     collection.items
     return collection
 
+@expose
 def get_dataset_collection_by_name(collection_name,**kwargs):
     try:
         collection = db.DBSession.query(DatasetCollection).filter(DatasetCollection.name==collection_name).one()
@@ -925,6 +937,7 @@ def get_dataset_collection_by_name(collection_name,**kwargs):
     collection.items
     return collection
 
+@expose
 def add_dataset_collection(collection,**kwargs):
 
     coln_i = DatasetCollection(name=collection.name)
@@ -936,6 +949,7 @@ def add_dataset_collection(collection,**kwargs):
     db.DBSession.flush()
     return coln_i
 
+@expose
 def delete_dataset_collection(collection_id,**kwargs):
 
     try:
@@ -946,6 +960,7 @@ def delete_dataset_collection(collection_id,**kwargs):
     db.DBSession.delete(collection)
     db.DBSession.flush()
 
+@expose
 def get_collections_like_name(collection_name,**kwargs):
     """
         Get all the datasets from the collection with the specified name
@@ -959,6 +974,7 @@ def get_collections_like_name(collection_name,**kwargs):
     [collection.items for collection in collections]
     return collections
 
+@expose
 def get_collection_datasets(collection_id,**kwargs):
     """
         Get all the datasets from the collection with the specified name
@@ -968,6 +984,7 @@ def get_collection_datasets(collection_id,**kwargs):
                                         DatasetCollection.id==collection_id).all()
     return collection_datasets
 
+@expose
 def get_val_at_time(dataset_id, timestamps,**kwargs):
     """
     Given a timestamp (or list of timestamps) and some timeseries data,
@@ -992,6 +1009,7 @@ def get_val_at_time(dataset_id, timestamps,**kwargs):
 
     return dataset
 
+@expose
 def get_multiple_vals_at_time(dataset_ids, timestamps,**kwargs):
     """
     Given a timestamp (or list of timestamps) and a list of timeseries datasets,
@@ -1016,6 +1034,7 @@ def get_multiple_vals_at_time(dataset_ids, timestamps,**kwargs):
 
     return return_vals
 
+@expose
 def get_vals_between_times(dataset_id, start_time, end_time, timestep, increment, **kwargs):
     """
         Retrive data between two specified times within a timeseries. The times
@@ -1077,6 +1096,7 @@ def get_vals_between_times(dataset_id, start_time, end_time, timestep, increment
 
     return dataset
 
+@expose
 def delete_dataset(dataset_id,**kwargs):
     """
         Removes a piece of data from the DB.
