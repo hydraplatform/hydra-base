@@ -63,6 +63,16 @@ def get_note(note_id, **kwargs):
     note = _get_note(note_id)
     return note
 
+@expose
+def add_resource_note(ref_key, ref_id, note, **kwargs):
+    """
+        Add a note to a resource, identified by ref_key (NETWORK, NODE, LINK,
+        GROUP, SCENARIO or PROJECT) and ref_id.
+    """
+    note.ref_key = ref_key
+    note.ref_id = ref_id
+    return add_note(note, **kwargs)
+
 def add_note(note, **kwargs):
     """
     Add a new note

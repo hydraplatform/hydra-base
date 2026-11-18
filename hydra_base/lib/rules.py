@@ -45,6 +45,7 @@ def _get_rule(rule_id, user_id, check_write=False):
 
     return rule_i
 
+@expose(legacy_ignored=('scenario_id',))
 @required_perms("get_network", "get_rules")
 def get_network_rules(network_id, summary=True, **kwargs):
     """
@@ -146,6 +147,7 @@ def get_project_rules(project_id, summary=True, **kwargs):
     return project_rules
 
 
+@expose(legacy_ignored=('scenario_id',))
 @required_perms("get_rules")
 def get_resource_rules(ref_key, ref_id, summary=True, **kwargs):
     """
@@ -219,6 +221,7 @@ def get_rule(rule_id, **kwargs):
     rule = _get_rule(rule_id, user_id)
     return rule
 
+@expose(legacy_params={'rule_list': 'rules'})
 @required_perms("add_rules")
 def add_rules(rules, **kwargs):
     LOG.info("Adding %s rules."%len(rules))
@@ -227,6 +230,7 @@ def add_rules(rules, **kwargs):
 
     LOG.info("Rules Added")
 
+@expose(legacy_ignored=('include_network_users',))
 @required_perms("add_rules")
 def add_rule(rule, **kwargs):
     """
@@ -359,6 +363,7 @@ def clone_resource_rules(ref_key, ref_id, target_ref_key=None, target_ref_id=Non
 
     return cloned_rules
 
+@expose(legacy_ignored=('scenario_id_map',))
 @required_perms("edit_network", "get_rules", "add_rules")
 def clone_rule(rule_id, target_ref_key=None, target_ref_id=None, **kwargs):
     """

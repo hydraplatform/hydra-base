@@ -40,6 +40,7 @@ from hydra_base.exceptions import HydraError
 from hydra_base.util import dataset_util
 from hydra_base.lib import units
 from hydra_base.util.permissions import required_perms
+from ...api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -117,6 +118,7 @@ def _get_type(type_id):
 
     return type_i
 
+@expose
 @required_perms('get_template')
 def get_types_by_attr(resource, resource_type, template_id=None, **kwargs):
     """
@@ -169,6 +171,7 @@ def get_types_by_attr(resource, resource_type, template_id=None, **kwargs):
 
 
 
+@expose
 @required_perms("edit_network")
 def apply_template_to_network(template_id, network_id, **kwargs):
     """
@@ -261,6 +264,9 @@ def set_network_template(template_id, network_id, **kwargs):
 
     log.debug("Finished setting network template")
 
+@expose(
+        legacy_defaults={'remove_attrs': False},
+        legacy_flags=('remove_attrs',))
 @required_perms("edit_network")
 def remove_template_from_network(network_id, template_id, remove_attrs, **kwargs):
     """
@@ -340,6 +346,7 @@ def _get_resources_to_remove(resource, template):
 
     return list(final_attrs_to_remove)
 
+@expose
 def get_matching_resource_types(resource_type, resource_id, **kwargs):
     """
         Get the possible types of a resource by checking its attributes
@@ -361,6 +368,7 @@ def get_matching_resource_types(resource_type, resource_id, **kwargs):
     matching_types = get_types_by_attr(resource_i, resource_type, **kwargs)
     return matching_types
 
+@expose
 @required_perms("edit_network")
 def assign_types_to_resources(resource_types, template_id=None, **kwargs):
     """
@@ -484,6 +492,7 @@ def assign_types_to_resources(resource_types, template_id=None, **kwargs):
 
     return ret_val
 
+@expose
 @required_perms('get_template')
 def check_type_compatibility(type_1_id, type_2_id, **kwargs):
     """
@@ -632,6 +641,7 @@ def _get_groups(group_ids):
 
     return group_dict
 
+@expose
 @required_perms("edit_network")
 def assign_type_to_resource(type_id, resource_type, resource_id, **kwargs):
     """Assign new type to a resource. This function checks if the necessary
@@ -793,6 +803,7 @@ def set_resource_type(resource, type_id, types={}, **kwargs):
 
     return new_res_attrs, resource_type, new_res_scenarios
 
+@expose
 @required_perms("edit_network")
 def remove_type_from_resource( type_id, resource_type, resource_id, **kwargs):
     """
@@ -815,6 +826,7 @@ def remove_type_from_resource( type_id, resource_type, resource_id, **kwargs):
     return 'OK'
 
 
+@expose
 @required_perms('get_network')
 def validate_attr(resource_attr_id, scenario_id, template_id=None, **kwargs):
     """
@@ -847,6 +859,7 @@ def validate_attr(resource_attr_id, scenario_id, template_id=None, **kwargs):
             error_text=e.args[0]))
     return error
 
+@expose
 @required_perms('get_network')
 def validate_attrs(resource_attr_ids, scenario_id, template_id=None, **kwargs):
     """
@@ -881,6 +894,7 @@ def validate_attrs(resource_attr_ids, scenario_id, template_id=None, **kwargs):
 
     return errors
 
+@expose
 @required_perms('get_network')
 def validate_scenario(scenario_id, template_id=None, **kwargs):
     """
@@ -953,6 +967,7 @@ def validate_resourcescenario(resourcescenario, template_id=None, **kwargs):
                     validation_dict = json.loads(ta.data_restriction)
                     dataset_util.validate_value(validation_dict, dataset.get_val())
 
+@expose
 @required_perms('get_network')
 def validate_network(network_id, template_id, scenario_id=None, **kwargs):
     """

@@ -544,6 +544,7 @@ def _add_resource_groups(net_i, resourcegroups, template_lookup):
     return group_id_map, group_attrs, defaults
 
 
+@expose(legacy_params={'net': 'network'})
 @required_perms("add_network")
 def add_network(network, **kwargs):
     """
@@ -1105,6 +1106,8 @@ def _get_scenarios(network_id, include_data, include_results, user_id,
 
     return scens
 
+@expose(
+        legacy_defaults={'include_attributes': False, 'include_data': True, 'include_results': False})
 def get_network(network_id,
                 include_attributes=True,
                 include_data=False,
@@ -1479,6 +1482,7 @@ def network_exists(project_id, network_name,**kwargs):
     except NoResultFound:
         return 'N'
 
+@expose(legacy_params={'net': 'network'})
 @required_perms("edit_network")
 def update_network(network,
     update_nodes = True,
@@ -1952,6 +1956,7 @@ def add_node(network_id, node, **kwargs):
     return new_node
 #########################################################################
 
+@expose
 def update_node(node, flush=True, **kwargs):
     """
     Update a node.
@@ -2063,7 +2068,9 @@ def delete_network(network_id, purge_data,**kwargs):
     """
     return purge_network(network_id, purge_data, **kwargs)
 
-@expose
+@expose(
+        legacy_defaults={'purge_data': True},
+        legacy_flags=('purge_data',))
 def purge_network(network_id, purge_data,**kwargs):
     """
         Remove a network from DB completely
@@ -2225,6 +2232,7 @@ def update_links(links, **kwargs):
         update_link(l, flush=False, **kwargs)
     db.DBSession.flush()
 
+@expose
 def update_link(link, flush=False, **kwargs):
     """
         Update a link.
@@ -2256,6 +2264,7 @@ def update_link(link, flush=False, **kwargs):
         db.DBSession.flush()
     return link_i
 
+@expose(legacy_params={'status_code': 'status'})
 def set_link_status(link_id, status, **kwargs):
     """
         Set the status of a link
@@ -2402,7 +2411,9 @@ def set_group_status(group_id, status, **kwargs):
     return group_i
 
 
-@expose
+@expose(
+        legacy_defaults={'purge_data': True},
+        legacy_flags=('purge_data',))
 def delete_group(group_id, purge_data,**kwargs):
     """
         Remove group from DB completely
@@ -2607,6 +2618,8 @@ def get_all_group_data(network_id, scenario_id, group_ids=None, include_metadata
 
     return group_data
 
+@expose(
+        legacy_params={'resource_type': 'ref_key', 'resource_ids': 'ref_ids'})
 def get_attributes_for_resource(network_id, scenario_id, ref_key, ref_ids=None, include_metadata=False, **kwargs):
 
     try:
@@ -2707,6 +2720,7 @@ def get_attributes_for_resource(network_id, scenario_id, ref_key, ref_ids=None, 
 
     return resource_scenarios
 
+@expose
 def get_all_resource_attributes_in_network(attr_id, network_id, include_resources=True, **kwargs):
     """
         Find every resource attribute in the network matching the supplied attr_id
@@ -2818,6 +2832,7 @@ def get_all_attributes_in_network(network_id, **kwargs):
     return [JSONObject(a) for a in attrs]
 
 
+@expose(legacy_defaults={'include_values': False})
 def get_all_resource_data(
         scenario_id,
         include_metadata=False,
@@ -2919,6 +2934,7 @@ def get_all_resource_data(
 
     return return_data
 
+@expose(legacy_defaults={'include_outputs': True})
 def clone_network(network_id,
                   recipient_user_id=None,
                   new_network_name=None,

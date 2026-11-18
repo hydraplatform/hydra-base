@@ -98,6 +98,8 @@ def is_global_unit(unit_id,**kwargs):
     unit_data = get_unit(unit_id)
     return (unit_data.project_id is None)
 
+@expose(
+        legacy_params={'unit1': 'source_measure_or_unit_abbreviation', 'unit2': 'target_measure_or_unit_abbreviation'})
 def convert_units(values, source_measure_or_unit_abbreviation, target_measure_or_unit_abbreviation,**kwargs):
     """
         Convert a value from one unit to another one.
@@ -300,6 +302,7 @@ def get_dimension_by_unit_id(unit_id, do_accept_unit_id_none=False, **kwargs):
         raise ResourceNotFoundError("Unit %s not found"%(unit_id))
 
 
+@expose(legacy_params={'unit_abbr': 'unit_abbreviation'})
 def get_unit_by_abbreviation(unit_abbreviation, **kwargs):
     """
         Returns a single unit by abbreviation. Used as utility function to resolve string to id
@@ -533,6 +536,7 @@ def update_unit(unit, **kwargs):
 | OTHER FUNCTIONS |
 +-----------------+
 """
+@expose(legacy_params={'unit': 'measure_or_unit_abbreviation'})
 def check_consistency(measure_or_unit_abbreviation, dimension,**kwargs):
     """
         Check whether a specified unit is consistent with the physical
@@ -573,6 +577,7 @@ def check_unit_matches_dimension(unit_id, dimension_id,**kwargs):
 """
 
 
+@expose(legacy_params={'to_unit': 'target_unit_abbreviation'})
 def convert_dataset(dataset_id, target_unit_abbreviation,**kwargs):
     """
         Convert a whole dataset (specified by 'dataset_id') to new unit ('target_unit_abbreviation').

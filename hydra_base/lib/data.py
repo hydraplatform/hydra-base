@@ -212,6 +212,8 @@ def get_datasets(dataset_ids,**kwargs):
 
 
 
+#The old server called this with 'name' and 'metadata_name'.
+@expose(legacy_params={'name': 'dataset_name', 'metadata_name': 'metadata_key'})
 def search_datasets(dataset_id=None,
                 dataset_name=None,
                 collection_name=None,
@@ -427,6 +429,8 @@ def search_datasets(dataset_id=None,
 
     return datasets_to_return
 
+@expose(
+        legacy_params={'id': 'dataset_id', 'datatype': 'data_type', 'value': 'val'})
 def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush=True, **kwargs):
     """
         Update an existing dataset
@@ -486,6 +490,7 @@ def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush
     return dataset
 
 
+@expose(legacy_params={'datatype': 'data_type', 'value': 'val'})
 def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None, flush=False):
     """
         Data can exist without scenarios. This is the mechanism whereby
@@ -524,6 +529,7 @@ def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None
         db.DBSession.flush()
     return d
 
+@expose(legacy_params={'bulk_data': 'data'})
 def bulk_insert_data(data, **kwargs):
     datasets = _bulk_insert_data(data, user_id=kwargs.get('user_id'), source=kwargs.get('app_name'))
     #This line exists to make the db.DBSession 'dirty',
@@ -1054,7 +1060,7 @@ def get_multiple_vals_at_time(dataset_ids, timestamps,**kwargs):
 
     return return_vals
 
-@expose
+@expose(legacy_defaults={'increment': 1})
 def get_vals_between_times(dataset_id, start_time, end_time, timestep, increment, **kwargs):
     """
         Retrive data between two specified times within a timeseries. The times

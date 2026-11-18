@@ -34,10 +34,12 @@ from hydra_base.lib import units
 from hydra_base.util.permissions import required_perms
 
 from hydra_base.lib.template.utils import check_dimension, get_attr_by_name_and_dimension
+from ...api.registry import expose
 
 log = logging.getLogger(__name__)
 
 
+@expose
 @required_perms("get_template")
 def get_template_as_xml(template_id, **kwargs):
     """
@@ -87,6 +89,7 @@ def get_template_as_xml(template_id, **kwargs):
 
     return xml_string
 
+@expose
 @required_perms("add_template")
 def import_template_xml(template_xml, allow_update=True, **kwargs):
     """
@@ -229,6 +232,7 @@ def import_template_xml(template_xml, allow_update=True, **kwargs):
 
     return tmpl_i
 
+@expose
 @required_perms('get_network')
 def get_network_as_xml_template(network_id, **kwargs):
     """

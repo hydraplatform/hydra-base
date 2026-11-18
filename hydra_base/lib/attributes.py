@@ -151,6 +151,7 @@ def get_template_attributes(template_id, **kwargs):
     log.info("Attributes linked to template %s: %s", template_id, len(attrs))
     return [JSONObject(a) for a in attrs]
 
+@expose
 def get_attribute_by_name_and_dimension(name, dimension_id=None, network_id=None, project_id=None, **kwargs):
     """
         Get all attributes with the specified name and dimension, irrespective of
@@ -441,6 +442,7 @@ def _check_can_add_attribute(name, dimension, project_id, network_id, do_raise=T
     return True
 
 
+@expose
 @required_perms('add_attribute')
 def add_attribute(attr, check_existing=True, **kwargs):
     """
@@ -750,6 +752,7 @@ def add_attributes(attrs, **kwargs):
 
     return new_attrs
 
+@expose
 def get_attributes(network_id=None,
                    project_id=None,
                    include_global=False,
@@ -1017,6 +1020,7 @@ def get_network_id_from_resource_attribute(ra):
         network_id = group.network_id
     return network_id
 
+@expose(legacy_defaults={'is_var': False}, legacy_flags=('is_var',))
 def add_resource_attribute(resource_type, resource_id, attr_id, is_var, error_on_duplicate=True, **kwargs):
     """
         Add a resource attribute attribute to a resource.
@@ -1279,6 +1283,8 @@ def get_all_network_attributes(network_id, template_id=None, **kwargs):
 
     return network_attributes
 
+@expose(
+        legacy_params={'resource_type': 'ref_key', 'resource_id': 'network_id'})
 @required_perms('get_network')
 def get_all_resource_attributes(ref_key, network_id, template_id=None, **kwargs):
     """
@@ -2027,6 +2033,7 @@ def delete_all_duplicate_attributes(**kwargs):
     db.DBSession.flush()
 
 
+@expose
 @required_perms('delete_attribute', 'edit_network')
 def delete_duplicate_resourceattributes(network_id=None, **kwargs):
     """

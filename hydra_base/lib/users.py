@@ -133,6 +133,7 @@ def update_user_display_name(user, **kwargs):
     except NoResultFound:
         raise ResourceNotFoundError("User (id=%s) not found"%(user.id))
 
+@expose(legacy_params={'user_id': 'new_pwd_user_id'})
 @required_perms("edit_user")
 def update_user_password(new_pwd_user_id, new_password, **kwargs):
     """
@@ -158,6 +159,7 @@ def get_user(uid, **kwargs):
     user_i = _get_user(uid)
     return user_i
 
+@expose(legacy_params={'username': 'uname'})
 @required_perms("get_user")
 def get_user_by_name(uname, **kwargs):
     """
@@ -181,6 +183,7 @@ def get_user_by_id(uid,**kwargs):
     except NoResultFound:
         return None
 
+@expose(legacy_params={'user_id': 'deleted_user_id'})
 @required_perms("edit_user")
 def delete_user(deleted_user_id,**kwargs):
     """
@@ -211,8 +214,17 @@ def get_failed_login_count(username, **kwargs):
     return user_i.failed_logins
 
 
+@expose
+def whoami(**kwargs):
+    """
+        Return the user making the request.
+    """
+    return get_user_by_id(kwargs.get('user_id'), **kwargs)
+
+
+@expose
 @required_perms("get_user")
-def get_max_login_attempts(*args, **kwargs):
+def get_max_login_attempts(**kwargs):
     """
         Get the max number of login attempts a user can have. This usually
         comes from config.
@@ -247,6 +259,7 @@ def get_remaining_login_attempts(username, **kwargs):
     return max_login_attempts - failed_attempts
 
 
+@expose
 @required_perms("edit_user")
 def inc_failed_login_attempts(username, flush=True, **kwargs):
     """
@@ -277,6 +290,7 @@ def inc_failed_login_attempts(username, flush=True, **kwargs):
         db.DBSession.flush()
 
 
+@expose
 @required_perms("edit_user")
 def reset_failed_logins(username, flush=True, **kwargs):
     """
@@ -546,6 +560,7 @@ def get_role(role_id,**kwargs):
     except NoResultFound:
         raise HydraError("Role not found (role_id={})".format(role_id))
 
+@expose(legacy_params={'user_id': 'uid'})
 @required_perms("get_user")
 def get_user_roles(uid,**kwargs):
     """
@@ -559,6 +574,7 @@ def get_user_roles(uid,**kwargs):
     except NoResultFound:
         raise HydraError("Roles not found for user (user_id={})".format(uid))
 
+@expose(legacy_params={'user_id': 'uid'})
 @required_perms("get_user")
 def get_user_permissions(uid, **kwargs):
     """

@@ -33,7 +33,7 @@ from ..util.permissions import required_perms
 from . import scenario
 from ..exceptions import ResourceNotFoundError
 from datetime import datetime
-from ..api.registry import expose
+from ..api.registry import expose, SESSION_USER
 
 log = logging.getLogger(__name__)
 
@@ -296,6 +296,7 @@ def check_project_read_permission(project_id, user_id):
     proj_i = _get_project(project_id, user_id)
     return proj_i.check_read_permission(user_id)
 
+@expose
 @required_perms('get_project')
 def get_project(project_id, include_deleted_networks=False, **kwargs):
     """
@@ -377,6 +378,9 @@ def get_project_by_name(project_name, **kwargs):
 
     return projects_i
 
+@expose(
+        legacy_params={'user_id': 'uid'},
+        legacy_defaults={'uid': SESSION_USER})
 @required_perms('get_project')
 def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=None, project_id=None, **kwargs):
     """
@@ -601,6 +605,7 @@ def delete_project(project_id, **kwargs):
 
     return 'OK'
 
+@expose(legacy_ignored=('include_attributes',))
 @required_perms("get_project")
 def get_networks(project_id, include_data='N', **kwargs):
     """
@@ -644,6 +649,7 @@ def get_network_project(network_id, **kwargs):
 
     return net_proj
 
+@expose
 @required_perms('get_project', 'add_project')
 def clone_project(project_id,
     recipient_user_id=None,

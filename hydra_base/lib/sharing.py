@@ -55,6 +55,7 @@ def _get_dataset(dataset_id):
     except NoResultFound:
         raise ResourceNotFoundError("Dataset %s not found"%(dataset_id))
 
+@expose(legacy_defaults={'share': True}, legacy_flags=('share',))
 def share_network(network_id, usernames, read_only, share, is_admin=False, **kwargs):
     """
         Share a network with a list of users, identified by their usernames.
@@ -117,6 +118,7 @@ def unshare_network(network_id, usernames, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 def share_project(project_id, usernames, read_only=False, share=False, is_admin=False, flush=True, **kwargs):
     """
         Share an entire project with a list of users, identifed by

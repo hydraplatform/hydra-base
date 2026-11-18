@@ -197,6 +197,7 @@ def merge_scenarios(source_scenario_id, target_scenario_id, match_all_names=True
 
     db.DBSession.flush()
 
+@expose(legacy_params={'resource_attr_ids': 'resource_attrs'})
 @required_perms("edit_network")
 def copy_data_from_scenario(resource_attrs, source_scenario_id, target_scenario_id, **kwargs):
     """
@@ -235,6 +236,8 @@ def copy_data_from_scenario(resource_attrs, source_scenario_id, target_scenario_
 
     return target_resourcescenarios
 
+@expose(
+        legacy_defaults={'include_data': False, 'include_group_items': False})
 @required_perms("get_network")
 def get_scenario_by_name(network_id, scenario_name, get_parent_data=False, include_data=True, include_group_items=True, **kwargs):
     """
@@ -262,6 +265,8 @@ def get_scenario_by_name(network_id, scenario_name, get_parent_data=False, inclu
     except NoResultFound:
         raise ResourceNotFoundError("Scenario %s not found"%(scenario_name))
 
+@expose(
+        legacy_defaults={'include_data': False, 'include_group_items': False, 'include_results': False})
 @required_perms("get_network")
 def get_scenario(scenario_id,
                  get_parent_data=False,
@@ -320,6 +325,7 @@ def get_scenario(scenario_id,
 
     return scen_j
 
+@expose
 def get_scenarios(scenario_ids, **kwargs):
     """
         Get multiple scenarios by their IDs
@@ -334,6 +340,7 @@ def get_scenarios(scenario_ids, **kwargs):
 
     return scenarios
 
+@expose(legacy_params={'scen': 'scenario'})
 @required_perms("edit_network")
 def add_scenario(network_id, scenario,**kwargs):
     """
@@ -401,6 +408,7 @@ def add_scenario(network_id, scenario,**kwargs):
     db.DBSession.flush()
     return scen
 
+@expose(legacy_params={'scen': 'scenario'})
 @required_perms("edit_network", "edit_data")
 def update_scenario(scenario, update_data=True, update_groups=True, flush=True, **kwargs):
     """
@@ -500,6 +508,7 @@ def purge_scenario(scenario_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose(legacy_params={'scenario_id': 'parent_scenario_id'})
 @required_perms("edit_network")
 def create_child_scenario(parent_scenario_id, child_name, **kwargs):
     """
@@ -715,6 +724,7 @@ def _get_resource_id(resourceattr):
         if resourceattr.get(col) is not None:
             return resourceattr.get(col)
 
+@expose
 @required_perms("get_network")
 def compare_scenarios(scenario_id_1, scenario_id_2, allow_different_networks=False, include_results=False, **kwargs):
     """
@@ -1208,6 +1218,7 @@ def delete_resource_scenarios(scenario_id, resource_attr_ids, quiet=False, **kwa
     for resource_attr_id in resource_attr_ids:
         _delete_resourcescenario(scenario_id, resource_attr_id, suppress_error=quiet)
 
+@expose
 @required_perms("edit_data", "edit_network")
 def delete_resourcedata(scenario_id, resource_scenario, quiet = False, **kwargs):
     """
@@ -1614,6 +1625,8 @@ def _get_all_network_resource_attributes(network_id):
 
     return all_resource_attributes
 
+@expose(
+        legacy_params={'resource_type': 'ref_key', 'resource_id': 'ref_id'})
 @required_perms("get_data", "get_network")
 def get_resource_data(ref_key,
                       ref_id,
