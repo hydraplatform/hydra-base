@@ -2048,7 +2048,7 @@ def delete_duplicate_resourceattributes(network_id=None, **kwargs):
                 #If this is the case, then remap the resource scenario to the RA
                 #we wish to keep.
                 if ra_rs is not None:
-                    data_to_transfer[ra.attr.name] = ra_rs
+                    data_to_transfer[duplicate_ra.attr.name] = ra_rs
 
                 ras_to_delete.append(duplicate_ra)
 
@@ -2081,7 +2081,7 @@ def delete_duplicate_resourceattributes(network_id=None, **kwargs):
                 ra_rs = db.DBSession.query(ResourceScenario)\
                     .filter(ResourceScenario.resource_attr_id == duplicate_ra.id).first()
 
-                dupes_rs = data_to_transfer.get(ra.attr.name)
+                dupes_rs = data_to_transfer.get(duplicate_ra.attr.name)
                 if ra_rs is None:
                     #if this has no value, see if the dupe has a value and transfer it
                     if dupes_rs is not None:
@@ -2102,9 +2102,9 @@ def delete_duplicate_resourceattributes(network_id=None, **kwargs):
         for ra_to_delete in ras_to_delete:
 
             log.info("Deleting resource attr %s (id: %s) from %s %s",\
-                     duplicate_ra.attr.name,\
-                     duplicate_ra.id,\
-                     duplicate_ra.ref_key,\
+                     ra_to_delete.attr.name,\
+                     ra_to_delete.id,\
+                     ra_to_delete.ref_key,\
                      resource.name)
             db.DBSession.delete(ra_to_delete)
 
