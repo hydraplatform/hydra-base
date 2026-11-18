@@ -29,6 +29,7 @@ dependencies=[
     "pylibmc",
     "pymongo",
     "python-dateutil",
+    "pytz",
     "requests",
     "s3fs",
     "sqlalchemy",
@@ -36,6 +37,14 @@ dependencies=[
     "zope.sqlalchemy"
 ]
 
+[project.optional-dependencies]
+server = [
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+hydra-api-server = "hydra_base.server.cli:main"
 
 [project.urls]
 Documentation="https://hydraplatform.org"
