@@ -88,17 +88,40 @@ with `aliases` / `legacy_params`. Additions are fine.
 
 Plugins are not migrated. SOAP, JSONP and HTTP-RPC are not migrated.
 
+## Admin UI
+
+`/admin` (off unless `HYDRA_ADMIN_UI=Y`): dashboard (version, uptime, traffic,
+legacy share, recent errors, settings), API function table (options, legacy
+behaviour, per-function call and error counts for legacy and `/api`), live
+sessions (end one), users (failed logins, unlock, end a user's sessions).
+Server-rendered, no JavaScript or third-party assets; administrators only;
+CSRF token on every change; strict CSP; changes are logged. Counters are
+per process and reset on restart (`server/metrics.py`).
+
 ## Sessions
 
-Opaque random tokens, stored hashed in a database table with expiry and
-revocation. The `beaker.session.id` cookie name is kept for compatibility;
-`Authorization: Bearer` is also accepted. `get_remote_session` is required
-for HWI and is carried over; its trust mechanism is to be defined before the
-session store is replaced.
+Implemented in `hydra_base.lib.service` (so HWI and the server share them):
+opaque random tokens (256 bits), only the SHA-256 hash stored in `tUserSession`
+(model `UserSession`, alembic `c3a91d5e7f20`). Nothing is pickled and there is
+no signing key. Rows are written through the normal `DBSession`, so they commit
+with the request transaction.
+
+* ends on logout (row deleted), after `[COOKIES] SESSION_IDLE_HOURS` without use
+  (default 168) or `SESSION_MAX_HOURS` since login (default 168, i.e. 7 days); 0 disables a limit
+* `last_seen` is refreshed at most every 5 minutes; expired rows are purged at login
+* a session whose user no longer exists is dead
+* `revoke_user_sessions(user_id, except_session_id=None)` ends a user's sessions;
+  called when an administrator resets another user's password and when a user is deleted
+  (not on a self-service password change: the current session cannot be identified)
+* the `beaker.session.id` cookie name is kept; `Authorization: Bearer <token>`
+  is also accepted on `/api`
+* `get_remote_session` (HWI): presenting a live session id adopts it as the
+  cookie. The trust model is the same as the cookie's: possession of the
+  unguessable, expiring token is the proof. It cannot create or extend a session.
+* existing Beaker sessions are not migrated; users log in again at cutover
 
 ## Open points
 
-* HWI's exact use of `get_remote_session` and cookies.
 * Starlette vs FastAPI (Starlette is enough for routes generated from the
   registry; FastAPI adds OpenAPI helpers).
 * Decimal/date serialisation details, to be fixed by the golden corpus.

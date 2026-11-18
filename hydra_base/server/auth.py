@@ -1,18 +1,21 @@
 """
 Authentication.
 
-INTERIM implementation (issue: opaque sessions): sessions are the existing
-hydra_base Beaker sessions (``hydra_base.lib.service``), so a session created
-by this server, by hydra_base's own ``login`` or by HWI is understood by all of
-them. This module is the only place the server touches sessions, so replacing
-the store (opaque hashed tokens in a table, see the issue) changes only here.
+Sessions live in ``hydra_base.lib.service`` (opaque tokens, only their hashes
+stored in ``tUserSession``), so a session made by this server, by hydra_base's
+own ``login`` or by HWI is understood by all of them. This module is the only
+place the server touches sessions.
 
-Rules that already hold and must survive the replacement:
+Rules:
     * ``current_user`` is the ONLY source of user_id for API calls; nothing in
       the request body or the ``user_id`` cookie is trusted.
     * a failed login attempt is committed even though the request fails, so
       the failed-login counter and lockout work.
-    * ``get_remote_session`` is required for HWI.
+    * every function here must run inside ``request_transaction()``: session
+      lookups can refresh ``last_seen`` and logout deletes a row.
+    * ``get_remote_session`` is required for HWI. Its trust model is the same
+      as the cookie's: whoever presents a valid session id is that session.
+      The id is unguessable (256 bits), stored only as a hash, and expires.
 """
 import logging
 
@@ -84,8 +87,9 @@ def logout(session_id):
 def get_remote_session(session_id):
     """
     Adopt a session created elsewhere (HWI). Returns ``(user_id, username)`` or
-    None if the session does not exist. The trust mechanism between HWI and
-    this server is to be defined in the sessions issue.
+    None if the session does not exist or has expired. Presenting the id is
+    the proof, exactly as with the cookie; nothing is created or extended
+    beyond what the session already allowed.
     """
     return user_for_session(session_id)
 

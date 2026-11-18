@@ -15,7 +15,6 @@ dependencies=[
     "mysqlclient",
     "python-dateutil",
     "cheroot",
-    "beaker",
     "click",
     "diskcache",
     "fsspec",

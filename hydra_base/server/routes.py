@@ -31,7 +31,7 @@ from starlette.routing import Route
 
 from ..api import adapter
 from ..api.errors import BadRequest
-from . import auth
+from . import auth, metrics
 from .legacy import JSONResult, _fault_response, _set_session_cookie, read_body
 from .transaction import request_transaction
 
@@ -44,7 +44,7 @@ SERVER_NAMES = ('login', 'logout', 'openapi.json')
 def reserved_names(settings):
     names = set(SERVER_NAMES)
     if not settings.api_prefix:  #sharing the root with the server's own paths
-        names |= {'health', settings.json_path}
+        names |= {'health', 'admin', settings.json_path}
     return names
 
 
@@ -82,16 +82,18 @@ def parse_args(raw):
 
 
 def _call(entry, raw, session_id):
+    start = time.time()
     try:
         args = parse_args(raw)
-        user_id = auth.current_user(session_id)[0] if entry.auth else None
-        start = time.time()
-        with request_transaction():
+        with request_transaction():  #the session lookup is inside: it may refresh last_seen
+            user_id = auth.current_user(session_id)[0] if entry.auth else None
             result = adapter.call(entry, args, user_id=user_id, legacy=False, strict=True)
         log.info("%s took %.3fs", entry.name, time.time() - start)
-        return JSONResult(result)
+        response = JSONResult(result)
     except Exception as exc:
-        return _fault_response(exc)
+        response = _fault_response(exc)
+    metrics.record('api', entry.name, response.status_code, time.time() - start)
+    return response
 
 
 def _login(raw, settings):
@@ -108,7 +110,8 @@ def _login(raw, settings):
 
 def _logout(session_id):
     try:
-        auth.logout(session_id)
+        with request_transaction():
+            auth.logout(session_id)
         response = JSONResult('OK')
         response.delete_cookie(auth.COOKIE_NAME, path='/')
         return response

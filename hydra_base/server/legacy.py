@@ -20,7 +20,7 @@ from starlette.responses import Response
 
 from ..api import adapter
 from ..api.errors import (AuthenticationFailed, BadRequest, UnknownFunction, to_fault)
-from . import auth
+from . import auth, metrics
 from .transaction import request_transaction
 
 log = logging.getLogger(__name__)
@@ -81,14 +81,16 @@ def _handle_auth(name, args, session_id, settings):
         #the argument only has to match the caller's own session
         target = args.get('session_id') or session_id
         if target == session_id:
-            auth.logout(session_id)
+            with request_transaction():
+                auth.logout(session_id)
         response = JSONResult('OK')
         response.delete_cookie(auth.COOKIE_NAME, path='/')
         return response
 
     #get_remote_session
     remote_id = args.get('session_id')
-    found = auth.get_remote_session(remote_id)
+    with request_transaction():
+        found = auth.get_remote_session(remote_id)
     if found is None:
         return JSONResult(None)
     response = JSONResult(_login_body(*found))
@@ -97,11 +99,9 @@ def _handle_auth(name, args, session_id, settings):
 
 
 def _handle_api(entry, args, session_id, settings):
-    user_id = None
-    if entry.auth:
-        user_id, _ = auth.current_user(session_id)
     start = time.time()
-    with request_transaction():
+    with request_transaction():  #the session lookup is inside: it may refresh last_seen
+        user_id = auth.current_user(session_id)[0] if entry.auth else None
         result = adapter.call(entry, args, user_id=user_id, legacy=True,
                               strict=settings.strict_arguments)
     log.info("%s took %.3fs", entry.name, time.time() - start)
@@ -110,16 +110,22 @@ def _handle_api(entry, args, session_id, settings):
 
 def _process(registry, settings, raw, session_id):
     """Runs in a worker thread. Always returns a Response."""
+    start = time.time()
+    name = '(invalid)'
     try:
         name, args = parse_envelope(raw)
         if name in AUTH_FUNCTIONS:
-            return _handle_auth(name, args, session_id, settings)
-        entry = registry.get(name)
-        if entry is None:
-            raise UnknownFunction("Unknown function %r" % name)
-        return _handle_api(entry, args, session_id, settings)
+            response = _handle_auth(name, args, session_id, settings)
+        else:
+            entry = registry.get(name)
+            if entry is None:
+                requested, name = name, '(unknown)'
+                raise UnknownFunction("Unknown function %r" % requested)
+            response = _handle_api(entry, args, session_id, settings)
     except Exception as exc:  #every failure becomes a fault response
-        return _fault_response(exc)
+        response = _fault_response(exc)
+    metrics.record('legacy', name, response.status_code, time.time() - start)
+    return response
 
 
 async def read_body(request, limit):

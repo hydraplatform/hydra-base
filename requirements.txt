@@ -5,7 +5,6 @@ mysqlclient
 pudb
 python-dateutil
 cheroot
-beaker
 cheroot
 click
 diskcache

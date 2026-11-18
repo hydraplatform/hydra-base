@@ -58,3 +58,15 @@ Where the new server deliberately behaves differently from the Spyne server.
 * A failed commit is reported to the client as an error. hydra_base's
   `commit_transaction()` logs it and carries on, so the old server could
   answer success for work that was not saved.
+
+## Sessions
+
+* Session ids are new random tokens, not Beaker ids; sessions made by the old
+  server are not recognised after cutover (clients must log in again). A client
+  that holds a stale id gets 401 and must log in.
+* Sessions now expire (7 days idle and 7 days absolute by default, both configurable). Beaker's
+  sessions never expired. Long-running jobs that hold one session beyond that
+  must log in again.
+* `get_session_user` returns `{'user_id', 'username'}` rather than the Beaker
+  session object.
+* The `beaker` dependency and the `beaker_cache` table are no longer used.

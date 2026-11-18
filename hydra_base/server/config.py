@@ -10,6 +10,7 @@ Environment variables:
     HYDRA_SERVER_PORT     default hydra.ini [hydra_server] port, else 8080
     HYDRA_JSON_PATH       default hydra.ini [hydra_server] json_path, else json
     HYDRA_API_PREFIX      path prefix of the /<prefix>/<function> routes (default api; empty for none)
+    HYDRA_ADMIN_UI        'Y' to serve the administrator pages at /admin (default N)
     HYDRA_LEGACY_ROUTE    'N' to disable the legacy {func: args} route entirely (default Y)
     HYDRA_MAX_BODY_BYTES  default 200 MB
     HYDRA_COOKIE_SECURE   'Y' to mark the session cookie Secure (use behind TLS)
@@ -38,6 +39,7 @@ class Settings:
     port: int = 8080
     json_path: str = 'json'
     api_prefix: str = 'api'  #POST /api/<function>
+    admin_ui: bool = False  #serve /admin (administrators only)
     legacy_route: bool = True  #serve the {func: args} route for existing clients
     max_body_bytes: int = DEFAULT_MAX_BODY
     cookie_secure: bool = False
@@ -52,6 +54,7 @@ def load_settings() -> Settings:
         port=int(env('HYDRA_SERVER_PORT') or _config('hydra_server', 'port', 8080)),
         json_path=(env('HYDRA_JSON_PATH') or _config('hydra_server', 'json_path', 'json')).strip('/'),
         api_prefix=(env('HYDRA_API_PREFIX') if env('HYDRA_API_PREFIX') is not None else _config('hydra_server', 'api_prefix', 'api')).strip('/'),
+        admin_ui=(env('HYDRA_ADMIN_UI') or _config('hydra_server', 'admin_ui', 'N')).upper() == 'Y',
         legacy_route=(env('HYDRA_LEGACY_ROUTE') or _config('hydra_server', 'legacy_route', 'Y')).upper() != 'N',
         max_body_bytes=int(env('HYDRA_MAX_BODY_BYTES') or DEFAULT_MAX_BODY),
         cookie_secure=(env('HYDRA_COOKIE_SECURE') or 'N').upper() == 'Y',
