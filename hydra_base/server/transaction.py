@@ -4,17 +4,24 @@ Per-request database transaction.
     with request_transaction():
         ... call the API function ...
 
-Commits on success, rolls back on any exception, and always closes the scoped
-session, replacing the Spyne ``method_call`` / ``method_context_closed`` hooks.
-Because hydra_base uses a thread-local scoped session, this must run in the
-same thread as the API function.
+Commits on success, rolls back on any exception, and always removes the
+scoped session. Unlike ``hydra_base.db.commit_transaction`` a failed commit
+raises, so the client is told instead of being sent a success response.
 
-STATUS: interface only (issue: ASGI app).
+hydra_base uses a thread-local scoped session, so this must run in the same
+thread as the API function (the server runs each request in one worker thread).
 """
 from contextlib import contextmanager
 
 
 @contextmanager
 def request_transaction():
-    raise NotImplementedError
-    yield
+    from .. import db
+    try:
+        yield
+        db.DBSession.commit()
+    except BaseException:
+        db.DBSession.rollback()
+        raise
+    finally:
+        db.DBSession.remove()

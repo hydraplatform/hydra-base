@@ -74,6 +74,9 @@ class ExposedFunction:
     #  the old server's default differs from the function's own default
     legacy_ignored: Tuple[str, ...] = ()
     #  parameters the old server accepted but did not use; accepted and dropped
+    unsupported: Tuple[str, ...] = ()
+    #  parameters the old server declared but that never worked and no longer
+    #  exist: always rejected, even where unknown arguments are ignored
     legacy_flags: Tuple[str, ...] = ()
     #  parameters the legacy route converts from 'Y'/'N' to bool even though
     #  the function's own default is not a bool
@@ -170,6 +173,7 @@ def describe(func: Callable, **options) -> ExposedFunction:
         legacy_defaults=dict(options.pop('legacy_defaults', None) or {}),
         legacy_ignored=tuple(options.pop('legacy_ignored', ())),
         legacy_flags=tuple(options.pop('legacy_flags', ())),
+        unsupported=tuple(options.pop('unsupported', ())),
         deprecated=options.pop('deprecated', None),
     )
     if options:
@@ -212,6 +216,7 @@ def expose(func=None, **options):
                        (SESSION_USER means the authenticated caller)
         legacy_ignored: parameter names the old server accepted and ignored
         legacy_flags:  parameters converted from 'Y'/'N' to bool on the legacy route
+        unsupported:   parameter names that are always rejected (never worked)
         deprecated:    message; the server may warn callers
     """
     def register(f):

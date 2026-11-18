@@ -23,8 +23,8 @@ hydra_base/
     errors.py       exceptions -> {faultcode, faultstring} + HTTP status
   server/         HTTP transport, optional extra: pip install hydra-base[server]
     app.py          ASGI app factory
-    legacy.py       POST /json   {func: args}  (existing clients)
-    rpc.py          POST /rpc/{func}  + OpenAPI (new)
+    legacy.py       POST /json   {func: args}  (existing clients; implemented)
+    routes.py       POST /api/{func}  + /api/openapi.json (new; prefix configurable, may be empty)
     auth.py         login, opaque session tokens, get_remote_session (HWI)
     transaction.py  per-request commit / rollback / close
     config.py       settings

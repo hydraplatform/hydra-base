@@ -1,36 +1,98 @@
 """
 Authentication.
 
-Responsibilities:
-    * login(username, password): checks credentials (rate limited per IP and
-      per username), issues an opaque random session token.
-    * Session store: tokens are stored hashed in a DB table with expiry and
-      revocation. No pickled data, no files, no built-in signing key.
-    * Legacy carrier: the token is accepted from / set as the
-      ``beaker.session.id`` cookie so existing clients keep working;
-      ``Authorization: Bearer`` is accepted for new clients.
-    * get_remote_session(session_id): REQUIRED for interaction with HWI.
-      Validates a session created elsewhere and adopts it locally. The trust
-      mechanism between HWI and the server is to be documented in the
-      sessions issue before the session store is replaced.
-    * ``current_user(request)`` is the ONLY source of user_id for API calls.
+INTERIM implementation (issue: opaque sessions): sessions are the existing
+hydra_base Beaker sessions (``hydra_base.lib.service``), so a session created
+by this server, by hydra_base's own ``login`` or by HWI is understood by all of
+them. This module is the only place the server touches sessions, so replacing
+the store (opaque hashed tokens in a table, see the issue) changes only here.
 
-STATUS: interface only (issues: opaque sessions, auth hardening).
+Rules that already hold and must survive the replacement:
+    * ``current_user`` is the ONLY source of user_id for API calls; nothing in
+      the request body or the ``user_id`` cookie is trusted.
+    * a failed login attempt is committed even though the request fails, so
+      the failed-login counter and lockout work.
+    * ``get_remote_session`` is required for HWI.
 """
+import logging
+
+from .. import db
+from ..api.errors import AuthenticationFailed
+from ..exceptions import (HydraError, HydraLoginUserPasswordWrong,
+                          HydraLoginUserNotFound, HydraLoginUserMaxAttemptsExceeded)
+
+log = logging.getLogger(__name__)
+
+COOKIE_NAME = 'beaker.session.id'
 
 
-def login(username, password, client_ip=None):
-    raise NotImplementedError
+def _service():
+    from ..lib import service
+    return service
 
 
-def logout(token):
-    raise NotImplementedError
+def login(username, password):
+    """
+    Check credentials and create a session.
+    Returns ``(user_id, username, session_id)``; raises AuthenticationFailed.
+    Must be called inside a request transaction.
+    """
+    if not isinstance(username, str) or not username:
+        raise AuthenticationFailed()
+    if password is None:
+        raise AuthenticationFailed()
+    try:
+        user_id, session_id = _service().login(username, password)
+    except HydraLoginUserPasswordWrong:
+        #keep the incremented failed-login counter although the request fails
+        try:
+            db.DBSession.commit()
+        except Exception:
+            db.DBSession.rollback()
+            log.exception("Could not record a failed login")
+        raise AuthenticationFailed()
+    except (HydraLoginUserNotFound, HydraLoginUserMaxAttemptsExceeded):
+        raise AuthenticationFailed()
+    except HydraError:
+        raise AuthenticationFailed()
+    return int(user_id), username, session_id
+
+
+def user_for_session(session_id):
+    """Return ``(user_id, username)`` for a session id, or None."""
+    if not session_id:
+        return None
+    try:
+        session = _service().get_session_user(session_id)
+    except Exception:
+        log.exception("Session lookup failed")
+        return None
+    if session is None:
+        return None
+    user_id = session.get('user_id')
+    if user_id is None:
+        return None
+    return int(user_id), session.get('username')
+
+
+def logout(session_id):
+    if session_id:
+        _service().logout(session_id)
+    return 'OK'
 
 
 def get_remote_session(session_id):
-    raise NotImplementedError
+    """
+    Adopt a session created elsewhere (HWI). Returns ``(user_id, username)`` or
+    None if the session does not exist. The trust mechanism between HWI and
+    this server is to be defined in the sessions issue.
+    """
+    return user_for_session(session_id)
 
 
-def current_user(request):
-    """Return (user_id, username) for the request or raise AuthenticationFailed."""
-    raise NotImplementedError
+def current_user(session_id):
+    """Return ``(user_id, username)`` for the request's session or raise AuthenticationFailed."""
+    found = user_for_session(session_id)
+    if found is None:
+        raise AuthenticationFailed()
+    return found

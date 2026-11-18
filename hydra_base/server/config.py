@@ -1,24 +1,59 @@
 """
 Server settings. Values come from environment variables first, then the
-``[hydra_server]`` section of hydra.ini. Secrets (database URL, any signing
-or HWI trust keys) are read only from the environment and have no defaults.
+``[hydra_server]`` section of hydra.ini. Secrets (the database URL) are read
+only from the environment or the existing hydra.ini ``[mysqld] url`` and have
+no defaults here.
 
-Settings: host, port, json_path, rpc_path, max_body_bytes (default 200 MB),
-session_ttl, cookie flags (secure / samesite), login rate limits, workers.
-
-STATUS: interface only.
+Environment variables:
+    HYDRA_DB_URL          database URL (default: hydra.ini [mysqld] url)
+    HYDRA_SERVER_HOST     default hydra.ini [hydra_server] domain, else 127.0.0.1
+    HYDRA_SERVER_PORT     default hydra.ini [hydra_server] port, else 8080
+    HYDRA_JSON_PATH       default hydra.ini [hydra_server] json_path, else json
+    HYDRA_API_PREFIX      path prefix of the /<prefix>/<function> routes (default api; empty for none)
+    HYDRA_LEGACY_ROUTE    'N' to disable the legacy {func: args} route entirely (default Y)
+    HYDRA_MAX_BODY_BYTES  default 200 MB
+    HYDRA_COOKIE_SECURE   'Y' to mark the session cookie Secure (use behind TLS)
+    HYDRA_STRICT_ARGUMENTS 'Y' to reject (not ignore) unknown arguments on the legacy route
 """
-from dataclasses import dataclass
+import os
+from dataclasses import dataclass, field
+from typing import Optional
+
+DEFAULT_MAX_BODY = 200 * 1024 * 1024
+
+
+def _config(section, option, default):
+    from .. import config
+    try:
+        value = config.get(section, option, default)
+    except Exception:
+        value = default
+    return default if value is None else value
 
 
 @dataclass
 class Settings:
+    db_url: Optional[str] = None
     host: str = '127.0.0.1'
     port: int = 8080
     json_path: str = 'json'
-    rpc_path: str = 'rpc'
-    max_body_bytes: int = 200 * 1024 * 1024
+    api_prefix: str = 'api'  #POST /api/<function>
+    legacy_route: bool = True  #serve the {func: args} route for existing clients
+    max_body_bytes: int = DEFAULT_MAX_BODY
+    cookie_secure: bool = False
+    strict_arguments: bool = False  #legacy route ignores unknown arguments, like the old server
 
 
 def load_settings() -> Settings:
-    raise NotImplementedError
+    env = os.environ.get
+    return Settings(
+        db_url=env('HYDRA_DB_URL') or None,
+        host=env('HYDRA_SERVER_HOST') or _config('hydra_server', 'domain', '127.0.0.1'),
+        port=int(env('HYDRA_SERVER_PORT') or _config('hydra_server', 'port', 8080)),
+        json_path=(env('HYDRA_JSON_PATH') or _config('hydra_server', 'json_path', 'json')).strip('/'),
+        api_prefix=(env('HYDRA_API_PREFIX') if env('HYDRA_API_PREFIX') is not None else _config('hydra_server', 'api_prefix', 'api')).strip('/'),
+        legacy_route=(env('HYDRA_LEGACY_ROUTE') or _config('hydra_server', 'legacy_route', 'Y')).upper() != 'N',
+        max_body_bytes=int(env('HYDRA_MAX_BODY_BYTES') or DEFAULT_MAX_BODY),
+        cookie_secure=(env('HYDRA_COOKIE_SECURE') or 'N').upper() == 'Y',
+        strict_arguments=(env('HYDRA_STRICT_ARGUMENTS') or 'N').upper() == 'Y',
+    )

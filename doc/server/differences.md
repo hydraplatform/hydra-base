@@ -28,6 +28,14 @@ Where the new server deliberately behaves differently from the Spyne server.
 
 ## Behaviour kept for compatibility
 
+* Argument matching follows the old Spyne server: an argument object is
+  matched to parameters by name and a list by position. Unknown names are
+  ignored (and logged) on the legacy route; set `HYDRA_STRICT_ARGUMENTS=Y` to
+  reject them with 400. The new `/rpc` route is always strict. The remote
+  client only ever sent keyword arguments or its first positional argument
+  as the whole argument object, so positional calls through it (e.g.
+  `client.get_project(5)`) never worked against the old server and still do not.
+
 * Defaults of the old server are applied on the legacy route when a client
   omits a parameter (`legacy_defaults`), including defaults that differ from
   hydra_base's own, e.g. `get_network` omits attributes and results but
@@ -39,3 +47,14 @@ Where the new server deliberately behaves differently from the Spyne server.
   (`delete_user`, `update_user_password`, `get_user_roles`,
   `get_user_permissions`, `get_projects`) it is mapped to that function's
   target parameter; the caller's identity always comes from the session.
+
+## Interim
+
+* Sessions are still the Beaker sessions in `hydra_base.lib.service`, so a
+  session made by HWI or by hydra_base's own `login` is understood. They are
+  replaced under the sessions issue; only `hydra_base/server/auth.py` changes.
+* A failed login is committed (the old server rolled it back, so the lockout
+  counter never advanced).
+* A failed commit is reported to the client as an error. hydra_base's
+  `commit_transaction()` logs it and carries on, so the old server could
+  answer success for work that was not saved.

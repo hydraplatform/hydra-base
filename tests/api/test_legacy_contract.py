@@ -61,17 +61,22 @@ def test_ignored_parameters_are_accepted_and_dropped():
     k = kw('add_rule', {'rule': {'name': 'r'}, 'include_network_users': 'Y'})
     assert 'include_network_users' not in k
     with pytest.raises(BadRequest):
-        kw('add_rule', {'rule': {'name': 'r'}, 'bogus': 1})
+        bind_arguments(REG.get('add_rule'), {'rule': {'name': 'r'}, 'bogus': 1}, user_id=7)
+    #...but the legacy route ignores unknown arguments, as the old server did
+    _, k = bind_arguments(REG.get('add_rule'), {'rule': {'name': 'r'}, 'bogus': 1},
+                          user_id=7, strict=False)
+    assert 'bogus' not in k
 
 
 def test_search_datasets_accepts_the_old_parameter_names():
     k = kw('search_datasets', {'name': 'flow', 'metadata_name': 'source', 'inc_metadata': 'Y'})
     assert k['dataset_name'] == 'flow' and k['metadata_key'] == 'source'
     assert k['inc_metadata'] == 'Y'  #hydra_base compares this flag as a string
-    #the old 'dimension' and 'unit' filters never worked and do not exist: rejected, not ignored
+    #the old 'dimension' and 'unit' filters never worked and do not exist: always rejected
     for old in ('dimension', 'unit'):
-        with pytest.raises(BadRequest):
-            kw('search_datasets', {old: 'x'})
+        for strict in (True, False):
+            with pytest.raises(BadRequest, match='not supported'):
+                bind_arguments(REG.get('search_datasets'), {old: 'x'}, user_id=7, strict=strict)
 
 
 def test_delete_duplicate_resourceattributes_can_be_scoped_to_a_network():

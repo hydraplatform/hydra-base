@@ -1,0 +1,198 @@
+"""
+The current API: one route per exposed function.
+
+    POST /api/<function>       body: {<arguments>}   (empty body = no arguments)
+    POST /api/login            body: {"username", "password"} -> {user_id, username, session_id}
+    POST /api/logout
+    GET  /api/openapi.json     schema generated from the registry
+
+The prefix (``api``) is ``HYDRA_API_PREFIX`` / ``[hydra_server] api_prefix``;
+it may be empty to serve ``/<function>``.
+
+Compared with the legacy route:
+  * unknown arguments are rejected (400), never ignored
+  * defaults are those of the hydra_base function (no legacy defaults or
+    ignored names); the old parameter names (``legacy_params``) are still
+    accepted so existing client code keeps working
+  * the session is the ``beaker.session.id`` cookie or ``Authorization: Bearer <session_id>``
+  * results are the bare JSON value; errors are ``{faultcode, faultstring}``
+
+Routes are generated from the registry, so a new function appears here with
+no other change. A function whose name collides with a server path is refused
+at start-up.
+"""
+import json
+import logging
+import time
+
+from starlette.concurrency import run_in_threadpool
+from starlette.responses import JSONResponse
+from starlette.routing import Route
+
+from ..api import adapter
+from ..api.errors import BadRequest
+from . import auth
+from .legacy import JSONResult, _fault_response, _set_session_cookie, read_body
+from .transaction import request_transaction
+
+log = logging.getLogger(__name__)
+
+#always served here, so no API function may use these names
+SERVER_NAMES = ('login', 'logout', 'openapi.json')
+
+
+def reserved_names(settings):
+    names = set(SERVER_NAMES)
+    if not settings.api_prefix:  #sharing the root with the server's own paths
+        names |= {'health', settings.json_path}
+    return names
+
+
+def check_names(registry, settings):
+    if settings.api_prefix and settings.legacy_route and settings.api_prefix == settings.json_path:
+        raise RuntimeError("api_prefix and json_path must differ")
+    clash = sorted(set(registry.names()) & reserved_names(settings))
+    if clash:
+        raise RuntimeError("API function name(s) clash with server paths: %s" % ', '.join(clash))
+
+
+def _prefix(settings):
+    return '/' + settings.api_prefix if settings.api_prefix else ''
+
+
+def session_id_from(request):
+    header = request.headers.get('authorization', '')
+    if header.lower().startswith('bearer '):
+        return header[7:].strip() or None
+    return request.cookies.get(auth.COOKIE_NAME)
+
+
+def parse_args(raw):
+    if not raw.strip():
+        return {}
+    try:
+        args = json.loads(raw)
+    except (ValueError, UnicodeDecodeError):
+        raise BadRequest("The request body is not valid JSON")
+    if args is None:
+        return {}
+    if not isinstance(args, dict):
+        raise BadRequest("The request body must be a JSON object of named arguments")
+    return args
+
+
+def _call(entry, raw, session_id):
+    try:
+        args = parse_args(raw)
+        user_id = auth.current_user(session_id)[0] if entry.auth else None
+        start = time.time()
+        with request_transaction():
+            result = adapter.call(entry, args, user_id=user_id, legacy=False, strict=True)
+        log.info("%s took %.3fs", entry.name, time.time() - start)
+        return JSONResult(result)
+    except Exception as exc:
+        return _fault_response(exc)
+
+
+def _login(raw, settings):
+    try:
+        args = parse_args(raw)
+        with request_transaction():
+            user_id, username, session_id = auth.login(args.get('username'), args.get('password'))
+        response = JSONResult({'user_id': user_id, 'username': username, 'session_id': session_id})
+        _set_session_cookie(response, session_id, settings)
+        return response
+    except Exception as exc:
+        return _fault_response(exc)
+
+
+def _logout(session_id):
+    try:
+        auth.logout(session_id)
+        response = JSONResult('OK')
+        response.delete_cookie(auth.COOKIE_NAME, path='/')
+        return response
+    except Exception as exc:
+        return _fault_response(exc)
+
+
+def _function_endpoint(entry, settings):
+    async def endpoint(request):
+        try:
+            raw = await read_body(request, settings.max_body_bytes)
+        except BadRequest as exc:
+            return _fault_response(exc)
+        return await run_in_threadpool(_call, entry, raw, session_id_from(request))
+    return endpoint
+
+
+def build_openapi(registry, settings):
+    prefix = _prefix(settings)
+    fault = {'description': 'Error', 'content': {'application/json': {'schema': {
+        'type': 'object', 'properties': {'faultcode': {'type': 'string'}, 'faultstring': {'type': 'string'}}}}}}
+    paths = {}
+    for entry in registry.entries():
+        props, required = {}, []
+        for p in entry.params:
+            schema = {}
+            if p.annotation:
+                schema['description'] = 'Python type: %s' % p.annotation
+            if p.required:
+                required.append(p.name)
+            else:
+                try:
+                    json.dumps(p.default)
+                    schema['default'] = p.default
+                except TypeError:
+                    schema['default'] = repr(p.default)
+            props[p.name] = schema
+        body = {'type': 'object', 'properties': props, 'additionalProperties': False}
+        if required:
+            body['required'] = required
+        op = {
+            'operationId': entry.name,
+            'summary': (entry.func.__doc__ or '').strip().split('\n')[0],
+            'requestBody': {'required': bool(required), 'content': {'application/json': {'schema': body}}},
+            'responses': {'200': {'description': 'The function result (JSON)'},
+                          '400': fault, '401': fault, '403': fault, '404': fault, '500': fault},
+        }
+        if entry.auth:
+            op['security'] = [{'sessionCookie': []}, {'bearer': []}]
+        if entry.deprecated:
+            op['deprecated'] = True
+        paths['%s/%s' % (prefix, entry.name)] = {'post': op}
+    return {
+        'openapi': '3.0.3',
+        'info': {'title': 'Hydra API', 'version': '1'},
+        'paths': paths,
+        'components': {'securitySchemes': {
+            'sessionCookie': {'type': 'apiKey', 'in': 'cookie', 'name': auth.COOKIE_NAME},
+            'bearer': {'type': 'http', 'scheme': 'bearer'}}},
+    }
+
+
+def build_routes(registry, settings):
+    check_names(registry, settings)
+    prefix = _prefix(settings)
+    schema = build_openapi(registry, settings)
+
+    async def login(request):
+        try:
+            raw = await read_body(request, 64 * 1024)
+        except BadRequest as exc:
+            return _fault_response(exc)
+        return await run_in_threadpool(_login, raw, settings)
+
+    async def logout(request):
+        return await run_in_threadpool(_logout, session_id_from(request))
+
+    async def openapi(request):
+        return JSONResponse(schema)
+
+    routes = [Route(prefix + '/login', login, methods=['POST']),
+              Route(prefix + '/logout', logout, methods=['POST']),
+              Route(prefix + '/openapi.json', openapi, methods=['GET'])]
+    for entry in registry.entries():
+        routes.append(Route('%s/%s' % (prefix, entry.name), _function_endpoint(entry, settings),
+                            methods=['POST']))
+    return routes

@@ -8,7 +8,7 @@ that local and remote calls behave identically.
 Argument rules (``bind_arguments``):
     * payload is a dict of named arguments, or a list of positional ones
     * names are checked against the registry signature; unknown names are
-      rejected, never forwarded
+      rejected (or, in non-strict mode, ignored), never forwarded
     * ``user_id`` (and any other server-supplied name) is dropped from the
       payload and set from the authenticated session
     * ``legacy_params`` rename old names (applied before server-supplied names
@@ -24,9 +24,12 @@ bytes encodings) until the golden corpus pins the legacy output format.
 import datetime
 import decimal
 import enum
+import logging
 
 from .errors import AuthenticationFailed, BadRequest
 from .registry import ExposedFunction, SERVER_SUPPLIED, SESSION_USER
+
+log = logging.getLogger(__name__)
 
 _TRUE = ('y', 'yes', 'true', '1')
 _FALSE = ('n', 'no', 'false', '0')
@@ -57,10 +60,14 @@ def _to_json_object(value):
     return value
 
 
-def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True) -> tuple:
+def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True) -> tuple:
     """
     Validate a wire payload against ``entry``'s signature and return
     ``(args, kwargs)`` ready to call ``entry.func``.
+
+    With ``strict=False`` argument names the function does not have are
+    ignored (and logged), as the old Spyne server did. Names listed in
+    ``entry.unsupported`` are rejected in either mode.
     """
     if payload is None:
         payload = {}
@@ -83,8 +90,13 @@ def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True) -
             continue  #never accepted from a client / accepted and unused
         else:
             target = key
+        if key in entry.unsupported:
+            raise BadRequest("%s: parameter %r is not supported" % (entry.name, key))
         if target not in entry.param_names:
-            raise BadRequest("%s: unknown parameter %r" % (entry.name, key))
+            if strict:
+                raise BadRequest("%s: unknown parameter %r" % (entry.name, key))
+            log.warning("%s: ignoring unknown parameter %r", entry.name, key)
+            continue
         if target in named:
             raise BadRequest("%s: parameter %r given twice" % (entry.name, target))
         named[target] = value
@@ -143,7 +155,7 @@ def prepare_result(result):
     return prepare_result(dict(vars(result))) if hasattr(result, '__dict__') else str(result)
 
 
-def call(entry: ExposedFunction, payload, user_id=None, legacy=True):
+def call(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True):
     """bind_arguments -> entry.func(...) -> prepare_result."""
-    args, kwargs = bind_arguments(entry, payload, user_id=user_id, legacy=legacy)
+    args, kwargs = bind_arguments(entry, payload, user_id=user_id, legacy=legacy, strict=strict)
     return prepare_result(entry.func(*args, **kwargs))

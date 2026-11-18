@@ -14,7 +14,8 @@
           "name": "group_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_link": {
       "aliases": [],
@@ -30,7 +31,8 @@
           "name": "link_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_network": {
       "aliases": [],
@@ -46,7 +48,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_node": {
       "aliases": [],
@@ -62,7 +65,8 @@
           "name": "node_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_rule": {
       "aliases": [],
@@ -78,7 +82,8 @@
           "name": "rule_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_scenario": {
       "aliases": [],
@@ -94,7 +99,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "activate_template": {
       "aliases": [],
@@ -110,7 +116,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_attribute": {
       "aliases": [],
@@ -131,7 +138,8 @@
           "name": "check_existing",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_attribute_group": {
       "aliases": [],
@@ -147,7 +155,8 @@
           "name": "attributegroup",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_attribute_group_items": {
       "aliases": [],
@@ -163,7 +172,8 @@
           "name": "attributegroupitems",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_attributes": {
       "aliases": [],
@@ -179,7 +189,8 @@
           "name": "attrs",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_child_template": {
       "aliases": [],
@@ -205,7 +216,8 @@
           "name": "description",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_child_templatetype": {
       "aliases": [],
@@ -226,7 +238,8 @@
           "name": "child_template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_child_typeattr": {
       "aliases": [],
@@ -247,7 +260,8 @@
           "name": "child_template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_data_to_attribute": {
       "aliases": [],
@@ -273,7 +287,8 @@
           "name": "dataset",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_dataset": {
       "aliases": [],
@@ -317,7 +332,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_dataset_collection": {
       "aliases": [],
@@ -333,7 +349,8 @@
           "name": "collection",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_dataset_to_collection": {
       "aliases": [],
@@ -354,7 +371,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_datasets_to_collection": {
       "aliases": [],
@@ -375,7 +393,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_dimension": {
       "aliases": [],
@@ -391,7 +410,8 @@
           "name": "dimension",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_file": {
       "aliases": [],
@@ -422,7 +442,8 @@
           "name": "file",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_group": {
       "aliases": [],
@@ -443,7 +464,8 @@
           "name": "group",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_group_attribute": {
       "aliases": [],
@@ -476,7 +498,8 @@
           "name": "error_on_duplicate",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_group_attrs_from_type": {
       "aliases": [],
@@ -497,7 +520,8 @@
           "name": "group_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_image": {
       "aliases": [],
@@ -518,7 +542,8 @@
           "name": "file",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_link": {
       "aliases": [],
@@ -539,7 +564,8 @@
           "name": "link",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_link_attribute": {
       "aliases": [],
@@ -572,7 +598,8 @@
           "name": "error_on_duplicate",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_link_attrs_from_type": {
       "aliases": [],
@@ -593,7 +620,8 @@
           "name": "link_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_link_note": {
       "aliases": [],
@@ -614,7 +642,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_links": {
       "aliases": [],
@@ -635,7 +664,8 @@
           "name": "links",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_network": {
       "aliases": [],
@@ -653,7 +683,8 @@
           "name": "network",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_network_attribute": {
       "aliases": [],
@@ -686,7 +717,8 @@
           "name": "error_on_duplicate",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_network_attrs_from_type": {
       "aliases": [],
@@ -707,7 +739,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_network_note": {
       "aliases": [],
@@ -728,7 +761,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_node": {
       "aliases": [],
@@ -749,7 +783,8 @@
           "name": "node",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_node_attribute": {
       "aliases": [],
@@ -782,7 +817,8 @@
           "name": "error_on_duplicate",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_node_attrs_from_type": {
       "aliases": [],
@@ -803,7 +839,8 @@
           "name": "node_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_node_note": {
       "aliases": [],
@@ -824,7 +861,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_nodes": {
       "aliases": [],
@@ -845,7 +883,8 @@
           "name": "nodes",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_perm": {
       "aliases": [],
@@ -861,7 +900,8 @@
           "name": "perm",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_project": {
       "aliases": [],
@@ -877,7 +917,8 @@
           "name": "project",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_project_note": {
       "aliases": [],
@@ -898,7 +939,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resource_attribute": {
       "aliases": [],
@@ -938,7 +980,8 @@
           "name": "error_on_duplicate",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resource_attributes": {
       "aliases": [],
@@ -954,7 +997,8 @@
           "name": "resource_attributes",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resource_attrs_from_type": {
       "aliases": [],
@@ -980,7 +1024,8 @@
           "name": "resource_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resource_note": {
       "aliases": [],
@@ -1006,7 +1051,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resourcegroup": {
       "aliases": [],
@@ -1027,7 +1073,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resourcegroup_note": {
       "aliases": [],
@@ -1048,7 +1095,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_resourcegroupitem": {
       "aliases": [],
@@ -1069,7 +1117,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_role": {
       "aliases": [],
@@ -1085,7 +1134,8 @@
           "name": "role",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_rule": {
       "aliases": [],
@@ -1103,7 +1153,8 @@
           "name": "rule",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_rule_type_definition": {
       "aliases": [],
@@ -1119,7 +1170,8 @@
           "name": "ruletypedefinition",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_rules": {
       "aliases": [],
@@ -1137,7 +1189,8 @@
           "name": "rules",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_scenario": {
       "aliases": [],
@@ -1160,7 +1213,8 @@
           "name": "scenario",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_scenario_note": {
       "aliases": [],
@@ -1181,7 +1235,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_template": {
       "aliases": [],
@@ -1199,7 +1254,8 @@
           "name": "template",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_templatetype": {
       "aliases": [],
@@ -1215,7 +1271,8 @@
           "name": "templatetype",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_typeattr": {
       "aliases": [],
@@ -1231,7 +1288,8 @@
           "name": "typeattr",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_unit": {
       "aliases": [],
@@ -1247,7 +1305,8 @@
           "name": "unit",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "add_user": {
       "aliases": [],
@@ -1263,7 +1322,8 @@
           "name": "user",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "apply_template_to_network": {
       "aliases": [],
@@ -1284,7 +1344,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "apply_unit_to_network_rs": {
       "aliases": [],
@@ -1315,7 +1376,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "assign_type_to_resource": {
       "aliases": [],
@@ -1341,7 +1403,8 @@
           "name": "resource_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "assign_types_to_resources": {
       "aliases": [],
@@ -1362,7 +1425,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "bulk_insert_data": {
       "aliases": [],
@@ -1380,7 +1444,8 @@
           "name": "data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "bulk_set_network_owners": {
       "aliases": [],
@@ -1396,7 +1461,8 @@
           "name": "network_owners",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "bulk_set_project_owners": {
       "aliases": [],
@@ -1412,7 +1478,8 @@
           "name": "project_owners",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "bulk_update_resourcedata": {
       "aliases": [],
@@ -1433,7 +1500,8 @@
           "name": "resource_scenarios",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "check_attr_dimension": {
       "aliases": [],
@@ -1449,7 +1517,8 @@
           "name": "attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "check_attribute_mapping_exists": {
       "aliases": [],
@@ -1470,7 +1539,8 @@
           "name": "resource_attr_id_target",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "check_consistency": {
       "aliases": [],
@@ -1493,7 +1563,8 @@
           "name": "dimension",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "check_dataset_in_collection": {
       "aliases": [],
@@ -1514,7 +1585,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "check_type_compatibility": {
       "aliases": [],
@@ -1535,7 +1607,8 @@
           "name": "type_2_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clean_up_network": {
       "aliases": [],
@@ -1551,7 +1624,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_dataset": {
       "aliases": [],
@@ -1567,7 +1641,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_network": {
       "aliases": [],
@@ -1630,7 +1705,8 @@
           "name": "creator_is_owner",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_project": {
       "aliases": [],
@@ -1666,7 +1742,8 @@
           "name": "creator_is_owner",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_rule": {
       "aliases": [],
@@ -1694,7 +1771,8 @@
           "name": "target_ref_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_scenario": {
       "aliases": [],
@@ -1720,7 +1798,8 @@
           "name": "scenario_name",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "clone_templatetype": {
       "aliases": [],
@@ -1741,7 +1820,8 @@
           "name": "name",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "compare_scenarios": {
       "aliases": [],
@@ -1772,7 +1852,8 @@
           "name": "include_results",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "convert_dataset": {
       "aliases": [],
@@ -1795,7 +1876,8 @@
           "name": "target_unit_abbreviation",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "convert_unit": {
       "aliases": [],
@@ -1821,7 +1903,8 @@
           "name": "unit2",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "convert_units": {
       "aliases": [],
@@ -1850,7 +1933,8 @@
           "name": "target_measure_or_unit_abbreviation",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "copy_data_from_scenario": {
       "aliases": [],
@@ -1878,7 +1962,8 @@
           "name": "target_scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "create_child_scenario": {
       "aliases": [],
@@ -1901,7 +1986,8 @@
           "name": "child_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "deactivate_template": {
       "aliases": [],
@@ -1917,7 +2003,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_all_duplicate_attributes": {
       "aliases": [],
@@ -1927,7 +2014,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "delete_attribute": {
       "aliases": [],
@@ -1943,7 +2031,8 @@
           "name": "attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_attribute_group": {
       "aliases": [],
@@ -1959,7 +2048,8 @@
           "name": "group_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_attribute_group_items": {
       "aliases": [],
@@ -1975,7 +2065,8 @@
           "name": "attributegroupitems",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_attribute_mapping": {
       "aliases": [],
@@ -1996,7 +2087,8 @@
           "name": "resource_attr_b",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_dataset": {
       "aliases": [],
@@ -2012,7 +2104,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_dataset_collection": {
       "aliases": [],
@@ -2028,7 +2121,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_dimension": {
       "aliases": [],
@@ -2044,7 +2138,8 @@
           "name": "dimension_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_duplicate_resourceattributes": {
       "aliases": [],
@@ -2060,7 +2155,8 @@
           "name": "network_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_group": {
       "aliases": [],
@@ -2085,7 +2181,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_link": {
       "aliases": [],
@@ -2106,7 +2203,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_mappings_in_network": {
       "aliases": [],
@@ -2127,7 +2225,8 @@
           "name": "network_2_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_network": {
       "aliases": [],
@@ -2148,7 +2247,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_node": {
       "aliases": [],
@@ -2169,7 +2269,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_perm": {
       "aliases": [],
@@ -2185,7 +2286,8 @@
           "name": "perm_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_project": {
       "aliases": [],
@@ -2201,7 +2303,8 @@
           "name": "project_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resource_attribute": {
       "aliases": [],
@@ -2217,7 +2320,8 @@
           "name": "resource_attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resource_scenario": {
       "aliases": [],
@@ -2243,7 +2347,8 @@
           "name": "quiet",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resource_scenarios": {
       "aliases": [],
@@ -2269,7 +2374,8 @@
           "name": "quiet",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resourceattr": {
       "aliases": [],
@@ -2285,7 +2391,8 @@
           "name": "resource_attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resourcedata": {
       "aliases": [],
@@ -2311,7 +2418,8 @@
           "name": "quiet",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resourcegroup": {
       "aliases": [],
@@ -2334,7 +2442,8 @@
           "name": "purge_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_resourcegroupitem": {
       "aliases": [],
@@ -2350,7 +2459,8 @@
           "name": "item_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_role": {
       "aliases": [],
@@ -2366,7 +2476,8 @@
           "name": "role_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_role_perm": {
       "aliases": [],
@@ -2387,7 +2498,8 @@
           "name": "perm_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_rule": {
       "aliases": [],
@@ -2403,7 +2515,8 @@
           "name": "rule_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_scenario": {
       "aliases": [],
@@ -2419,7 +2532,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_template": {
       "aliases": [],
@@ -2440,7 +2554,8 @@
           "name": "delete_resourcetypes",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_templatetype": {
       "aliases": [],
@@ -2476,7 +2591,8 @@
           "name": "delete_children",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_typeattr": {
       "aliases": [],
@@ -2492,7 +2608,8 @@
           "name": "typeattr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_unit": {
       "aliases": [],
@@ -2508,7 +2625,8 @@
           "name": "unit_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_user": {
       "aliases": [],
@@ -2526,7 +2644,8 @@
           "name": "deleted_user_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "delete_user_role": {
       "aliases": [],
@@ -2547,7 +2666,8 @@
           "name": "role_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_attributes": {
       "aliases": [],
@@ -2583,7 +2703,8 @@
           "name": "include_hierarchy",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_dataset_collections": {
       "aliases": [],
@@ -2593,7 +2714,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_all_group_attributes": {
       "aliases": [],
@@ -2614,7 +2736,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_group_data": {
       "aliases": [],
@@ -2645,7 +2768,8 @@
           "name": "include_metadata",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_link_attributes": {
       "aliases": [],
@@ -2666,7 +2790,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_link_data": {
       "aliases": [],
@@ -2697,7 +2822,8 @@
           "name": "include_metadata",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_network_attributes": {
       "aliases": [],
@@ -2718,7 +2844,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_network_owners": {
       "aliases": [],
@@ -2734,7 +2861,8 @@
           "name": "network_ids",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_node_attributes": {
       "aliases": [],
@@ -2755,7 +2883,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_node_data": {
       "aliases": [],
@@ -2786,7 +2915,8 @@
           "name": "include_metadata",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_perms": {
       "aliases": [],
@@ -2796,7 +2926,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_all_project_owners": {
       "aliases": [],
@@ -2812,7 +2943,8 @@
           "name": "project_ids",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_resource_attributes": {
       "aliases": [],
@@ -2841,7 +2973,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_resource_attributes_in_network": {
       "aliases": [],
@@ -2867,7 +3000,8 @@
           "name": "include_resources",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_resource_data": {
       "aliases": [],
@@ -2905,7 +3039,8 @@
           "name": "include_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_all_roles": {
       "aliases": [],
@@ -2915,7 +3050,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_all_users": {
       "aliases": [],
@@ -2925,7 +3061,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_attribute_by_id": {
       "aliases": [],
@@ -2941,7 +3078,8 @@
           "name": "attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attribute_by_name_and_dimension": {
       "aliases": [],
@@ -2972,7 +3110,8 @@
           "name": "project_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attribute_datasets": {
       "aliases": [],
@@ -2998,7 +3137,8 @@
           "name": "get_parent_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attribute_group": {
       "aliases": [],
@@ -3014,7 +3154,8 @@
           "name": "group_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attribute_item_groups": {
       "aliases": [],
@@ -3035,7 +3176,8 @@
           "name": "attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attributes": {
       "aliases": [],
@@ -3071,7 +3213,8 @@
           "name": "include_hierarchy",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attributes_by_id": {
       "aliases": [],
@@ -3087,7 +3230,8 @@
           "name": "attr_ids",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_attributes_for_resource": {
       "aliases": [],
@@ -3126,7 +3270,8 @@
           "name": "include_metadata",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_collection_datasets": {
       "aliases": [],
@@ -3142,7 +3287,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_collections_like_name": {
       "aliases": [],
@@ -3158,7 +3304,8 @@
           "name": "collection_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dataset": {
       "aliases": [],
@@ -3174,7 +3321,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dataset_collection": {
       "aliases": [],
@@ -3190,7 +3338,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dataset_collection_by_name": {
       "aliases": [],
@@ -3206,7 +3355,8 @@
           "name": "collection_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dataset_scenarios": {
       "aliases": [],
@@ -3222,7 +3372,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_datasets": {
       "aliases": [],
@@ -3238,7 +3389,8 @@
           "name": "dataset_ids",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dimension": {
       "aliases": [],
@@ -3259,7 +3411,8 @@
           "name": "do_accept_dimension_id_none",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dimension_by_name": {
       "aliases": [],
@@ -3275,7 +3428,8 @@
           "name": "dimension_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dimension_by_unit_id": {
       "aliases": [],
@@ -3296,7 +3450,8 @@
           "name": "do_accept_unit_id_none",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dimension_by_unit_measure_or_abbreviation": {
       "aliases": [],
@@ -3312,7 +3467,8 @@
           "name": "measure_or_unit_abbreviation",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_dimensions": {
       "aliases": [],
@@ -3322,7 +3478,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_empty_dimension": {
       "aliases": [],
@@ -3332,7 +3489,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_failed_login_count": {
       "aliases": [],
@@ -3348,7 +3506,8 @@
           "name": "username",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_file": {
       "aliases": [],
@@ -3374,7 +3533,8 @@
           "name": "name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_group_attributegroup_items": {
       "aliases": [],
@@ -3395,7 +3555,8 @@
           "name": "group_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_group_attributes": {
       "aliases": [],
@@ -3416,7 +3577,8 @@
           "name": "type_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_image": {
       "aliases": [],
@@ -3432,7 +3594,8 @@
           "name": "name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_link": {
       "aliases": [],
@@ -3453,7 +3616,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_link_attributes": {
       "aliases": [],
@@ -3474,7 +3638,8 @@
           "name": "type_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_link_data": {
       "aliases": [],
@@ -3547,7 +3712,8 @@
           "name": "exclude_data_type_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_link_notes": {
       "aliases": [],
@@ -3563,7 +3729,8 @@
           "name": "link_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_mappings_in_network": {
       "aliases": [],
@@ -3584,7 +3751,8 @@
           "name": "network_2_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_matching_resource_types": {
       "aliases": [],
@@ -3605,7 +3773,8 @@
           "name": "resource_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_max_login_attempts": {
       "aliases": [],
@@ -3615,7 +3784,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_metadata": {
       "aliases": [],
@@ -3631,7 +3801,8 @@
           "name": "dataset_ids",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_multiple_vals_at_time": {
       "aliases": [],
@@ -3652,7 +3823,8 @@
           "name": "timestamps",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network": {
       "aliases": [],
@@ -3712,7 +3884,8 @@
           "name": "include_topology",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_as_xml_template": {
       "aliases": [],
@@ -3728,7 +3901,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_attributegroup_items": {
       "aliases": [],
@@ -3744,7 +3918,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_attributes": {
       "aliases": [],
@@ -3765,7 +3940,8 @@
           "name": "type_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_by_name": {
       "aliases": [],
@@ -3786,7 +3962,8 @@
           "name": "network_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_data": {
       "aliases": [],
@@ -3859,7 +4036,8 @@
           "name": "exclude_data_type_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_extents": {
       "aliases": [],
@@ -3875,7 +4053,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_notes": {
       "aliases": [],
@@ -3891,7 +4070,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_project": {
       "aliases": [],
@@ -3907,7 +4087,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_network_rules": {
       "aliases": [],
@@ -3930,7 +4111,8 @@
           "name": "summary",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_networks": {
       "aliases": [],
@@ -3953,7 +4135,8 @@
           "name": "include_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node": {
       "aliases": [],
@@ -3974,7 +4157,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node_attribute_data": {
       "aliases": [],
@@ -3995,7 +4179,8 @@
           "name": "node_ids",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node_attributes": {
       "aliases": [],
@@ -4016,7 +4201,8 @@
           "name": "type_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node_data": {
       "aliases": [],
@@ -4089,7 +4275,8 @@
           "name": "exclude_data_type_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node_mappings": {
       "aliases": [],
@@ -4110,7 +4297,8 @@
           "name": "node_2_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_node_notes": {
       "aliases": [],
@@ -4126,7 +4314,8 @@
           "name": "node_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_note": {
       "aliases": [],
@@ -4142,7 +4331,8 @@
           "name": "note_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_perm": {
       "aliases": [],
@@ -4158,7 +4348,8 @@
           "name": "perm_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_perm_by_code": {
       "aliases": [],
@@ -4174,7 +4365,8 @@
           "name": "perm_code",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project": {
       "aliases": [],
@@ -4195,7 +4387,8 @@
           "name": "include_deleted_networks",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project_attribute_data": {
       "aliases": [],
@@ -4211,7 +4404,8 @@
           "name": "project_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project_by_name": {
       "aliases": [],
@@ -4227,7 +4421,8 @@
           "name": "project_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project_by_network_id": {
       "aliases": [],
@@ -4243,7 +4438,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project_hierarchy": {
       "aliases": [],
@@ -4259,7 +4455,8 @@
           "name": "project_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_project_notes": {
       "aliases": [],
@@ -4275,7 +4472,8 @@
           "name": "project_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_projects": {
       "aliases": [],
@@ -4310,7 +4508,8 @@
           "name": "project_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_remaining_login_attempts": {
       "aliases": [],
@@ -4326,7 +4525,8 @@
           "name": "username",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resource_attributes": {
       "aliases": [],
@@ -4352,7 +4552,8 @@
           "name": "type_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resource_data": {
       "aliases": [],
@@ -4431,7 +4632,8 @@
           "name": "exclude_data_type_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resource_rules": {
       "aliases": [],
@@ -4459,7 +4661,8 @@
           "name": "summary",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resource_scenario": {
       "aliases": [],
@@ -4485,7 +4688,8 @@
           "name": "get_parent_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resourcegroup": {
       "aliases": [],
@@ -4506,7 +4710,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resourcegroup_data": {
       "aliases": [],
@@ -4579,7 +4784,8 @@
           "name": "exclude_data_type_values",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resourcegroup_notes": {
       "aliases": [],
@@ -4595,7 +4801,8 @@
           "name": "resourcegroup_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resourcegroupitems": {
       "aliases": [],
@@ -4621,7 +4828,8 @@
           "name": "get_parent_items",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_resources_of_type": {
       "aliases": [],
@@ -4642,7 +4850,8 @@
           "name": "type_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_role": {
       "aliases": [],
@@ -4658,7 +4867,8 @@
           "name": "role_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_role_by_code": {
       "aliases": [],
@@ -4674,7 +4884,8 @@
           "name": "role_code",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_rule": {
       "aliases": [],
@@ -4690,7 +4901,8 @@
           "name": "rule_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_rule_type_definition": {
       "aliases": [],
@@ -4706,7 +4918,8 @@
           "name": "typecode",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_rule_type_definitions": {
       "aliases": [],
@@ -4716,7 +4929,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_rules_of_type": {
       "aliases": [],
@@ -4737,7 +4951,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_scenario": {
       "aliases": [],
@@ -4792,7 +5007,8 @@
           "name": "include_attr",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_scenario_by_name": {
       "aliases": [],
@@ -4831,7 +5047,8 @@
           "name": "include_group_items",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_scenario_data": {
       "aliases": [],
@@ -4852,7 +5069,8 @@
           "name": "get_parent_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_scenario_notes": {
       "aliases": [],
@@ -4868,7 +5086,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_scenarios": {
       "aliases": [],
@@ -4884,7 +5103,8 @@
           "name": "scenario_ids",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_template": {
       "aliases": [],
@@ -4900,7 +5120,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_template_as_dict": {
       "aliases": [],
@@ -4916,7 +5137,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_template_as_xml": {
       "aliases": [],
@@ -4932,7 +5154,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_template_attributes": {
       "aliases": [],
@@ -4948,7 +5171,8 @@
           "name": "template_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_template_by_name": {
       "aliases": [],
@@ -4966,7 +5190,8 @@
           "name": "name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_templates": {
       "aliases": [],
@@ -4987,7 +5212,8 @@
           "name": "include_inactive",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_templatetype": {
       "aliases": [],
@@ -5008,7 +5234,8 @@
           "name": "include_parent_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_templatetype_by_name": {
       "aliases": [],
@@ -5029,7 +5256,8 @@
           "name": "type_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_typeattr": {
       "aliases": [],
@@ -5050,7 +5278,8 @@
           "name": "include_parent_data",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_types_by_attr": {
       "aliases": [],
@@ -5076,7 +5305,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_unit": {
       "aliases": [],
@@ -5092,7 +5322,8 @@
           "name": "unit_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_unit_by_abbreviation": {
       "aliases": [],
@@ -5110,7 +5341,8 @@
           "name": "unit_abbreviation",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_units": {
       "aliases": [],
@@ -5120,7 +5352,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     },
     "get_user_by_name": {
       "aliases": [],
@@ -5138,7 +5371,8 @@
           "name": "uname",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_user_permissions": {
       "aliases": [],
@@ -5156,7 +5390,8 @@
           "name": "uid",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_user_roles": {
       "aliases": [],
@@ -5174,7 +5409,8 @@
           "name": "uid",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_username": {
       "aliases": [],
@@ -5190,7 +5426,8 @@
           "name": "uid",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_val_at_time": {
       "aliases": [],
@@ -5211,7 +5448,8 @@
           "name": "timestamps",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "get_vals_between_times": {
       "aliases": [],
@@ -5249,7 +5487,8 @@
           "name": "increment",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "hide_dataset": {
       "aliases": [],
@@ -5285,7 +5524,8 @@
           "name": "share",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "import_template_dict": {
       "aliases": [],
@@ -5306,7 +5546,8 @@
           "name": "allow_update",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "import_template_json": {
       "aliases": [],
@@ -5329,7 +5570,8 @@
           "name": "allow_update",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "import_template_xml": {
       "aliases": [],
@@ -5350,7 +5592,8 @@
           "name": "allow_update",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "inc_failed_login_attempts": {
       "aliases": [],
@@ -5371,7 +5614,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "is_global_dimension": {
       "aliases": [],
@@ -5387,7 +5631,8 @@
           "name": "dimension_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "is_global_unit": {
       "aliases": [],
@@ -5403,7 +5648,8 @@
           "name": "unit_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "lock_scenario": {
       "aliases": [],
@@ -5419,7 +5665,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "move_project": {
       "aliases": [],
@@ -5440,7 +5687,8 @@
           "name": "target_project_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "network_exists": {
       "aliases": [],
@@ -5461,7 +5709,8 @@
           "name": "network_name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_group": {
       "aliases": [],
@@ -5486,7 +5735,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_link": {
       "aliases": [],
@@ -5511,7 +5761,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_network": {
       "aliases": [],
@@ -5536,7 +5787,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_node": {
       "aliases": [],
@@ -5561,7 +5813,8 @@
           "name": "purge_data",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_note": {
       "aliases": [],
@@ -5577,7 +5830,8 @@
           "name": "note_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_rule": {
       "aliases": [],
@@ -5593,7 +5847,8 @@
           "name": "rule_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_rule_type_definition": {
       "aliases": [],
@@ -5609,7 +5864,8 @@
           "name": "typecode",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "purge_scenario": {
       "aliases": [],
@@ -5625,7 +5881,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_attr_from_type": {
       "aliases": [],
@@ -5646,7 +5903,8 @@
           "name": "attr_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_dataset_from_collection": {
       "aliases": [],
@@ -5667,7 +5925,8 @@
           "name": "collection_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_file": {
       "aliases": [],
@@ -5693,7 +5952,8 @@
           "name": "name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_image": {
       "aliases": [],
@@ -5709,7 +5969,8 @@
           "name": "name",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_template_from_network": {
       "aliases": [],
@@ -5739,7 +6000,8 @@
           "name": "remove_attrs",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "remove_type_from_resource": {
       "aliases": [],
@@ -5765,7 +6027,8 @@
           "name": "resource_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "reset_failed_logins": {
       "aliases": [],
@@ -5786,7 +6049,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "search_datasets": {
       "aliases": [],
@@ -5875,6 +6139,10 @@
           "name": "page_size",
           "required": false
         }
+      ],
+      "unsupported": [
+        "dimension",
+        "unit"
       ]
     },
     "set_attribute_mapping": {
@@ -5896,7 +6164,8 @@
           "name": "resource_attr_b",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_group_status": {
       "aliases": [],
@@ -5917,7 +6186,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_link_status": {
       "aliases": [],
@@ -5940,7 +6210,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_network_permission": {
       "aliases": [],
@@ -5976,7 +6247,8 @@
           "name": "share",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_network_status": {
       "aliases": [],
@@ -5997,7 +6269,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_node_status": {
       "aliases": [],
@@ -6018,7 +6291,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_project_permission": {
       "aliases": [],
@@ -6054,7 +6328,8 @@
           "name": "share",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_project_status": {
       "aliases": [],
@@ -6075,7 +6350,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_role_perm": {
       "aliases": [],
@@ -6096,7 +6372,8 @@
           "name": "perm_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_rs_dataset": {
       "aliases": [],
@@ -6122,7 +6399,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_rule_type": {
       "aliases": [],
@@ -6143,7 +6421,8 @@
           "name": "typecode",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_scenario_status": {
       "aliases": [],
@@ -6164,7 +6443,8 @@
           "name": "status",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "set_user_role": {
       "aliases": [],
@@ -6185,7 +6465,8 @@
           "name": "role_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "share_network": {
       "aliases": [],
@@ -6225,7 +6506,8 @@
           "name": "is_admin",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "share_project": {
       "aliases": [],
@@ -6266,7 +6548,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "unhide_dataset": {
       "aliases": [],
@@ -6282,7 +6565,8 @@
           "name": "dataset_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "unlock_scenario": {
       "aliases": [],
@@ -6298,7 +6582,8 @@
           "name": "scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "unshare_network": {
       "aliases": [],
@@ -6319,7 +6604,8 @@
           "name": "usernames",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "unshare_project": {
       "aliases": [],
@@ -6340,7 +6626,8 @@
           "name": "usernames",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_attribute": {
       "aliases": [],
@@ -6356,7 +6643,8 @@
           "name": "attr",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_attribute_group": {
       "aliases": [],
@@ -6372,7 +6660,8 @@
           "name": "attributegroup",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_dataset": {
       "aliases": [],
@@ -6422,7 +6711,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_dimension": {
       "aliases": [],
@@ -6438,7 +6728,8 @@
           "name": "dimension",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_link": {
       "aliases": [],
@@ -6459,7 +6750,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_network": {
       "aliases": [],
@@ -6497,7 +6789,8 @@
           "name": "update_scenarios",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_node": {
       "aliases": [],
@@ -6518,7 +6811,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_note": {
       "aliases": [],
@@ -6534,7 +6828,8 @@
           "name": "note",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_project": {
       "aliases": [],
@@ -6550,7 +6845,8 @@
           "name": "project",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_resource_attribute": {
       "aliases": [],
@@ -6571,7 +6867,8 @@
           "name": "is_var",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_resourcedata": {
       "aliases": [],
@@ -6592,7 +6889,8 @@
           "name": "resource_scenarios",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_resourcegroup": {
       "aliases": [],
@@ -6608,7 +6906,8 @@
           "name": "group",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_role": {
       "aliases": [],
@@ -6624,7 +6923,8 @@
           "name": "role",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_rule": {
       "aliases": [],
@@ -6640,7 +6940,8 @@
           "name": "rule",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_scenario": {
       "aliases": [],
@@ -6673,7 +6974,8 @@
           "name": "flush",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_template": {
       "aliases": [],
@@ -6696,7 +6998,8 @@
           "name": "auto_delete",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_templatetype": {
       "aliases": [],
@@ -6717,7 +7020,8 @@
           "name": "auto_delete",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_typeattr": {
       "aliases": [],
@@ -6733,7 +7037,8 @@
           "name": "typeattr",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_unit": {
       "aliases": [],
@@ -6749,7 +7054,8 @@
           "name": "unit",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_user_display_name": {
       "aliases": [],
@@ -6765,7 +7071,8 @@
           "name": "user",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_user_password": {
       "aliases": [],
@@ -6788,7 +7095,8 @@
           "name": "new_password",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "update_value_from_mapping": {
       "aliases": [],
@@ -6819,7 +7127,8 @@
           "name": "target_scenario_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "validate_attr": {
       "aliases": [],
@@ -6845,7 +7154,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "validate_attrs": {
       "aliases": [],
@@ -6871,7 +7181,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "validate_network": {
       "aliases": [],
@@ -6897,7 +7208,8 @@
           "name": "scenario_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "validate_network_topology": {
       "aliases": [],
@@ -6913,7 +7225,8 @@
           "name": "network_id",
           "required": true
         }
-      ]
+      ],
+      "unsupported": []
     },
     "validate_scenario": {
       "aliases": [],
@@ -6934,7 +7247,8 @@
           "name": "template_id",
           "required": false
         }
-      ]
+      ],
+      "unsupported": []
     },
     "whoami": {
       "aliases": [],
@@ -6944,7 +7258,8 @@
       "legacy_flags": [],
       "legacy_ignored": [],
       "legacy_params": {},
-      "params": []
+      "params": [],
+      "unsupported": []
     }
   },
   "manifest_version": 1

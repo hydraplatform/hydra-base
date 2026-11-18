@@ -213,7 +213,8 @@ def get_datasets(dataset_ids,**kwargs):
 
 
 #The old server called this with 'name' and 'metadata_name'.
-@expose(legacy_params={'name': 'dataset_name', 'metadata_name': 'metadata_key'})
+@expose(legacy_params={'name': 'dataset_name', 'metadata_name': 'metadata_key'},
+        unsupported=('dimension', 'unit'))
 def search_datasets(dataset_id=None,
                 dataset_name=None,
                 collection_name=None,
