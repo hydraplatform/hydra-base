@@ -36,6 +36,7 @@ from sqlalchemy.sql.expression import literal_column, case
 from .objects import JSONObject, Dataset as JSONDataset
 from .. import db
 from .. import config
+from ..db.model.base import _is_admin
 from ..db.model import Dataset, Metadata, DatasetOwner, DatasetCollection,\
         DatasetCollectionItem, ResourceScenario, ResourceAttr, TypeAttr
 from ..exceptions import HydraError, PermissionError, ResourceNotFoundError
@@ -262,7 +263,7 @@ def search_datasets(dataset_id=None,
                 page_size))
 
     if page_size is None:
-        page_size = config.get('SEARCH', 'page_size', 2000)
+        page_size = int(config.get('SEARCH', 'page_size', 2000))
 
     user_id = int(kwargs.get('user_id'))
 
@@ -310,22 +311,32 @@ def search_datasets(dataset_id=None,
             dataset_qry = dataset_qry.filter(
                 Dataset.unit_id == unit_id)
 
+        #Each of the following filters needs the resource scenario table, so
+        #each gets its own alias. Joining the table itself more than once makes
+        #the query ambiguous when filters are combined.
         if scenario_id is not None:
-            dataset_qry = dataset_qry.join(ResourceScenario,
-                                and_(ResourceScenario.dataset_id == Dataset.id,
-                                ResourceScenario.scenario_id == scenario_id))
+            scenario_rs = aliased(ResourceScenario)
+            dataset_qry = dataset_qry.join(scenario_rs,
+                                and_(scenario_rs.dataset_id == Dataset.id,
+                                scenario_rs.scenario_id == scenario_id))
 
         if attr_id is not None:
+            attr_rs = aliased(ResourceScenario)
+            attr_ra = aliased(ResourceAttr)
             dataset_qry = dataset_qry.join(
-                ResourceScenario, ResourceScenario.dataset_id == Dataset.id).join(
-                ResourceAttr, and_(ResourceAttr.id==ResourceScenario.resource_attr_id,
-                                  ResourceAttr.attr_id==attr_id))
+                attr_rs, attr_rs.dataset_id == Dataset.id).join(
+                attr_ra, and_(attr_ra.id == attr_rs.resource_attr_id,
+                              attr_ra.attr_id == attr_id))
 
         if type_id is not None:
+            type_rs = aliased(ResourceScenario)
+            type_ra = aliased(ResourceAttr)
+            type_ta = aliased(TypeAttr)
             dataset_qry = dataset_qry.join(
-                ResourceScenario, ResourceScenario.dataset_id == Dataset.id).join(
-                ResourceAttr, ResourceAttr.id==ResourceScenario.resource_attr_id).join(
-                TypeAttr, and_(TypeAttr.attr_id==ResourceAttr.attr_id, TypeAttr.type_id==type_id))
+                type_rs, type_rs.dataset_id == Dataset.id).join(
+                type_ra, type_ra.id == type_rs.resource_attr_id).join(
+                type_ta, and_(type_ta.attr_id == type_ra.attr_id,
+                              type_ta.type_id == type_id))
 
         if unconnected == 'Y':
             stmt = db.DBSession.query(distinct(ResourceScenario.dataset_id).label('dataset_id'),
@@ -359,7 +370,16 @@ def search_datasets(dataset_id=None,
                                 and_(DatasetOwner.dataset_id==Dataset.id,
                                 DatasetOwner.user_id==user_id))
 
-    dataset_qry = dataset_qry.filter(or_(Dataset.hidden=='N', and_(DatasetOwner.user_id is not None, Dataset.hidden=='Y')))
+    #Apply the same rule as Dataset.check_read_permission: a hidden dataset is
+    #only visible to its creator, to administrators and to users who have been
+    #given view access. The outer join above leaves DatasetOwner.user_id empty
+    #for everyone else. (The test on it must be done in SQL: the Python
+    #expression `column is not None` is always True.)
+    if not _is_admin(user_id):
+        dataset_qry = dataset_qry.filter(or_(
+            Dataset.hidden == 'N',
+            Dataset.created_by == user_id,
+            and_(DatasetOwner.user_id.isnot(None), DatasetOwner.view == 'Y')))
 
     log.info(str(dataset_qry))
 
@@ -392,7 +412,7 @@ def search_datasets(dataset_id=None,
                 dataset_dict['value'] = str(dataset_row.value)
 
         if inc_metadata=='Y':
-            metadata = db.DBSession.query(Metadata).filter(Metadata.dataset_id==dataset_row.dataset_id).all()
+            metadata = db.DBSession.query(Metadata).filter(Metadata.dataset_id==dataset_row.id).all()
             dataset_dict['metadata'] = metadata
         else:
             dataset_dict['metadata'] = []
