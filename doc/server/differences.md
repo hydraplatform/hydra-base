@@ -89,3 +89,32 @@ Where the new server deliberately behaves differently from the Spyne server.
   account; administrators can unlock it in /admin.
 * Start-up logs warnings for: no Secure cookie, admin UI without one, and a
   database connection using the MySQL root account.
+
+## Permission checks now deny
+
+`check_perm` and `check_role` (and so `@required_perms` / `@required_role`)
+never denied anything: they waited for `NoResultFound` from a query that
+returns an empty list. Every authenticated user could therefore call every
+function that relies on them, such as `delete_user`, `add_role`,
+`set_user_role` and another user's `update_user_password`. They now raise
+`PermissionError` (HTTP 403 `Client.AuthorizationError`), and a missing user id
+is denied.
+
+What was done so ordinary users keep working:
+
+* The `developer` role (held by almost every user) gains `get_network`,
+  `get_template`, `delete_template`, `get_rules`, `add_rules`, `update_rules`,
+  `delete_rules` and `get_user`, in the seeded defaults and in alembic
+  `d8f2b6a41c93` (additive, idempotent). Review that list.
+* A user can always change their own password and display name; `edit_user` is
+  only needed for someone else's (`required_perms_unless_self`).
+* `whoami` needs no permission.
+* The login path no longer depends on the user holding any permission.
+* `[permissions] mode = audit` logs `WOULD DENY` and allows, so enforcement can
+  be rolled out by watching what real users need before turning it on.
+  Default is `enforce`.
+* `hydra-api-server permissions` reports, per role, the functions it would
+  refuse and how many users hold the role. Read-only.
+
+Not changed: 183 functions have no permission check at all and rely on
+per-object ownership checks inside them. Those checks were not audited here.

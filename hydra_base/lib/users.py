@@ -25,7 +25,7 @@ from ..db.model import User, Role, Perm, RoleUser, RolePerm
 from ..exceptions import ResourceNotFoundError, HydraError, HydraLoginUserNotFound
 from .. import db
 from .. import config
-from ..util.permissions import required_perms
+from ..util.permissions import required_perms, required_perms_unless_self
 
 import bcrypt
 import logging
@@ -121,7 +121,7 @@ def add_user(user, **kwargs):
     return u
 
 @expose
-@required_perms("edit_user")
+@required_perms_unless_self("edit_user", lambda a: a['user'].id)
 def update_user_display_name(user, **kwargs):
     """
         Update a user's display name
@@ -134,7 +134,7 @@ def update_user_display_name(user, **kwargs):
         raise ResourceNotFoundError("User (id=%s) not found"%(user.id))
 
 @expose(legacy_params={'user_id': 'new_pwd_user_id'})
-@required_perms("edit_user")
+@required_perms_unless_self("edit_user", lambda a: a['new_pwd_user_id'])
 def update_user_password(new_pwd_user_id, new_password, **kwargs):
     """
         Update a user's password.
@@ -147,7 +147,7 @@ def update_user_password(new_pwd_user_id, new_password, **kwargs):
     try:
         user_i = db.DBSession.query(User).filter(User.id == new_pwd_user_id).one()
         user_i.password = bcrypt.hashpw(str(new_password).encode('utf-8'), bcrypt.gensalt())
-        reset_failed_logins(user_i.username, flush=False, **kwargs)
+        _reset_failed_logins(user_i.username, flush=False)
         db.DBSession.flush()
         if str(kwargs.get('user_id')) != str(new_pwd_user_id):
             from .service import revoke_user_sessions
@@ -211,6 +211,11 @@ def delete_user(deleted_user_id,**kwargs):
 @expose
 @required_perms("get_user")
 def get_failed_login_count(username, **kwargs):
+    return _failed_login_count(username)
+
+
+def _failed_login_count(username):
+    """No permission check: used by the login path, which runs before any user is trusted."""
     try:
         user_i = db.DBSession.query(User).filter(User.username == username).one()
     except NoResultFound:
@@ -229,7 +234,11 @@ def whoami(**kwargs):
     """
         Return the user making the request.
     """
-    return get_user_by_id(kwargs.get('user_id'), **kwargs)
+    #no permission needed: everyone may look themselves up
+    try:
+        return _get_user(kwargs.get('user_id'))
+    except NoResultFound:
+        return None
 
 
 @expose
@@ -243,9 +252,11 @@ def get_max_login_attempts(**kwargs):
          a value of 0 will be returned and users will be unable to log
          in.
     """
-    max_login_attempts = int(config.get("security", "max_login_attempts", 0))
+    return _max_login_attempts()
 
-    return max_login_attempts
+
+def _max_login_attempts():
+    return int(config.get("security", "max_login_attempts", 0))
 
 
 @expose
@@ -261,8 +272,12 @@ def get_remaining_login_attempts(username, **kwargs):
         raises:
             HydraError if the username does not exist
     """
-    max_login_attempts = get_max_login_attempts(**kwargs)
-    failed_attempts = get_failed_login_count(username, **kwargs)
+    return _remaining_login_attempts(username)
+
+
+def _remaining_login_attempts(username):
+    max_login_attempts = _max_login_attempts()
+    failed_attempts = _failed_login_count(username)
 
     log.info("Max login attempts: %s, Failed logins: %s", max_login_attempts, failed_attempts)
 
@@ -285,6 +300,11 @@ def inc_failed_login_attempts(username, flush=True, **kwargs):
         raises:
             HydraError if the username does not exist
     """
+    _inc_failed_login_attempts(username, flush=flush)
+
+
+def _inc_failed_login_attempts(username, flush=True):
+    """No permission check: used by the login path."""
     try:
         user_i = db.DBSession.query(User).filter(User.username == username).one()
     except NoResultFound:
@@ -316,6 +336,11 @@ def reset_failed_logins(username, flush=True, **kwargs):
         raises:
             HydraError if the username does not exist
     """
+    _reset_failed_logins(username, flush=flush)
+
+
+def _reset_failed_logins(username, flush=True):
+    """Reset a failed-login count with no permission check, for internal use (for example by a user changing their own password)."""
     try:
         user_i = db.DBSession.query(User).filter(User.username == username).one()
     except NoResultFound:

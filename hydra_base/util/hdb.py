@@ -29,7 +29,7 @@ from ..exceptions import HydraError, HydraLoginUserNotFound, HydraLoginUserMaxAt
 from sqlalchemy.orm import load_only
 from sqlalchemy import func
 from ..lib.objects import JSONObject
-from ..lib.users import get_remaining_login_attempts, inc_failed_login_attempts
+from ..lib.users import _remaining_login_attempts, _inc_failed_login_attempts
 
 import logging
 log = logging.getLogger(__name__)
@@ -142,7 +142,7 @@ def login_user(username, password):
         """ Generic DB Error """
         raise HydraError(username)
 
-    if get_remaining_login_attempts(username, user_id=user_i.id) <= 0:
+    if _remaining_login_attempts(username) <= 0:
         """  Account is not permitted to login """
         raise HydraLoginUserMaxAttemptsExceeded("Max login attempts exceeded for user {}".format(username))
 
@@ -167,7 +167,7 @@ def login_user(username, password):
         return user_id
     else:
         log.info("User {} now has {} failed logins".format(username, user_i.failed_logins+1))
-        inc_failed_login_attempts(user_i.username, user_id=1)
+        _inc_failed_login_attempts(user_i.username)
         raise HydraLoginUserPasswordWrong(username)
 
 
@@ -336,6 +336,18 @@ def create_default_users_and_perms():
         ('developer', "add_unit"),
         ('developer', "update_unit"),
         ('developer', "delete_unit"),
+
+        # Everything the API needs for an ordinary user to work: reading networks,
+        # templates and rules (rules are also checked per owner), editing their own
+        # rules, deleting templates, and looking up other users (for sharing).
+        ("developer", "get_network"),
+        ("developer", "get_template"),
+        ("developer", "delete_template"),
+        ("developer", "get_rules"),
+        ("developer", "add_rules"),
+        ("developer", "update_rules"),
+        ("developer", "delete_rules"),
+        ("developer", "get_user"),
 
         # modeller permissions
         ("modeller", "add_network"),

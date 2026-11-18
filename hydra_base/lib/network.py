@@ -3487,7 +3487,7 @@ def _clone_attributes(network_id, newnetworkid, exnet_project_id, newnet_project
             #to the project, so it is shared by the networks
             a.network_id=None
             a.project_id=exnet_project_id
-            attributes.update_attribute(a)
+            attributes.update_attribute(a, user_id=user_id)
 
     return new_scoped_attrs_lookup
 

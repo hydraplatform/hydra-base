@@ -153,9 +153,9 @@ def _users():
 
 
 def _max_attempts():
-    from ..lib.users import get_max_login_attempts
+    from ..lib.users import _max_login_attempts
     try:
-        return int(get_max_login_attempts())
+        return int(_max_login_attempts())
     except Exception:
         return None
 
@@ -270,7 +270,7 @@ def build_routes(registry, settings):
         def run(request, session_id, admin, form):
             try:
                 with request_transaction():
-                    message = handler(form)
+                    message = handler(form, admin[0])
             except Exception as exc:
                 log.warning("Admin action %s failed: %s", description, exc)
                 message = 'That did not work: %s' % exc
@@ -279,19 +279,19 @@ def build_routes(registry, settings):
             return message
         return run
 
-    def end_session(form):
+    def end_session(form, admin_id):
         from ..db.model import UserSession
         n = db.DBSession.query(UserSession).filter(UserSession.token_hash == form.get('id', '')).delete()
         return 'Ended %d session.' % n
 
-    def unlock(form):
+    def unlock(form, admin_id):
         from ..db.model import User
         from ..lib.users import reset_failed_logins
         user = db.DBSession.query(User).filter(User.id == int(form.get('user_id', 0))).one()
-        reset_failed_logins(user.username, flush=True)
+        reset_failed_logins(user.username, flush=True, user_id=admin_id)
         return 'Unlocked %s.' % user.username
 
-    def end_sessions(form):
+    def end_sessions(form, admin_id):
         from ..lib.service import revoke_user_sessions
         return 'Ended %d session(s).' % revoke_user_sessions(int(form.get('user_id', 0)))
 

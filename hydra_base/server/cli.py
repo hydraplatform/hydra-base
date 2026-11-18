@@ -3,6 +3,7 @@
 
     hydra-api-server run [--host H] [--port P] [--workers N]
     hydra-api-server manifest [--write | --check]
+    hydra-api-server permissions        read-only report of who would be denied what
 """
 import argparse
 import sys
@@ -21,12 +22,18 @@ def main(argv=None):
     man.add_argument('--write', action='store_true')
     man.add_argument('--check', action='store_true')
 
+    sub.add_parser('permissions', help='report roles that lack permissions the API requires (read-only)')
+
     args = parser.parse_args(argv)
 
     if args.command == 'manifest':
         from ..api import manifest
         flags = [f for f in ('--write', '--check') if getattr(args, f[2:])]
         return manifest.main(flags)
+
+    if args.command == 'permissions':
+        from .permissions_report import main as report
+        return report()
 
     import uvicorn
     from .config import load_settings

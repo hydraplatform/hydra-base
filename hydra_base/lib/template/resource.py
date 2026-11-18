@@ -260,7 +260,7 @@ def set_network_template(template_id, network_id, **kwargs):
     resource_types.extend(link_types)
     resource_types.extend(group_types)
 
-    assign_types_to_resources(resource_types)
+    assign_types_to_resources(resource_types, **kwargs)
 
     log.debug("Finished setting network template")
 
