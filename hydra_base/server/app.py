@@ -18,6 +18,26 @@ import logging
 log = logging.getLogger(__name__)
 
 
+def warn_about(settings):
+    """Log configuration that is risky for a deployed server (never the secrets themselves)."""
+    from sqlalchemy.engine import make_url
+    from .. import db
+    if not settings.cookie_secure:
+        log.warning("HYDRA_COOKIE_SECURE is not set: session cookies are sent over plain HTTP. "
+                    "Set it to Y when the server is behind TLS.")
+    if settings.admin_ui and not settings.cookie_secure:
+        log.warning("The admin UI is enabled without a Secure session cookie.")
+    if settings.trusted_proxy_hops == 0 and settings.login_max_failures:
+        log.info("Login throttling uses the connection's address. Behind a reverse proxy set "
+                 "HYDRA_TRUSTED_PROXY_HOPS, or every client will share the proxy's limit.")
+    try:
+        if make_url(db.hydra_db_url).username == 'root':
+            log.warning("The database connection uses the MySQL root account; use a dedicated "
+                        "least-privilege user (set HYDRA_DB_URL).")
+    except Exception:
+        pass
+
+
 def create_app(settings=None, connect=True):
     from starlette.applications import Starlette
     from starlette.responses import JSONResponse
@@ -25,13 +45,16 @@ def create_app(settings=None, connect=True):
 
     from .. import db
     from ..api import load_api
-    from . import admin, legacy, routes as api_routes
+    from . import admin, legacy, ratelimit, routes as api_routes
     from .config import load_settings
 
     settings = settings or load_settings()
     registry = load_api()
+    ratelimit.configure(settings.login_max_failures, settings.login_window)
     if connect:
         db.connect(settings.db_url)
+
+    warn_about(settings)
 
     async def health(request):
         return JSONResponse({'status': 'ok', 'functions': len(registry)})

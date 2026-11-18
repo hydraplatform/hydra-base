@@ -32,6 +32,7 @@ from starlette.routing import Route
 from ..api import adapter
 from ..api.errors import BadRequest
 from . import auth, metrics
+from .ratelimit import client_address
 from .legacy import JSONResult, _fault_response, _set_session_cookie, read_body
 from .transaction import request_transaction
 
@@ -96,11 +97,11 @@ def _call(entry, raw, session_id):
     return response
 
 
-def _login(raw, settings):
+def _login(raw, settings, client=None):
     try:
         args = parse_args(raw)
         with request_transaction():
-            user_id, username, session_id = auth.login(args.get('username'), args.get('password'))
+            user_id, username, session_id = auth.login(args.get('username'), args.get('password'), client)
         response = JSONResult({'user_id': user_id, 'username': username, 'session_id': session_id})
         _set_session_cookie(response, session_id, settings)
         return response
@@ -184,7 +185,7 @@ def build_routes(registry, settings):
             raw = await read_body(request, 64 * 1024)
         except BadRequest as exc:
             return _fault_response(exc)
-        return await run_in_threadpool(_login, raw, settings)
+        return await run_in_threadpool(_login, raw, settings, client_address(request, settings.trusted_proxy_hops))
 
     async def logout(request):
         return await run_in_threadpool(_logout, session_id_from(request))

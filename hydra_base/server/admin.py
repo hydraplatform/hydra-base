@@ -26,9 +26,10 @@ from starlette.responses import RedirectResponse, Response
 from starlette.routing import Route
 
 from .. import db
-from ..api.errors import AuthenticationFailed
+from ..api.errors import AuthenticationFailed, TooManyRequests
 from . import auth, metrics
 from .legacy import _set_session_cookie
+from .ratelimit import client_address
 from .transaction import request_transaction
 
 log = logging.getLogger(__name__)
@@ -307,17 +308,23 @@ def build_routes(registry, settings):
         error = ''
         if request.method == 'POST':
             form = await read_form(request)
+            client = client_address(request, settings.trusted_proxy_hops)
+
             def attempt():
                 try:
                     with request_transaction():
-                        user_id, username, new_session = auth.login(form.get('username'), form.get('password'))
+                        user_id, username, new_session = auth.login(form.get('username'), form.get('password'), client)
                         if _admin_for(new_session) is None:
                             auth.logout(new_session)
                             return None
                     return new_session
                 except AuthenticationFailed:
                     return None
+                except TooManyRequests:
+                    return 429
             new_session = await run_in_threadpool(attempt)
+            if new_session == 429:
+                return respond('<!doctype html><title>Too many attempts</title><p>Too many failed logins. Try again later.</p>', 429)
             if new_session:
                 response = RedirectResponse('/admin', status_code=303)
                 _set_session_cookie(response, new_session, settings)

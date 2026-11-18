@@ -19,8 +19,11 @@ Rules:
 """
 import logging
 
+import bcrypt
+
 from .. import db
 from ..api.errors import AuthenticationFailed
+from .ratelimit import login_limiter
 from ..exceptions import (HydraError, HydraLoginUserPasswordWrong,
                           HydraLoginUserNotFound, HydraLoginUserMaxAttemptsExceeded)
 
@@ -34,16 +37,43 @@ def _service():
     return service
 
 
-def login(username, password):
+_dummy_hash = None
+
+
+def _spend_password_time(password):
+    """
+    Do the work a real password check does, so a login for an unknown or locked
+    account takes as long as a wrong password and the response time does not
+    reveal which usernames exist.
+    """
+    global _dummy_hash
+    if _dummy_hash is None:
+        _dummy_hash = bcrypt.hashpw(b'dummy', bcrypt.gensalt())
+    try:
+        bcrypt.checkpw(str(password).encode('utf-8')[:72], _dummy_hash)
+    except Exception:
+        pass
+
+
+def _failed(username, password, client, reason):
+    login_limiter.fail(client)
+    _spend_password_time(password)
+    log.warning("Failed login (%s) for %r from %s", reason, str(username)[:60], client)
+    raise AuthenticationFailed()
+
+
+def login(username, password, client=None):
     """
     Check credentials and create a session.
-    Returns ``(user_id, username, session_id)``; raises AuthenticationFailed.
+    Returns ``(user_id, username, session_id)``; raises AuthenticationFailed, or
+    TooManyRequests when ``client`` has failed too often recently.
     Must be called inside a request transaction.
     """
-    if not isinstance(username, str) or not username:
-        raise AuthenticationFailed()
-    if password is None:
-        raise AuthenticationFailed()
+    login_limiter.check(client)  #before the password is looked at
+    if not isinstance(username, str) or not username or len(username) > 255:
+        _failed(username, password, client, 'bad username')
+    if not isinstance(password, str):
+        _failed(username, '', client, 'bad password')
     try:
         user_id, session_id = _service().login(username, password)
     except HydraLoginUserPasswordWrong:
@@ -53,11 +83,15 @@ def login(username, password):
         except Exception:
             db.DBSession.rollback()
             log.exception("Could not record a failed login")
+        login_limiter.fail(client)
+        log.warning("Failed login (wrong password) for %r from %s", username[:60], client)
         raise AuthenticationFailed()
-    except (HydraLoginUserNotFound, HydraLoginUserMaxAttemptsExceeded):
-        raise AuthenticationFailed()
+    except HydraLoginUserNotFound:
+        _failed(username, password, client, 'unknown user')
+    except HydraLoginUserMaxAttemptsExceeded:
+        _failed(username, password, client, 'account locked')
     except HydraError:
-        raise AuthenticationFailed()
+        _failed(username, password, client, 'error')
     return int(user_id), username, session_id
 
 

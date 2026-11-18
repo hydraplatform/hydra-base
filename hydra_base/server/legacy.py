@@ -21,6 +21,7 @@ from starlette.responses import Response
 from ..api import adapter
 from ..api.errors import (AuthenticationFailed, BadRequest, UnknownFunction, to_fault)
 from . import auth, metrics
+from .ratelimit import client_address
 from .transaction import request_transaction
 
 log = logging.getLogger(__name__)
@@ -41,7 +42,8 @@ def _fault_response(exc):
         log.error("Request failed: %s", exc, exc_info=exc)
     else:
         log.info("Request rejected (%s): %s", fault.status, fault.faultstring)
-    return JSONResult(fault.body(), status_code=fault.status)
+    headers = {'Retry-After': str(fault.retry_after)} if fault.retry_after else None
+    return JSONResult(fault.body(), status_code=fault.status, headers=headers)
 
 
 def parse_envelope(raw: bytes):
@@ -65,14 +67,14 @@ def _login_body(user_id, username):
     return {'user_id': user_id, 'username': username}
 
 
-def _handle_auth(name, args, session_id, settings):
+def _handle_auth(name, args, session_id, settings, client=None):
     """Serve login / logout / get_remote_session. Returns a Response."""
     if not isinstance(args, dict):
         raise BadRequest("%s: arguments must be an object" % name)
 
     if name == 'login':
         with request_transaction():
-            user_id, username, new_session = auth.login(args.get('username'), args.get('password'))
+            user_id, username, new_session = auth.login(args.get('username'), args.get('password'), client)
         response = JSONResult(_login_body(user_id, username))
         _set_session_cookie(response, new_session, settings)
         return response
@@ -108,14 +110,14 @@ def _handle_api(entry, args, session_id, settings):
     return JSONResult(result)
 
 
-def _process(registry, settings, raw, session_id):
+def _process(registry, settings, raw, session_id, client=None):
     """Runs in a worker thread. Always returns a Response."""
     start = time.time()
     name = '(invalid)'
     try:
         name, args = parse_envelope(raw)
         if name in AUTH_FUNCTIONS:
-            response = _handle_auth(name, args, session_id, settings)
+            response = _handle_auth(name, args, session_id, settings, client)
         else:
             entry = registry.get(name)
             if entry is None:
@@ -148,7 +150,8 @@ def make_endpoint(registry, settings):
         except BadRequest as exc:
             return _fault_response(exc)
         session_id = request.cookies.get(auth.COOKIE_NAME)
-        return await run_in_threadpool(_process, registry, settings, body, session_id)
+        client = client_address(request, settings.trusted_proxy_hops)
+        return await run_in_threadpool(_process, registry, settings, body, session_id, client)
     return endpoint
 
 

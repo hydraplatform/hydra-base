@@ -70,3 +70,22 @@ Where the new server deliberately behaves differently from the Spyne server.
 * `get_session_user` returns `{'user_id', 'username'}` rather than the Beaker
   session object.
 * The `beaker` dependency and the `beaker_cache` table are no longer used.
+
+## Login hardening
+
+* A client address that fails `HYDRA_LOGIN_MAX_FAILURES` (10) logins within
+  `HYDRA_LOGIN_WINDOW` (300 s) gets HTTP 429 (`Client.TooManyRequests`, with
+  `Retry-After`) on every login route, including correct credentials, until the
+  oldest failure ages out. Successes do not reset the count. The old server had
+  only the per-account lockout. Existing clients treat 429 as any other error.
+* Behind a reverse proxy set `HYDRA_TRUSTED_PROXY_HOPS` to the number of
+  proxies, or all clients share the proxy's address and its limit.
+* Unknown users, locked accounts and wrong passwords return the same 401 body
+  and cost the same time, so usernames cannot be enumerated.
+* A non-string password or an over-long username is 401, not 500.
+* Failed logins are logged (reason, username, client address; never the
+  password). Passwords are never logged at any level; a test enforces it.
+* The per-account lockout is unchanged, and still lets anyone lock a known
+  account; administrators can unlock it in /admin.
+* Start-up logs warnings for: no Secure cookie, admin UI without one, and a
+  database connection using the MySQL root account.
