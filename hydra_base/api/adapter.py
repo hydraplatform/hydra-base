@@ -11,8 +11,9 @@ Argument rules (``bind_arguments``):
       rejected, never forwarded
     * ``user_id`` (and any other server-supplied name) is dropped from the
       payload and set from the authenticated session
-    * ``legacy_params`` rename old names; ``legacy_defaults`` fill omitted
-      parameters when serving the legacy route
+    * ``legacy_params`` rename old names (applied before server-supplied names
+      are dropped); ``legacy_defaults`` fill omitted parameters, and
+      ``legacy_ignored`` names are accepted and dropped, on the legacy route
     * parameters whose default is a bool accept 'Y'/'N' (what the legacy
       client sends) as well as JSON booleans
     * dicts become JSONObject, lists of dicts become lists of JSONObject
@@ -25,7 +26,7 @@ import decimal
 import enum
 
 from .errors import AuthenticationFailed, BadRequest
-from .registry import ExposedFunction, SERVER_SUPPLIED
+from .registry import ExposedFunction, SERVER_SUPPLIED, SESSION_USER
 
 _TRUE = ('y', 'yes', 'true', '1')
 _FALSE = ('n', 'no', 'false', '0')
@@ -74,9 +75,14 @@ def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True) -
 
     named = {}
     for key, value in payload.items():
-        if key in SERVER_SUPPLIED:
-            continue  #never accepted from a client
-        target = entry.legacy_params.get(key, key)
+        #Renames come first: on a few legacy endpoints a wire parameter called
+        #user_id names a *target* user, and maps to a differently named parameter.
+        if key in entry.legacy_params:
+            target = entry.legacy_params[key]
+        elif key in SERVER_SUPPLIED or (legacy and key in entry.legacy_ignored):
+            continue  #never accepted from a client / accepted and unused
+        else:
+            target = key
         if target not in entry.param_names:
             raise BadRequest("%s: unknown parameter %r" % (entry.name, key))
         if target in named:
@@ -85,7 +91,8 @@ def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True) -
 
     if legacy:
         for key, value in entry.legacy_defaults.items():
-            named.setdefault(key, value)
+            if key not in named:
+                named[key] = value
 
     missing = [p.name for p in entry.params if p.required and p.name not in named]
     if missing:
@@ -93,9 +100,14 @@ def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True) -
                          (entry.name, ', '.join(missing)))
 
     by_name = {p.name: p for p in entry.params}
+    flags = set(entry.legacy_flags) if legacy else set()
     kwargs = {}
     for name, value in named.items():
-        if isinstance(by_name[name].default, bool):
+        if value is SESSION_USER:
+            if user_id is None:
+                raise AuthenticationFailed()
+            value = user_id
+        elif isinstance(by_name[name].default, bool) or name in flags:
             value = _to_bool(name, value)
         else:
             value = _to_json_object(value)

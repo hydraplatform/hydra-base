@@ -39,6 +39,15 @@ API_MODULES = (
 _MISSING = inspect.Parameter.empty
 
 
+class _SessionUser:
+    """Sentinel for legacy_defaults: 'the authenticated caller's user id'."""
+    def __repr__(self):
+        return '<session user>'
+
+
+SESSION_USER = _SessionUser()
+
+
 @dataclass(frozen=True)
 class Param:
     """One client-settable parameter of an exposed function."""
@@ -63,6 +72,11 @@ class ExposedFunction:
     legacy_defaults: Mapping[str, Any] = field(default_factory=dict)
     #  values the legacy route supplies when a client omits a parameter, where
     #  the old server's default differs from the function's own default
+    legacy_ignored: Tuple[str, ...] = ()
+    #  parameters the old server accepted but did not use; accepted and dropped
+    legacy_flags: Tuple[str, ...] = ()
+    #  parameters the legacy route converts from 'Y'/'N' to bool even though
+    #  the function's own default is not a bool
     deprecated: Optional[str] = None  #message, if the function is deprecated
 
     @property
@@ -154,6 +168,8 @@ def describe(func: Callable, **options) -> ExposedFunction:
         aliases=tuple(options.pop('aliases', ())),
         legacy_params=dict(options.pop('legacy_params', None) or {}),
         legacy_defaults=dict(options.pop('legacy_defaults', None) or {}),
+        legacy_ignored=tuple(options.pop('legacy_ignored', ())),
+        legacy_flags=tuple(options.pop('legacy_flags', ())),
         deprecated=options.pop('deprecated', None),
     )
     if options:
@@ -163,6 +179,14 @@ def describe(func: Callable, **options) -> ExposedFunction:
     if unknown:
         raise RegistryError("%s: legacy_params refer to unknown parameters %s" %
                             (name, sorted(unknown)))
+    unknown = set(entry.legacy_flags) - set(entry.param_names)
+    if unknown:
+        raise RegistryError("%s: legacy_flags refer to unknown parameters %s" %
+                            (name, sorted(unknown)))
+    clash = set(entry.legacy_ignored) & set(entry.param_names)
+    if clash:
+        raise RegistryError("%s: legacy_ignored overlaps real parameters %s" %
+                            (name, sorted(clash)))
     unknown = set(entry.legacy_defaults) - set(entry.param_names)
     if unknown:
         raise RegistryError("%s: legacy_defaults refer to unknown parameters %s" %
@@ -185,6 +209,9 @@ def expose(func=None, **options):
         legacy_params: {old_wire_param: current_param} for renamed parameters
         legacy_defaults: {param: value} supplied by the legacy route when the
                        client omits it, if the old server's default differs
+                       (SESSION_USER means the authenticated caller)
+        legacy_ignored: parameter names the old server accepted and ignored
+        legacy_flags:  parameters converted from 'Y'/'N' to bool on the legacy route
         deprecated:    message; the server may warn callers
     """
     def register(f):
@@ -200,4 +227,6 @@ def load_api(modules=API_MODULES) -> Registry:
     """Import the API modules so every @expose decorator has run."""
     for mod in modules:
         importlib.import_module('hydra_base.lib.%s' % mod)
+    from .aliases import register_aliases
+    register_aliases()
     return registry

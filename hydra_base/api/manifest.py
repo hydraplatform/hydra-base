@@ -27,6 +27,8 @@ def build_manifest(reg: Registry = None) -> dict:
             'aliases': list(e.aliases),
             'legacy_params': dict(e.legacy_params),
             'legacy_defaults': {k: _jsonable(v) for k, v in e.legacy_defaults.items()},
+            'legacy_ignored': list(e.legacy_ignored),
+            'legacy_flags': list(e.legacy_flags),
             'deprecated': e.deprecated,
         }
     return {'manifest_version': MANIFEST_VERSION, 'functions': functions}
