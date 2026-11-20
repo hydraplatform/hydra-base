@@ -204,3 +204,21 @@ def test_get_dataset_keeps_the_stored_text_of_a_value(root):
         assert r.json()['value'] == text
         got = call(root, 'get_dataset', {'dataset_id': r.json()['id']}).json()
         assert got['value'] == text and isinstance(got['value'], str)
+
+
+def test_update_rule_keeps_project_rules_on_the_project_and_defaults_what_is_left_out(root):
+    pid = call(root, 'add_project', {'project': {'name': 'rule project'}}).json()['id']
+    rule = call(root, 'add_rule', {'rule': {'name': 'rr', 'value': 'x = 1', 'ref_key': 'PROJECT', 'ref_id': pid}})
+    assert rule.status_code == 200, rule.text
+    updated = call(root, 'update_rule', {'rule': {'id': rule.json()['id'], 'name': 'rr', 'value': 'x = 2',
+                                                  'ref_key': 'PROJECT', 'ref_id': pid}})
+    assert updated.status_code == 200, updated.text  #no format or status given: must not be a NOT NULL failure
+    body = updated.json()
+    assert body['project_id'] == pid and body.get('network_id') is None
+    assert body['format'] and body['status'] == 'A'
+
+
+def test_endpoints_that_answered_OK_still_do(root):
+    pid = call(root, 'add_project', {'project': {'name': 'ok project'}}).json()['id']
+    assert call(root, 'set_project_status', {'project_id': pid, 'status': 'X'}).json() == 'OK'
+    assert call(root, 'delete_project', {'project_id': pid}).json() == 'OK'

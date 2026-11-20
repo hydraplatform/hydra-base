@@ -139,6 +139,10 @@ listed in `ACCEPTED`.
 `Dataset.parse_value`), not the number `JSONObject` would turn a digit-only string into;
 `metadata` is a dict of strings, where the original sent a JSON string.
 
+About 67 endpoints answered the text `'OK'` whatever the library returned (`delete_*`,
+`share_*`, `set_*_status` ...); the legacy route still does (`hydra_base/api/legacy_ok.py`,
+generated from the original source). `/api` returns the function's own result.
+
 Deliberate differences, all listed with reasons in `ACCEPTED` in that test:
 
 * `add_user` no longer returns the password hash (the original did). `password` is never

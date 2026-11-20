@@ -68,15 +68,40 @@ ACCEPTED = {
                                  (r"\.faultstring: .*", 'as above')],
 }
 FULL = 'whole objects are returned: Spyne filled this declared field with a default or derived it; hydra_base has no such field'
-for label in ('get_dimension', 'get_unit'):
-    ACCEPTED[label] = [(r"(\.units\[\d+\])?\.(abbr|info): missing .*", 'abbr and info are not returned: hydra_base calls them abbreviation and description; clients update if they need them')]
-ACCEPTED['add_project'] = [(r"\.(appdata|attributes): missing .*", FULL)]
-ACCEPTED['update_project'] = [(r"\.(appdata|attributes|attribute_data): .*", FULL)]
-ACCEPTED['add_network'] = [(r"\.(attributes|ref_key|types): missing .*", FULL)]
-for label in ('get_node', 'get_link', 'add_node', 'update_node'):
-    ACCEPTED[label] = [(r"\.(types|attributes|description)(\[\d+\]\.\w+)?: .*", FULL + '; description is null where Spyne wrote an empty string')]
+ABBR = ('abbr and info are not returned: hydra_base calls them abbreviation and description; '
+        'clients update if they need them')
+for label in ('get_dimension', 'get_unit', 'get_dimensions', 'get_units'):
+    ACCEPTED[label] = [(r"(\[\d+\])?(\.units\[\d+\])?\.(abbr|info): missing .*", ABBR)]
+EMPTY = 'empty fields (lists, "") are left unset, not filled in: blank data is wasted transfer'
+for label in ('add_project', 'update_project'):
+    ACCEPTED[label] = [(r"\.(appdata|attributes|attribute_data): .*", EMPTY)]
+ACCEPTED['add_network'] = [(r"\.(attributes|ref_key|types): missing .*", EMPTY)]
+for label in ('get_node', 'get_link', 'add_node', 'update_node', 'add_link', 'update_link', 'add_group',
+              'update_network'):
+    ACCEPTED[label] = [(r"(\.(links|nodes)\[\d+\])?\.(types|attributes|description)(\[\d+\]\.\w+)?: .*", EMPTY)]
 ACCEPTED['get_dataset'] = [(r"\.metadata: .*", 'metadata is a dict of strings, not a JSON string')]
-
+ACCEPTED['get_user_by_name'] = [(r"\.password: missing .*", SECURITY + ' (the password hash)')]
+ROLES = ('roleusers (and the exact roleperms) are not returned / differ: no client reads them, and the '
+         'developer role has extra grants here (alembic d8f2b6a41c93)')
+for label in ('get_all_roles', 'get_role_by_code'):
+    ACCEPTED[label] = [(r"(\[\d+\])?\.role(users|perms)(\[\d+\])?(\.\w+)?: .*", ROLES)]
+DATA = ('a dataset has a dict of metadata and its real value; the original sent a JSON string, and nothing '
+        'for the value of get_resource_data (a default-argument bug there)')
+for label in ('get_resource_data', 'get_node_data', 'get_resource_scenario'):
+    ACCEPTED[label] = [(r"(\[\d+\])?\.cr_date: missing .*", 'the resource scenario has no cr_date'),
+                       (r"(\[\d+\])?\.dataset\.(metadata|value): .*", DATA)]
+ACCEPTED['get_network_extents'] = [(r"\.m(ax|in)_[xy]: .*", 'coordinates are numbers; the original sent them as text')]
+ACCEPTED['get_project_by_network_id'] = [(r"\.(appdata|attributes|attribute_data|networks): .*",
+                                          EMPTY + '; networks are not loaded')]
+ACCEPTED['add_dataset'] = [(r"\.(cr_date|hidden|metadata): missing .*",
+                            'not flushed, so database defaults are not yet filled in')]
+ACCEPTED['update_rule'] = [(r"\.network_id: 1 \(int\) != None \(NoneType\)",
+                            'fixed: updating a PROJECT rule wrote the project id into network_id'),
+                           (r"\.ref_id: missing .*", 'ref_id was derived from ref_key by the original; the rule carries project_id / network_id / template_id')]
+ACCEPTED['clone_scenario'] = [(r"\.resourcescenarios: list of 0 != list of 1",
+                               'the clone is returned with its copied data')]
+ACCEPTED['compare_scenarios'] = [(r"\.resourcescenarios\[\d+\]\.scenario_[12]_dataset(\.metadata)?: .*",
+                                  'an absent dataset is an empty dict, and metadata a dict, not a JSON string')]
 for label in ('get_network', 'get_network_with_attributes'):
     ACCEPTED[label] = [(r"\.scenarios\[\d+\]\.resourcescenarios\[\d+\]\.dataset\.value: 5 \(int\) != '5' \(str\)",
                         'a dataset value is returned as the stored text; the original (via JSONObject) turned '

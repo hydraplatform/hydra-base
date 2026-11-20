@@ -286,7 +286,7 @@ def update_rule(rule, **kwargs):
     if rule.ref_key.upper() == 'NETWORK':
         rule_i.network_id = rule.network_id if rule.network_id else rule.ref_id
     elif rule.ref_key.upper() == 'PROJECT':
-        rule_i.network_id = rule.project_id if rule.project_id else rule.ref_id
+        rule_i.project_id = rule.project_id if rule.project_id else rule.ref_id
     elif rule.ref_key.upper() == 'TEMPLATE':
         rule_i.template_id = rule.template_id if rule.template_id else rule.ref_id
     else:
@@ -294,9 +294,13 @@ def update_rule(rule, **kwargs):
 
     rule_i.name = rule.name
     rule_i.description = rule.description
-    rule_i.format = rule.format
+    #format and status cannot be null: a client that leaves them out keeps what is stored
+    #(the original server filled in its declared defaults here).
+    if rule.format is not None:
+        rule_i.format = rule.format
     rule_i.value = rule.value
-    rule_i.status = rule.status
+    if rule.status is not None:
+        rule_i.status = rule.status
 
     rule_i.set_types(rule.types)
 
