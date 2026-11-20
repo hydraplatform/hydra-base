@@ -222,3 +222,12 @@ def test_endpoints_that_answered_OK_still_do(root):
     pid = call(root, 'add_project', {'project': {'name': 'ok project'}}).json()['id']
     assert call(root, 'set_project_status', {'project_id': pid, 'status': 'X'}).json() == 'OK'
     assert call(root, 'delete_project', {'project_id': pid}).json() == 'OK'
+
+
+def test_a_user_who_has_a_role_can_be_deleted(root):
+    created = call(root, 'add_user', {'user': {'username': 'role holder', 'password': 'pw'}})
+    assert created.status_code == 200, created.text
+    uid = created.json()['id']
+    role = call(root, 'get_role_by_code', {'role_code': 'developer'}).json()
+    assert call(root, 'set_user_role', {'new_user_id': uid, 'role_id': role['id']}).status_code == 200
+    assert call(root, 'delete_user', {'user_id': uid}).json() == 'OK'

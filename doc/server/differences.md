@@ -135,9 +135,31 @@ update if they need them), and the empty `types` / `attributes` / `appdata` list
 `description: ""` that Spyne wrote on new objects (blank data is wasted transfer). All are
 listed in `ACCEPTED`.
 
-`get_dataset` returns the value as stored (the dataset's own type casts it via
-`Dataset.parse_value`), not the number `JSONObject` would turn a digit-only string into;
+A dataset's `value` is the stored text everywhere (`get_dataset`, scenarios, templates), not the
+number `JSONObject` turned a digit-only string into (`'007'` was `7`, `'-15'` was `-15.0`);
 `metadata` is a dict of strings, where the original sent a JSON string.
+
+Fields the original derived are still present, because clients read them: a resource attribute's
+`name` and `ref_id`; a resource's `types[]` with the template type's `id`, `name`, `type_name`,
+`template_id` and `template_name` (`id` is what a client sends back when it assigns types); a type
+attribute's `is_var`. `update_node`, `update_link` and `update_group` return the resource with its
+attributes and types. `update_rule` no longer fails when `format` or `status` is left out, and a
+project rule is no longer written to `network_id`.
+
+### Replay against real data (#337)
+
+`tools/replay` runs the original server and this one side by side on the same copy of the live data
+and compares read-only calls (`compare.py`). On a copy with 197,000 networks, 1,265 calls over 75
+sampled networks, templates, users and datasets: no unexplained differences, and this server took
+26 s against the original's 142 s. The differences it accepts are listed in `compare.py`. Notably
+the original's `get_template_attributes` joined `Attr.id` to `TypeAttr.id` and returned the wrong
+attributes.
+
+**Caches.** Templates and project lists are cached (`hydra_base/lib/cache.py`) in diskcache under
+the system temp directory, or in memcached. The cache holds whole result objects, so servers of
+different versions must not share one: a new server would serve an old server's shape, and the
+reverse. Give the new server its own cache (its own `TMPDIR`, or its own memcached) or flush it at
+cutover. A replay that shared the cache showed differences that were not real.
 
 About 67 endpoints answered the text `'OK'` whatever the library returned (`delete_*`,
 `share_*`, `set_*_status` ...); the legacy route still does (`hydra_base/api/legacy_ok.py`,

@@ -1956,6 +1956,15 @@ def add_node(network_id, node, **kwargs):
     return new_node
 #########################################################################
 
+
+def _load_children(resource):
+    """Load a node's, link's or group's attributes and types so they are in the result."""
+    for resource_attr in resource.attributes:
+        resource_attr.attr  #the attribute's name is part of the result
+    resource.types
+    return resource
+
+
 @expose
 def update_node(node, flush=True, **kwargs):
     """
@@ -1992,6 +2001,9 @@ def update_node(node, flush=True, **kwargs):
 
     if flush is True:
         db.DBSession.flush()
+        #a single update returns the node with its attributes and types, as it always has;
+        #the bulk path (flush=False) does not pay for the extra queries
+        _load_children(node_i)
 
     return node_i
 
@@ -2229,7 +2241,7 @@ def add_link(network_id, link,**kwargs):
 def update_links(links, **kwargs):
     log.info("Updating %s links", len(links))
     for l in links:
-        update_link(l, flush=False, **kwargs)
+        update_link(l, flush=False, _bulk=True, **kwargs)
     db.DBSession.flush()
 
 @expose
@@ -2262,6 +2274,8 @@ def update_link(link, flush=False, **kwargs):
         hdb.add_resource_types(link_i, link.types)
     if flush is True:
         db.DBSession.flush()
+    if not kwargs.get('_bulk'):
+        _load_children(link_i)
     return link_i
 
 @expose(legacy_params={'status_code': 'status'})
@@ -2387,6 +2401,8 @@ def update_group(group,**kwargs):
         hdb.add_resource_types(group_i, group.types)
 
     db.DBSession.flush()
+
+    _load_children(group_i)
 
     return group_i
 

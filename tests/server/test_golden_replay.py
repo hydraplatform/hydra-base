@@ -76,9 +76,14 @@ EMPTY = 'empty fields (lists, "") are left unset, not filled in: blank data is w
 for label in ('add_project', 'update_project'):
     ACCEPTED[label] = [(r"\.(appdata|attributes|attribute_data): .*", EMPTY)]
 ACCEPTED['add_network'] = [(r"\.(attributes|ref_key|types): missing .*", EMPTY)]
-for label in ('get_node', 'get_link', 'add_node', 'update_node', 'add_link', 'update_link', 'add_group',
-              'update_network'):
-    ACCEPTED[label] = [(r"(\.(links|nodes)\[\d+\])?\.(types|attributes|description)(\[\d+\]\.\w+)?: .*", EMPTY)]
+#only whole empty lists and "" descriptions: never the fields inside a type or an attribute
+LISTS = (r"(\.(links|nodes)\[\d+\])?\.(types|attributes): missing .*\(was \[\]\)", EMPTY)
+DESCRIPTION = (r"(\.(links|nodes)\[\d+\])?\.description: '' \(str\) != None \(NoneType\)", EMPTY)
+for label in ('get_node', 'get_link', 'update_node', 'update_link', 'update_network'):
+    ACCEPTED[label] = [DESCRIPTION]
+for label in ('add_node', 'add_group'):
+    ACCEPTED[label] = [LISTS]
+ACCEPTED['add_link'] = [LISTS, DESCRIPTION]
 ACCEPTED['get_dataset'] = [(r"\.metadata: .*", 'metadata is a dict of strings, not a JSON string')]
 ACCEPTED['get_user_by_name'] = [(r"\.password: missing .*", SECURITY + ' (the password hash)')]
 ROLES = ('roleusers (and the exact roleperms) are not returned / differ: no client reads them, and the '
