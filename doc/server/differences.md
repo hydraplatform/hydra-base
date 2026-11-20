@@ -118,3 +118,40 @@ What was done so ordinary users keep working:
 
 Not changed: 183 functions have no permission check at all and rely on
 per-object ownership checks inside them. Those checks were not audited here.
+
+## Result shapes (golden corpus)
+
+The original server serialised every result through the endpoint's Spyne return type: only
+the declared fields, coerced to the declared types, with defaults filled in and empty
+optional fields left out. That is slow and is not reproduced. Every endpoint returns the
+full object hydra_base produces, so replies carry more fields than before (and null where
+the original omitted a field). Clients that read named fields are unaffected. Checked by
+`tests/server/test_golden_replay.py` against `tests/golden/corpus/legacy-spyne.json`, which
+allows extra fields but nothing missing or changed unless listed.
+
+Fields the original filled in that hydra_base does not have are deliberately not added:
+unit `abbr` and `info` (hydra_base calls them `abbreviation` and `description`; clients
+update if they need them), and the empty `types` / `attributes` / `appdata` lists and
+`description: ""` that Spyne wrote on new objects (blank data is wasted transfer). All are
+listed in `ACCEPTED`.
+
+`get_dataset` returns the value as stored (the dataset's own type casts it via
+`Dataset.parse_value`), not the number `JSONObject` would turn a digit-only string into;
+`metadata` is a dict of strings, where the original sent a JSON string.
+
+Deliberate differences, all listed with reasons in `ACCEPTED` in that test:
+
+* `add_user` no longer returns the password hash (the original did). `password` is never
+  emitted by any legacy endpoint.
+* Authentication failures are a uniform 401 `Client.AuthenticationError`. The original
+  answered 500, and named the failure (unknown user / wrong password) in the message.
+* Not found, bad arguments and no session have proper HTTP statuses (404, 400, 401)
+  instead of 500. The fault codes and texts are the original ones (`HydraError 300`).
+  Unknown functions are 404 `Client.ResourceNotFound`, as before.
+* `get_user_by_name` returns the user (without password); the original returned `{}`.
+* `login` and `get_remote_session` return exactly `{"user_id": n}`.
+* Endpoints the original declared as opaque dicts (`get_network`, `get_project`, ...) return
+  whatever hydra_base now returns, which has some additional fields (`alt_x`, `alt_y`,
+  `owners[].is_admin`, `networks`, `layout`).
+* `get_networks` honours `include_attributes` (default 'N' on the legacy route, as in the
+  original). hydra_base's own default stays True.

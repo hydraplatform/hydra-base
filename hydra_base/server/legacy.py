@@ -64,7 +64,7 @@ def _set_session_cookie(response, session_id, settings):
 
 
 def _login_body(user_id, username):
-    return {'user_id': user_id, 'username': username}
+    return {'user_id': user_id}  #the original LoginResponse had no other field
 
 
 def _handle_auth(name, args, session_id, settings, client=None):
@@ -100,12 +100,12 @@ def _handle_auth(name, args, session_id, settings, client=None):
     return response
 
 
-def _handle_api(entry, args, session_id, settings):
+def _handle_api(entry, args, session_id, settings, name=None):
     start = time.time()
     with request_transaction():  #the session lookup is inside: it may refresh last_seen
         user_id = auth.current_user(session_id)[0] if entry.auth else None
         result = adapter.call(entry, args, user_id=user_id, legacy=True,
-                              strict=settings.strict_arguments)
+                              strict=settings.strict_arguments, name=name)
     log.info("%s took %.3fs", entry.name, time.time() - start)
     return JSONResult(result)
 
@@ -122,8 +122,8 @@ def _process(registry, settings, raw, session_id, client=None):
             entry = registry.get(name)
             if entry is None:
                 requested, name = name, '(unknown)'
-                raise UnknownFunction("Unknown function %r" % requested)
-            response = _handle_api(entry, args, session_id, settings)
+                raise UnknownFunction("Requested resource '{hydra.base}%s' not found" % requested)
+            response = _handle_api(entry, args, session_id, settings, name=name)
     except Exception as exc:  #every failure becomes a fault response
         response = _fault_response(exc)
     metrics.record('legacy', name, response.status_code, time.time() - start)

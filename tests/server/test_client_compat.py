@@ -75,7 +75,7 @@ def test_project_round_trip_through_the_client(client):
 def test_errors_reach_the_client_as_request_errors(client):
     with pytest.raises(hydra_client.exception.RequestError) as exc:
         client.get_project(project_id=987654)
-    assert 'NoObjectFoundError' in str(exc.value)
+    assert 'HydraError 300' in str(exc.value)
 
 
 def test_wrong_password_is_rejected(server_url):

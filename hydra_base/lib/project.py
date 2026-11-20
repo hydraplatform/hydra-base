@@ -605,9 +605,9 @@ def delete_project(project_id, **kwargs):
 
     return 'OK'
 
-@expose(legacy_ignored=('include_attributes',))
+@expose(legacy_defaults={'include_attributes': 'N'}, legacy_flags=('include_attributes',))
 @required_perms("get_project")
-def get_networks(project_id, include_data='N', **kwargs):
+def get_networks(project_id, include_data='N', include_attributes=True, **kwargs):
     """
         Get all networks in a project
         Returns an array of network objects.
@@ -624,7 +624,8 @@ def get_networks(project_id, include_data='N', **kwargs):
         if r.status != 'A':
             continue
         try:
-            net = network.get_network(r.id, summary=True, include_data=include_data, **kwargs)
+            net = network.get_network(r.id, summary=True, include_data=include_data,
+                                      include_attributes=include_attributes, **kwargs)
             log.info("Network %s retrieved", net.name)
             networks.append(net)
         except PermissionError:

@@ -60,7 +60,7 @@ def test_unauthenticated_call_is_rejected_with_a_fault(anon):
 def test_login_sets_the_legacy_session_cookie(anon):
     r = call(anon, 'login', {'username': 'root', 'password': ''})
     assert r.status_code == 200
-    assert r.json()['user_id'] == 1 and r.json()['username'] == 'root'
+    assert r.json() == {'user_id': 1}  #exactly the original LoginResponse
     cookie = r.headers['set-cookie']
     assert cookie.startswith('beaker.session.id=') and 'HttpOnly' in cookie
     assert call(anon, 'get_projects').status_code == 200
@@ -121,7 +121,7 @@ def test_client_cannot_choose_who_it_is(root):
 def test_not_found_maps_to_404_with_the_old_fault_code(root):
     r = call(root, 'get_project', {'project_id': 987654})
     assert r.status_code == 404
-    assert r.json()['faultcode'] == 'NoObjectFoundError'
+    assert r.json()['faultcode'] == 'HydraError 300'  #the original wire code
 
 
 def test_unknown_function_and_bad_requests(root):
@@ -194,3 +194,13 @@ def test_legacy_route_is_optional_and_its_path_configurable():
     assert '/rpc-legacy' in paths(json_path='rpc-legacy')
     off = paths(legacy_route=False)
     assert '/json' not in off and '/health' in off
+
+
+def test_get_dataset_keeps_the_stored_text_of_a_value(root):
+    """JSONObject turns digit-only strings into numbers; a dataset value must stay as stored."""
+    for kind, text in (('descriptor', '007'), ('scalar', '1.50')):
+        r = call(root, 'add_dataset', {'data_type': kind, 'val': text, 'name': 'typed %s' % kind, 'flush': True})
+        assert r.status_code == 200, r.text
+        assert r.json()['value'] == text
+        got = call(root, 'get_dataset', {'dataset_id': r.json()['id']}).json()
+        assert got['value'] == text and isinstance(got['value'], str)

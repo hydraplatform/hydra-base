@@ -152,7 +152,7 @@ def test_get_remote_session_only_accepts_live_sessions(app):
     token = login()
     c = TestClient(app)
     r = c.post('/json', json={'get_remote_session': {'session_id': token}})
-    assert r.status_code == 200 and r.json()['username'] == 'root'
+    assert r.status_code == 200 and r.json() == {'user_id': 1}
     assert c.post('/json', json={'whoami': {}}).json()['id'] == 1  #the cookie was adopted
     assert c.post('/json', json={'get_remote_session': {'session_id': 'forged'}}).json() is None
     with request_transaction():

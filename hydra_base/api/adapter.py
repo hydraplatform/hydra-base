@@ -18,8 +18,8 @@ Argument rules (``bind_arguments``):
       client sends) as well as JSON booleans
     * dicts become JSONObject, lists of dicts become lists of JSONObject
 
-Result rules (``prepare_result``) are PROVISIONAL (Decimal, datetime and
-bytes encodings) until the golden corpus pins the legacy output format.
+Results are the full objects hydra_base returns (no Spyne-style trimming).
+Decimal and datetime encodings follow the golden corpus.
 """
 import datetime
 import decimal
@@ -132,6 +132,18 @@ def bind_arguments(entry: ExposedFunction, payload, user_id=None, legacy=True, s
     return (), kwargs
 
 
+_NEVER_EMITTED = frozenset(['password'])
+
+
+def _scrub(value):
+    """Drop the stored password hash from a result (the original server returned it from add_user)."""
+    if isinstance(value, dict):
+        return {k: _scrub(v) for k, v in value.items() if k not in _NEVER_EMITTED}
+    if isinstance(value, list):
+        return [_scrub(v) for v in value]
+    return value
+
+
 def prepare_result(result):
     """Convert a function's return value into JSON-serialisable data. PROVISIONAL."""
     if result is None or isinstance(result, (bool, int, float, str)):
@@ -139,23 +151,36 @@ def prepare_result(result):
     if isinstance(result, decimal.Decimal):
         return str(result)
     if isinstance(result, (datetime.datetime, datetime.date)):
-        return result.isoformat()
+        return str(result)  #'2026-11-18 17:46:18', as the original server wrote it
     if isinstance(result, bytes):
         return result.decode('utf-8', 'replace')
     if isinstance(result, enum.Enum):
         return result.value
+    if hasattr(result, '_asdict') and not isinstance(result, dict):
+        return prepare_result(result._asdict())  #SQLAlchemy rows and named tuples
     if isinstance(result, dict):
         return {k if isinstance(k, str) else str(k): prepare_result(v)
                 for k, v in result.items()}
     if isinstance(result, (list, tuple, set, frozenset)):
         return [prepare_result(v) for v in result]
     if hasattr(result, '_sa_instance_state'):
-        from ..lib.objects import JSONObject
-        return prepare_result(JSONObject(result))
+        from ..lib.objects import JSONObject, Dataset
+        #a dataset's value is text; JSONObject would turn '007' into 7
+        wrapper = Dataset if getattr(result, '__tablename__', '').lower() == 'tdataset' else JSONObject
+        return prepare_result(wrapper(result))
     return prepare_result(dict(vars(result))) if hasattr(result, '__dict__') else str(result)
 
 
-def call(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True):
-    """bind_arguments -> entry.func(...) -> prepare_result."""
+def call(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True, name=None):
+    """
+    bind_arguments -> entry.func(...) -> prepare_result.
+
+    Results are the full objects hydra_base returns, not the trimmed Spyne
+    types the original server serialised through. On the legacy route the
+    stored password hash is removed. ``name`` is accepted for callers that
+    pass the wire name; it no longer changes the result.
+    """
     args, kwargs = bind_arguments(entry, payload, user_id=user_id, legacy=legacy, strict=strict)
-    return prepare_result(entry.func(*args, **kwargs))
+    result = entry.func(*args, **kwargs)
+    prepared = prepare_result(result)
+    return _scrub(prepared) if legacy else prepared

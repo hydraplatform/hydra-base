@@ -4118,11 +4118,13 @@
       "aliases": [],
       "auth": true,
       "deprecated": null,
-      "legacy_defaults": {},
-      "legacy_flags": [],
-      "legacy_ignored": [
+      "legacy_defaults": {
+        "include_attributes": "N"
+      },
+      "legacy_flags": [
         "include_attributes"
       ],
+      "legacy_ignored": [],
       "legacy_params": {},
       "params": [
         {
@@ -4133,6 +4135,11 @@
         {
           "default": "N",
           "name": "include_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_attributes",
           "required": false
         }
       ],

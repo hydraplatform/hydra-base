@@ -51,14 +51,14 @@ def to_fault(exc: Exception) -> Fault:
     if isinstance(exc, TooManyRequests):
         return Fault(429, 'Client.TooManyRequests', 'Too many failed logins. Try again later.', exc.retry_after)
     if isinstance(exc, UnknownFunction):
-        return Fault(404, 'Client.UnknownFunction', str(exc))
+        return Fault(404, 'Client.ResourceNotFound', str(exc))  #the original wire code
     if isinstance(exc, BadRequest):
         return Fault(400, 'Client.BadRequest', str(exc))
     if isinstance(exc, PermissionError):
         return Fault(403, 'Client.AuthorizationError',
                      'You are not authorized to access this resource.')
     if isinstance(exc, ResourceNotFoundError):
-        return Fault(404, 'NoObjectFoundError', exc.message)
+        return Fault(404, 'HydraError %s' % exc.code, exc.message)  #the original wire code, e.g. 'HydraError 300'
     if isinstance(exc, HydraError):
         return Fault(500, 'HydraError %s' % exc.code, exc.message)
     return Fault(500, 'Server', 'Internal server error')

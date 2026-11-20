@@ -137,7 +137,7 @@ def test_fault_mapping():
     assert to_fault(UnknownFunction('x')).status == 404
     assert to_fault(PermissionError('x')).status == 403
     nf = to_fault(ResourceNotFoundError('missing'))
-    assert nf.status == 404 and nf.body() == {'faultcode': 'NoObjectFoundError',
+    assert nf.status == 404 and nf.body() == {'faultcode': 'HydraError 300',
                                               'faultstring': 'missing'}
     h = to_fault(HydraError('boom'))
     assert h.faultcode.startswith('HydraError ') and h.faultstring == 'boom'

@@ -106,6 +106,17 @@ def get_dataset(dataset_id,**kwargs):
 
     dataset = JSONDataset(rs_dict)
 
+    #JSONObject turns digit-only strings into numbers, which is wrong for a dataset
+    #value (a descriptor '007' is not 7). Restore the stored text, then let the
+    #dataset's own type cast and validate it.
+    if rs_dict.get('value') is not None and dataset.type is not None:
+        dataset.value = rs_dict['value']  #Dataset stores text as given
+        try:
+            dataset.value = dataset.parse_value()
+        except Exception:
+            log.warning("Dataset %s: value does not parse as %s; returning it as stored",
+                        dataset_id, dataset.type)
+
     return dataset
 
 @expose

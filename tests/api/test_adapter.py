@@ -92,4 +92,4 @@ def test_prepare_result():
         A = 'a'
     out = prepare_result({'d': decimal.Decimal('1.5'), 't': datetime.datetime(2020, 1, 2),
                           'l': (1, 2), 'e': E.A, 1: None})
-    assert out == {'d': '1.5', 't': '2020-01-02T00:00:00', 'l': [1, 2], 'e': 'a', '1': None}
+    assert out == {'d': '1.5', 't': '2020-01-02 00:00:00', 'l': [1, 2], 'e': 'a', '1': None}

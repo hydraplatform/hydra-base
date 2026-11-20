@@ -294,6 +294,14 @@ class Dataset(JSONObject):
 
         super(Dataset, self).__init__(dataset, parent=parent, extras=extras)
 
+        #JSONObject turns digit-only strings into numbers. A dataset value is text
+        #(a descriptor '007' must stay '007'), so put back what was given.
+        raw = dataset.get('value') if isinstance(dataset, dict) else getattr(dataset, 'value', None)
+        if isinstance(raw, bytes):
+            raw = raw.decode('utf-8', 'replace')
+        if isinstance(raw, (str, int, float)) and not isinstance(raw, bool) and 'value' in self:
+            self['value'] = six.text_type(raw)
+
 
     def __getattr__(self, name):
 

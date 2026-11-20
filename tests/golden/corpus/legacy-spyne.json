@@ -1,0 +1,1329 @@
+[
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "Invalid authentication request for HydraLoginUserPasswordWrong({'message': 'root', 'code': '802'})"
+  },
+  "function": "login",
+  "label": "login_wrong_password",
+  "request": {
+   "password": "wrong",
+   "username": "root"
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "Invalid authentication request for HydraLoginUserNotFound({'message': 'nobody', 'code': '800'})"
+  },
+  "function": "login",
+  "label": "login_unknown_user",
+  "request": {
+   "password": "x",
+   "username": "nobody"
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "user_id": 1
+  },
+  "function": "login",
+  "label": "login",
+  "request": {
+   "password": "",
+   "username": "root"
+  },
+  "status": 200
+ },
+ {
+  "body": {},
+  "function": "get_user_by_name",
+  "label": "get_user_by_name",
+  "request": {
+   "uname": "root"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "display_name": "Golden",
+   "id": 2,
+   "password": "$2b$12$PpINdr6zimBv78RUIOIqfegcy3HgM395wHhzS.lse4.fLO0XXBWwq",
+   "username": "golden user"
+  },
+  "function": "add_user",
+  "label": "add_user",
+  "request": {
+   "user": {
+    "display_name": "Golden",
+    "password": "pw",
+    "username": "golden user"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": "root",
+  "function": "get_username",
+  "label": "get_username",
+  "request": {
+   "uid": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "id": 1,
+   "name": "Length",
+   "units": [
+    {
+     "abbr": "\u00c5",
+     "abbreviation": "\u00c5",
+     "cf": 0,
+     "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+     "dimension_id": 1,
+     "id": 1,
+     "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+     "lf": 1e-10,
+     "name": "angstr\u00f6m"
+    },
+    {
+     "abbr": "AU",
+     "abbreviation": "AU",
+     "cf": 0,
+     "description": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+     "dimension_id": 1,
+     "id": 2,
+     "info": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+     "lf": 149598550000,
+     "name": "astronomical unit"
+    },
+    {
+     "abbr": "cm",
+     "abbreviation": "cm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 3,
+     "lf": 0.01,
+     "name": "centimetre"
+    },
+    {
+     "abbr": "dm",
+     "abbreviation": "dm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 4,
+     "lf": 0.1,
+     "name": "decimetre"
+    },
+    {
+     "abbr": "fm",
+     "abbreviation": "fm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 5,
+     "lf": 1e-15,
+     "name": "femtometre"
+    },
+    {
+     "abbr": "ft",
+     "abbreviation": "ft",
+     "cf": 0,
+     "description": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+     "dimension_id": 1,
+     "id": 6,
+     "info": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+     "lf": 0.3048,
+     "name": "foot"
+    },
+    {
+     "abbr": "hm",
+     "abbreviation": "hm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 7,
+     "lf": 100,
+     "name": "hectometre"
+    },
+    {
+     "abbr": "in",
+     "abbreviation": "in",
+     "cf": 0,
+     "description": "The international inch is defined to be precisely 25.4 mm",
+     "dimension_id": 1,
+     "id": 8,
+     "info": "The international inch is defined to be precisely 25.4 mm",
+     "lf": 0.0254,
+     "name": "inch"
+    },
+    {
+     "abbr": "km",
+     "abbreviation": "km",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 9,
+     "lf": 1000,
+     "name": "kilometre"
+    },
+    {
+     "abbr": "ly",
+     "abbreviation": "ly",
+     "cf": 0,
+     "description": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+     "dimension_id": 1,
+     "id": 10,
+     "info": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+     "lf": 9460528405000000,
+     "name": "light-year"
+    },
+    {
+     "abbr": "m",
+     "abbreviation": "m",
+     "cf": 0,
+     "description": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+     "dimension_id": 1,
+     "id": 11,
+     "info": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+     "lf": 1,
+     "name": "metre"
+    },
+    {
+     "abbr": "\u00b5m",
+     "abbreviation": "\u00b5m",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 12,
+     "lf": 1e-06,
+     "name": "micrometre"
+    },
+    {
+     "abbr": "mi",
+     "abbreviation": "mi",
+     "cf": 0,
+     "description": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+     "dimension_id": 1,
+     "id": 13,
+     "info": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+     "lf": 1609.344,
+     "name": "mile"
+    },
+    {
+     "abbr": "nmi",
+     "abbreviation": "nmi",
+     "cf": 0,
+     "description": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+     "dimension_id": 1,
+     "id": 14,
+     "info": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+     "lf": 1852,
+     "name": "mile(nautical)"
+    },
+    {
+     "abbr": "mm",
+     "abbreviation": "mm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 15,
+     "lf": 0.001,
+     "name": "millimetre"
+    },
+    {
+     "abbr": "nm",
+     "abbreviation": "nm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 16,
+     "lf": 1e-09,
+     "name": "nanometre"
+    },
+    {
+     "abbr": "pc",
+     "abbreviation": "pc",
+     "cf": 0,
+     "description": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+     "dimension_id": 1,
+     "id": 17,
+     "info": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+     "lf": 30856776000000000,
+     "name": "parsec"
+    },
+    {
+     "abbr": "pm",
+     "abbreviation": "pm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 18,
+     "lf": 1e-12,
+     "name": "picometre"
+    },
+    {
+     "abbr": "yd",
+     "abbreviation": "yd",
+     "cf": 0,
+     "description": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+     "dimension_id": 1,
+     "id": 19,
+     "info": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+     "lf": 0.9144,
+     "name": "yard"
+    }
+   ]
+  },
+  "function": "get_dimension",
+  "label": "get_dimension",
+  "request": {
+   "dimension_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "abbr": "\u00c5",
+   "abbreviation": "\u00c5",
+   "cf": 0,
+   "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+   "dimension_id": 1,
+   "id": 1,
+   "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+   "lf": 1e-10,
+   "name": "angstr\u00f6m"
+  },
+  "function": "get_unit",
+  "label": "get_unit",
+  "request": {
+   "unit_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-18 17:46:17",
+   "description": null,
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "add_attribute",
+  "label": "add_attribute",
+  "request": {
+   "attr": {
+    "dimension_id": 1,
+    "name": "Flow"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-18 17:46:17",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network_id": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-18 17:46:17",
+    "description": null,
+    "dimension_id": null,
+    "id": 3,
+    "name": "Volume",
+    "network_id": null,
+    "project_id": null
+   }
+  ],
+  "function": "add_attributes",
+  "label": "add_attributes",
+  "request": {
+   "attrs": [
+    {
+     "name": "Level"
+    },
+    {
+     "name": "Volume"
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-18 17:46:17",
+    "description": null,
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-18 17:46:17",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-18 17:46:17",
+    "description": null,
+    "dimension_id": null,
+    "id": 3,
+    "name": "Volume",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   }
+  ],
+  "function": "get_attributes",
+  "label": "get_attributes",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-18 17:46:17",
+   "description": null,
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "get_attribute_by_name_and_dimension",
+  "label": "get_attribute_by_name_and_dimension",
+  "request": {
+   "dimension_id": 1,
+   "name": "Flow"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": {},
+   "attribute_data": [],
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "for the corpus",
+   "id": 1,
+   "name": "Golden project",
+   "status": "A"
+  },
+  "function": "add_project",
+  "label": "add_project",
+  "request": {
+   "project": {
+    "description": "for the corpus",
+    "name": "Golden project"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "A Project with the name \"Golden project\" already exists"
+  },
+  "function": "add_project",
+  "label": "add_project_duplicate",
+  "request": {
+   "project": {
+    "name": "Golden project"
+   }
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attribute_data": [],
+   "attributes": [],
+   "children": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "for the corpus",
+   "id": 1,
+   "name": "Golden project",
+   "nav_only": false,
+   "networks": [],
+   "owners": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "edit": "Y",
+     "project_id": 1,
+     "project_name": "Golden project",
+     "share": "Y",
+     "type": "PROJECT",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "parent_id": null,
+   "projects": [],
+   "status": "A"
+  },
+  "function": "get_project",
+  "label": "get_project",
+  "request": {
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Project 99999 not found"
+  },
+  "function": "get_project",
+  "label": "get_project_missing",
+  "request": {
+   "project_id": 99999
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Project None not found"
+  },
+  "function": "get_project",
+  "label": "get_project_no_arguments",
+  "request": {},
+  "status": 500
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-18 17:46:18",
+    "created_by": 1,
+    "description": "for the corpus",
+    "id": 1,
+    "name": "Golden project",
+    "status": "A"
+   }
+  ],
+  "function": "get_projects",
+  "label": "get_projects",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": {},
+   "attribute_data": [],
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "updated",
+   "id": 1,
+   "name": "Golden project",
+   "status": "A"
+  },
+  "function": "update_project",
+  "label": "update_project",
+  "request": {
+   "project": {
+    "description": "updated",
+    "id": 1,
+    "name": "Golden project"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": null,
+   "description": "d",
+   "id": 1,
+   "name": "Golden network",
+   "ref_key": null,
+   "types": []
+  },
+  "function": "add_network",
+  "label": "add_network",
+  "request": {
+   "net": {
+    "description": "d",
+    "links": [
+     {
+      "id": -1,
+      "name": "l1",
+      "node_1_id": -1,
+      "node_2_id": -2
+     }
+    ],
+    "name": "Golden network",
+    "nodes": [
+     {
+      "attributes": [
+       {
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "id": -1
+       }
+      ],
+      "id": -1,
+      "name": "n1",
+      "x": "1",
+      "y": "2"
+     },
+     {
+      "id": -2,
+      "name": "n2",
+      "x": "3",
+      "y": "4"
+     }
+    ],
+    "project_id": 1,
+    "scenarios": [
+     {
+      "description": "base scenario",
+      "name": "base",
+      "resourcescenarios": [
+       {
+        "dataset": {
+         "metadata": {
+          "source": "corpus"
+         },
+         "name": "ds1",
+         "type": "scalar",
+         "unit_id": 1,
+         "value": "5"
+        },
+        "resource_attr_id": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [
+      {
+       "dataset": {
+        "cr_date": "2026-11-18 17:46:18",
+        "created_by": 1,
+        "hash": 4764622173772396230,
+        "hidden": "N",
+        "id": 1,
+        "metadata": {},
+        "name": "ds1",
+        "type": "scalar",
+        "unit_id": 1,
+        "value": 5
+       },
+       "dataset_id": 1,
+       "resource_attr_id": 1,
+       "resourceattr": {
+        "attr": {
+         "description": null,
+         "id": 1,
+         "name": "Flow"
+        },
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "group_id": null,
+        "id": 1,
+        "link_id": null,
+        "network_id": null,
+        "node_id": 1,
+        "ref_key": "NODE"
+       },
+       "scenario_id": 1
+      }
+     ],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network_no_data",
+  "request": {
+   "include_data": "N",
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [
+      {
+       "attr_id": 1,
+       "attr_is_var": "N",
+       "cr_date": "2026-11-18 17:46:18",
+       "dimension_id": 1,
+       "group_id": null,
+       "id": 1,
+       "link_id": null,
+       "name": "Flow",
+       "network_id": null,
+       "node_id": 1,
+       "ref_key": "NODE"
+      }
+     ],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-18 17:46:18",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-18 17:46:18",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [
+      {
+       "dataset": {
+        "cr_date": "2026-11-18 17:46:18",
+        "created_by": 1,
+        "hash": 4764622173772396230,
+        "hidden": "N",
+        "id": 1,
+        "metadata": {},
+        "name": "ds1",
+        "type": "scalar",
+        "unit_id": 1,
+        "value": 5
+       },
+       "dataset_id": 1,
+       "resource_attr_id": 1,
+       "resourceattr": {
+        "attr": {
+         "description": null,
+         "id": 1,
+         "name": "Flow"
+        },
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "group_id": null,
+        "id": 1,
+        "link_id": null,
+        "network_id": null,
+        "node_id": 1,
+        "ref_key": "NODE"
+       },
+       "scenario_id": 1
+      }
+     ],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network_with_attributes",
+  "request": {
+   "include_attributes": "Y",
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Network (network_id=99999) not found."
+  },
+  "function": "get_network",
+  "label": "get_network_missing",
+  "request": {
+   "network_id": 99999
+  },
+  "status": 500
+ },
+ {
+  "body": [
+   {
+    "appdata": null,
+    "attributes": [],
+    "cr_date": "2026-11-18 17:46:18",
+    "created_by": 1,
+    "description": "d",
+    "id": 1,
+    "layout": null,
+    "links": [
+     {
+      "attributes": [],
+      "cr_date": "2026-11-18 17:46:18",
+      "description": null,
+      "id": 1,
+      "layout": null,
+      "name": "l1",
+      "network": null,
+      "network_id": 1,
+      "node_1_id": 1,
+      "node_2_id": 2,
+      "status": "A",
+      "types": []
+     }
+    ],
+    "name": "Golden network",
+    "nodes": [
+     {
+      "attributes": [],
+      "cr_date": "2026-11-18 17:46:18",
+      "description": null,
+      "id": 1,
+      "layout": null,
+      "name": "n1",
+      "network": null,
+      "network_id": 1,
+      "status": "A",
+      "types": [],
+      "x": 1.0,
+      "y": 2.0
+     },
+     {
+      "attributes": [],
+      "cr_date": "2026-11-18 17:46:18",
+      "description": null,
+      "id": 2,
+      "layout": null,
+      "name": "n2",
+      "network": null,
+      "network_id": 1,
+      "status": "A",
+      "types": [],
+      "x": 3.0,
+      "y": 4.0
+     }
+    ],
+    "owners": [
+     {
+      "cr_date": "2026-11-18 17:46:18",
+      "edit": "Y",
+      "network_id": 1,
+      "share": "Y",
+      "user_id": 1,
+      "view": "Y"
+     }
+    ],
+    "project_id": 1,
+    "projection": null,
+    "resourcegroups": [],
+    "scenarios": [
+     {
+      "cr_date": "2026-11-18 17:46:18",
+      "created_by": 1,
+      "description": "base scenario",
+      "end_time": null,
+      "id": 1,
+      "layout": null,
+      "locked": "N",
+      "name": "base",
+      "network": null,
+      "network_id": 1,
+      "parent_id": null,
+      "resourcegroupitems": [],
+      "resourcescenarios": [],
+      "start_time": null,
+      "status": "A",
+      "time_step": null
+     }
+    ],
+    "status": "A",
+    "types": []
+   }
+  ],
+  "function": "get_networks",
+  "label": "get_networks",
+  "request": {
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [
+    {
+     "attr_id": 1,
+     "attr_is_var": "N",
+     "cr_date": "2026-11-18 17:46:18",
+     "id": 1,
+     "name": "Flow",
+     "ref_id": 1,
+     "ref_key": "NODE"
+    }
+   ],
+   "cr_date": "2026-11-18 17:46:18",
+   "description": "",
+   "id": 1,
+   "name": "n1",
+   "status": "A",
+   "types": [],
+   "x": 1.0,
+   "y": 2.0
+  },
+  "function": "get_node",
+  "label": "get_node",
+  "request": {
+   "node_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:18",
+   "description": "",
+   "id": 1,
+   "name": "l1",
+   "node_1_id": 1,
+   "node_2_id": 2,
+   "status": "A",
+   "types": []
+  },
+  "function": "get_link",
+  "label": "get_link",
+  "request": {
+   "link_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "description": "base scenario",
+   "end_time": null,
+   "id": 1,
+   "layout": null,
+   "locked": "N",
+   "name": "base",
+   "network_id": 1,
+   "parent_id": null,
+   "resourcegroupitems": [],
+   "resourcescenarios": [],
+   "start_time": null,
+   "status": "A",
+   "time_step": null
+  },
+  "function": "get_scenario",
+  "label": "get_scenario",
+  "request": {
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-18 17:46:18",
+   "created_by": 1,
+   "hidden": "N",
+   "id": 1,
+   "metadata": "{\"source\": \"corpus\", \"user_id\": \"1\"}",
+   "name": "ds1",
+   "type": "scalar",
+   "unit_id": 1,
+   "value": "5"
+  },
+  "function": "get_dataset",
+  "label": "get_dataset",
+  "request": {
+   "dataset_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-18 17:46:19",
+   "description": "added",
+   "id": 3,
+   "name": "n3",
+   "status": "A",
+   "types": [],
+   "x": 5.0,
+   "y": 6.0
+  },
+  "function": "add_node",
+  "label": "add_node",
+  "request": {
+   "network_id": 1,
+   "node": {
+    "description": "added",
+    "name": "n3",
+    "x": 5.0,
+    "y": 6.0
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [
+    {
+     "attr_id": 1,
+     "attr_is_var": "N",
+     "cr_date": "2026-11-18 17:46:18",
+     "id": 1,
+     "name": "Flow",
+     "ref_id": 1,
+     "ref_key": "NODE"
+    }
+   ],
+   "cr_date": "2026-11-18 17:46:18",
+   "description": "",
+   "id": 1,
+   "name": "n1 renamed",
+   "status": "A",
+   "types": [],
+   "x": 1.0,
+   "y": 2.0
+  },
+  "function": "update_node",
+  "label": "update_node",
+  "request": {
+   "node": {
+    "id": 1,
+    "name": "n1 renamed",
+    "x": 1.0,
+    "y": 2.0
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": [],
+  "function": "get_templates",
+  "label": "get_templates",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-18 17:46:19",
+   "description": "a rule",
+   "format": "text",
+   "id": 1,
+   "name": "r1",
+   "owners": [
+    {
+     "user_id": 1
+    }
+   ],
+   "project_id": 1,
+   "ref_key": "PROJECT",
+   "status": "A",
+   "types": [],
+   "value": "x = 1"
+  },
+  "function": "add_rule",
+  "label": "add_rule",
+  "request": {
+   "rule": {
+    "description": "a rule",
+    "name": "r1",
+    "ref_id": 1,
+    "ref_key": "PROJECT",
+    "value": "x = 1"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "Client.ResourceNotFound",
+   "faultstring": "Requested resource '{hydra.base}no_such_function' not found"
+  },
+  "function": "no_such_function",
+  "label": "unknown_function",
+  "request": {},
+  "status": 404
+ },
+ {
+  "body": "OK",
+  "function": "logout",
+  "label": "logout",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "No Session!",
+   "faultstring": "Fault"
+  },
+  "function": "get_projects",
+  "label": "after_logout",
+  "request": {},
+  "status": 500
+ }
+]
