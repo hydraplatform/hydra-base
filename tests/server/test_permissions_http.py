@@ -37,9 +37,11 @@ def app():
     hb.db.DeclarativeBase.metadata.drop_all(hb.db.engine)
 
 
-def client(app, name):
+def client(app, name, password=None):
     c = TestClient(app)
-    r = c.post('/api/login', json={'username': name, 'password': 'pw' if name != 'root' else ''})
+    if password is None:
+        password = 'pw' if name != 'root' else ''
+    r = c.post('/api/login', json={'username': name, 'password': password})
     assert r.status_code == 200, (name, r.text)
     return c
 
@@ -93,7 +95,9 @@ def test_users_can_change_their_own_password_and_name_but_not_others(app):
     c = client(app, 'other dev')
     me = uid(app, 'other dev')
     assert c.post('/api/update_user_password', json={'new_pwd_user_id': me, 'new_password': 'pw2'}).status_code == 200
-    assert TestClient(app).post('/api/login', json={'username': 'other dev', 'password': 'pw2'}).status_code == 200
+    #the change ended the session; the new password logs in again
+    assert c.post('/api/update_user_display_name', json={'user': {'id': me, 'display_name': 'x'}}).status_code == 401
+    c = client(app, 'other dev', 'pw2')
     r = c.post('/api/update_user_display_name', json={'user': {'id': me, 'display_name': 'Me Myself'}})
     assert r.status_code == 200, r.text
     r = c.post('/api/update_user_display_name', json={'user': {'id': uid(app, 'dev user'), 'display_name': 'x'}})

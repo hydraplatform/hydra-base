@@ -139,19 +139,16 @@ def update_user_password(new_pwd_user_id, new_password, **kwargs):
     """
         Update a user's password.
 
-        When someone else's password is changed (an administrator resetting
-        it), all of that user's login sessions are ended. When users change
-        their own, their sessions are kept, as the function cannot tell which
-        one is the current session.
+        All of the user's login sessions are ended, whoever changes the
+        password, the current session included: the user logs in again.
     """
     try:
         user_i = db.DBSession.query(User).filter(User.id == new_pwd_user_id).one()
         user_i.password = bcrypt.hashpw(str(new_password).encode('utf-8'), bcrypt.gensalt())
         _reset_failed_logins(user_i.username, flush=False)
         db.DBSession.flush()
-        if str(kwargs.get('user_id')) != str(new_pwd_user_id):
-            from .service import revoke_user_sessions
-            revoke_user_sessions(user_i.id)
+        from .service import revoke_user_sessions
+        revoke_user_sessions(user_i.id)
         return user_i
     except NoResultFound:
         raise ResourceNotFoundError("User (id=%s) not found"%(new_pwd_user_id))

@@ -19,7 +19,10 @@ Where the new server deliberately behaves differently from the Spyne server.
 
 ## Endpoints not migrated
 
-* Plugins, SOAP, JSONP and HTTP-RPC.
+* Plugins, SOAP, JSONP and HTTP-RPC. The plugin code in hydra_base
+  (`hydra_base.lib.plugins`: `get_plugins`, `run_plugin`, `check_plugin_status`,
+  which started programs with `subprocess`), its `[plugin]` config section and
+  its XSD files are removed. Nothing in HWI or the client used them.
 * `add_attribute_no_checks`, `check_json`, `get_network_scenarios`,
   `get_rules`, `get_scenario_rules`: the old server called hydra_base
   functions that do not exist, so these always failed.
@@ -70,6 +73,31 @@ Where the new server deliberately behaves differently from the Spyne server.
 * `get_session_user` returns `{'user_id', 'username'}` rather than the Beaker
   session object.
 * The `beaker` dependency and the `beaker_cache` table are no longer used.
+* Changing a password, your own or someone else's, ends all of that user's
+  sessions, the current one included; the user logs in again. (Previously a
+  self-service change kept them.)
+
+## Uploads (`add_image`, `add_file` and their `get_` and `remove_` pairs)
+
+Neither HWI nor hydra-client-python calls these. The old code let a client name
+any path: `name='../../x'`, an absolute name or `resource_type='..'` wrote
+or deleted files anywhere the server could, with no ownership check and no size
+limit. Now:
+
+* `name` is one path component (letters, digits, `_`, `-`, `.`, space; at most
+  100 characters; no leading dot). Anything else, or a path resolving outside
+  the storage directory (symlinks included), is 400.
+* Files attach only to a `network` or `project`; the user needs read access to
+  get one and write access to add or remove one.
+* Images (`png`, `jpg`, `jpeg`, `gif`, `webp`) can be added and removed by
+  administrators only; any logged-in user can read them.
+* A file is created exclusively and is never overwritten; a failed write
+  removes the partial file.
+* Size limit `[filesys] max_bytes` (default 20 MB) as well as the request body
+  limit.
+* Data is base64 text both ways, as a Spyne ByteArray was in JSON. `get_image`
+  and `get_file` used to return the bytes decoded as text, which corrupted
+  binary files.
 
 ## Login hardening
 
@@ -103,9 +131,11 @@ is denied.
 What was done so ordinary users keep working:
 
 * The `developer` role (held by almost every user) gains `get_network`,
-  `get_template`, `delete_template`, `get_rules`, `add_rules`, `update_rules`,
-  `delete_rules` and `get_user`, in the seeded defaults and in alembic
-  `d8f2b6a41c93` (additive, idempotent). Review that list.
+  `get_template`, `get_rules`, `add_rules`, `update_rules`, `delete_rules` and
+  `get_user` (read-only user lookup, which HWI needs to share), and loses
+  `add_template`, `edit_template` and `delete_template`: developers do not
+  modify templates or manage users. Both in the seeded defaults and in alembic
+  `d8f2b6a41c93` (idempotent).
 * A user can always change their own password and display name; `edit_user` is
   only needed for someone else's (`required_perms_unless_self`).
 * `whoami` needs no permission.

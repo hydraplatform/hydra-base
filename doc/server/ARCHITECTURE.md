@@ -112,7 +112,7 @@ with the request transaction.
 * a session whose user no longer exists is dead
 * `revoke_user_sessions(user_id, except_session_id=None)` ends a user's sessions;
   called when an administrator resets another user's password and when a user is deleted
-  (not on a self-service password change: the current session cannot be identified)
+  (also on a self-service password change, the current session included)
 * the `beaker.session.id` cookie name is kept; `Authorization: Bearer <token>`
   is also accepted on `/api`
 * `get_remote_session` (HWI): presenting a live session id adopts it as the

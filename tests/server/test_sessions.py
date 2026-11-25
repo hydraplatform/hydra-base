@@ -171,7 +171,7 @@ def test_default_absolute_limit_is_seven_days(app):
     assert datetime.timedelta(hours=167) < expires - last_seen <= datetime.timedelta(hours=168, seconds=5)
 
 
-def test_admin_password_reset_and_user_deletion_end_sessions(app):
+def test_password_changes_and_user_deletion_end_sessions(app):
     from hydra_base.lib import users
     with request_transaction():
         u = users.add_user(hb.JSONObject({'username': 'sess victim', 'password': 'pw'}), user_id=1)
@@ -179,11 +179,15 @@ def test_admin_password_reset_and_user_deletion_end_sessions(app):
     def sess():
         with request_transaction():
             return service.login('sess victim', 'pw')[1]
+    def sess2(_uid, pw):
+        with request_transaction():
+            return service.login('sess victim', pw)[1]
     own, other = sess(), sess()
-    #a self-service change keeps sessions
+    #a self-service change ends them, the current one included
     with request_transaction():
         users.update_user_password(uid, 'pw2', user_id=uid)
-    assert lookup(own) and lookup(other)
+    assert lookup(own) is None and lookup(other) is None
+    own, other = sess2(uid, 'pw2'), sess2(uid, 'pw2')
     #an administrator's reset ends them
     with request_transaction():
         users.update_user_password(uid, 'pw3', user_id=1)

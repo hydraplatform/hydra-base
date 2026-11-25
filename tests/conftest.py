@@ -98,6 +98,40 @@ def testdb_uri(db_backend):
     else:
         raise ValueError('Database backend "{}" not supported when running the tests.'.format(db_backend))
 
+class _Server:
+    def __init__(self, app):
+        import socket
+        import threading
+        import uvicorn
+        sock = socket.socket()
+        sock.bind(('127.0.0.1', 0))
+        self.port = sock.getsockname()[1]
+        self.server = uvicorn.Server(uvicorn.Config(app, log_level='warning'))
+        self.thread = threading.Thread(target=self.server.run, kwargs={'sockets': [sock]}, daemon=True)
+        self.thread.start()
+        deadline = time.time() + 30
+        while not self.server.started:
+            assert self.thread.is_alive() and time.time() < deadline, 'test server did not start'
+            time.sleep(0.05)
+
+    def stop(self):
+        self.server.should_exit = True
+        self.thread.join(10)
+
+
+def _start_server(db_url):
+    from hydra_base.server.app import create_app
+    from hydra_base.server.config import Settings
+    assert db_url.startswith('sqlite:'), 'the test server only runs on a throwaway sqlite database'
+    app = create_app(Settings(db_url=db_url, login_max_failures=10000))
+    create_default_users_and_perms()
+    create_default_units_and_dimensions()
+    make_root_user()
+    hydra_base.db.commit_transaction()
+    hydra_base.db.close_session()
+    return _Server(app)
+
+
 @pytest.fixture(scope='module')
 def client(connection_type, testdb_uri):
     print("GETTING CLIENT")
@@ -108,18 +142,11 @@ def client(connection_type, testdb_uri):
         client.connect()
     else:
 
-        from spyne.server.null import NullServer
-        from hydra_server import initialize_api_server
-
-        hydra_server = initialize_api_server(testdb_uri, test=True)
-
-        null_server = NullServer(hydra_server.json_application, ostr=True)
-
-        #The url argument here is to avoid the connection complaining.
-        #It's not actually used, as we're using a null (testing) server
-        client = RemoteJSONConnection(url='localhost:8080/json',
-                                      app_name='Hydra Remote Test Suite',
-                                      test_server=null_server)
+        #The unchanged hydra_client talks HTTP to hydra_base.server, run in this process
+        #(uvicorn in a thread) on a free local port, over the throwaway test database.
+        server = _start_server(testdb_uri)
+        client = RemoteJSONConnection(url='http://127.0.0.1:%d' % server.port,
+                                      app_name='Hydra Remote Test Suite')
         client.login('root', '')
 
     client.testutils = testing.TestUtil(client)
@@ -130,6 +157,8 @@ def client(connection_type, testdb_uri):
     pytest.user_d = client.testutils.create_user("UserD", role='developer')
     yield client
 
+    if connection_type != 'local':
+        server.stop()
     hydra_base.db.close_session()
 
     clear_cache() # clear the user project cache

@@ -326,8 +326,6 @@ def create_default_users_and_perms():
         ("developer", "edit_topology"),
         ("developer", "edit_data"),
         ("developer", "get_data"),
-        ("developer", "add_template"),
-        ("developer", "edit_template"),
 
         ('developer', "add_dimension"),
         ('developer', "update_dimension"),
@@ -339,10 +337,10 @@ def create_default_users_and_perms():
 
         # Everything the API needs for an ordinary user to work: reading networks,
         # templates and rules (rules are also checked per owner), editing their own
-        # rules, deleting templates, and looking up other users (for sharing).
+        # rules, and looking up other users (read only, for sharing). A developer
+        # does not add, edit or delete templates, and does not manage users.
         ("developer", "get_network"),
         ("developer", "get_template"),
-        ("developer", "delete_template"),
         ("developer", "get_rules"),
         ("developer", "add_rules"),
         ("developer", "update_rules"),
