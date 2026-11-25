@@ -68,7 +68,7 @@ class TestLogin:
 
         retrieved_user_id = client.get_session_user(session_id=session_id)
 
-        assert retrieved_user_id == user_id
+        assert retrieved_user_id['user_id'] == user_id
         client.logout()
 
     def test_login_wrong_user(self, client):

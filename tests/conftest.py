@@ -133,6 +133,19 @@ def _start_server(db_url):
 
 
 @pytest.fixture(scope='module')
+def http_server(testdb_uri):
+    """hydra_base.server running in this process, for the unchanged hydra_client to talk to."""
+    server = _start_server(testdb_uri)
+    yield server
+    server.stop()
+    hydra_base.db.close_session()
+    try:
+        drop_tables(testdb_uri)
+    except Exception:
+        pass
+
+
+@pytest.fixture(scope='module')
 def client(connection_type, testdb_uri):
     print("GETTING CLIENT")
     if connection_type == 'local':
@@ -142,12 +155,11 @@ def client(connection_type, testdb_uri):
         client.connect()
     else:
 
-        #The unchanged hydra_client talks HTTP to hydra_base.server, run in this process
-        #(uvicorn in a thread) on a free local port, over the throwaway test database.
-        server = _start_server(testdb_uri)
-        client = RemoteJSONConnection(url='http://127.0.0.1:%d' % server.port,
-                                      app_name='Hydra Remote Test Suite')
-        client.login('root', '')
+        #The shared helpers (testutils) call the client with positional arguments, which
+        #RemoteJSONConnection cannot send over HTTP (it sends only the first). They need the
+        #local connection; the remote client is covered by tests/test_remote_client.py.
+        pytest.skip('--connection-type remote: use the local connection for the shared '
+                    'fixtures; see tests/test_remote_client.py')
 
     client.testutils = testing.TestUtil(client)
     pytest.root_user_id = 1
@@ -157,8 +169,6 @@ def client(connection_type, testdb_uri):
     pytest.user_d = client.testutils.create_user("UserD", role='developer')
     yield client
 
-    if connection_type != 'local':
-        server.stop()
     hydra_base.db.close_session()
 
     clear_cache() # clear the user project cache
