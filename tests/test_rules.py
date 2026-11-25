@@ -34,6 +34,15 @@ from .templates.test_templates import template, template_json_object
 import logging
 log = logging.getLogger(__name__)
 
+@pytest.fixture(autouse=True)
+def acting_as_root(client):
+    """Tests here switch the shared client to other users; a developer may not add the
+    templates that the network fixtures create, so every test starts as root again."""
+    client.user_id = pytest.root_user_id
+    yield
+    client.user_id = pytest.root_user_id
+
+
 class TestRules:
 
     def add_rule(self, client, target=None, name='A Test Rule', text='e=mc^2',

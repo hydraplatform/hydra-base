@@ -86,7 +86,7 @@ with `aliases` / `legacy_params`. Additions are fine.
 * endpoints with no hydra_base function: implement in hydra_base (preferably
   parameterised) with the old name kept as an alias.
 
-Plugins are not migrated. SOAP, JSONP and HTTP-RPC are not migrated.
+Plugins are removed. SOAP, JSONP and HTTP-RPC are not migrated. Running and cutting over: `running.md`.
 
 ## Admin UI
 

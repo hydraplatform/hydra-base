@@ -31,9 +31,19 @@ You can do this using the [hydra client](https://github.com/hydraplatform/hydra-
 Usage
 -----
 
-Hydra base can be used in conjunction with a [hydra server](https://github.com/hydraplatform/hydra-server).
+Hydra base includes its own server, `hydra_base.server`, which replaces the old
+Spyne based [hydra-server](https://github.com/hydraplatform/hydra-server) (deprecated):
 
-Hydra server relies on web clients sending it requests. Usefully, there is a hydra client
+```
+pip install "hydra-base[server]"
+hydra-api-server run
+```
+
+It serves the same `/json` protocol as before, so existing clients keep working. See
+`doc/server/running.md` for settings, deployment and moving over from hydra-server, and
+`doc/server/differences.md` for what changed.
+
+The server relies on web clients sending it requests. Usefully, there is a hydra client
 libary [here](https://github.com/hydraplatform/hydra-client-python) with some example on how to use the system.
 
 Performing a DB Upgrade

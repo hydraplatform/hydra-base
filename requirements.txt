@@ -1,11 +1,4 @@
 bcrypt
-lxml
-pymongo
-mysqlclient
-pudb
-python-dateutil
-cheroot
-cheroot
 click
 diskcache
 fsspec
@@ -16,9 +9,15 @@ numpy
 packaging
 pandas
 psycopg2-binary
+pylibmc
 pymongo
 python-dateutil
+pytz
 requests
 s3fs
 sqlalchemy
 tables
+zope.sqlalchemy
+starlette>=0.40
+uvicorn>=0.30
+pudb
