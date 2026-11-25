@@ -4,7 +4,7 @@ Opaque login sessions (hashed tokens) replacing the pickled Beaker session
 cache. Existing Beaker sessions are not migrated: users log in again.
 
 Revision ID: c3a91d5e7f20
-Revises: b7f3e1a92c44
+Revises: d5e7f9a1b3c5
 Create Date: 2026-11-18 00:00:00.000000
 
 """
@@ -12,7 +12,7 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = 'c3a91d5e7f20'
-down_revision = 'b7f3e1a92c44'
+down_revision = 'd5e7f9a1b3c5'
 branch_labels = None
 depends_on = None
 

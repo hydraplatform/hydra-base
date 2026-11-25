@@ -118,7 +118,7 @@ def test_decorators_deny():
 
 
 def test_audit_mode_logs_but_allows(monkeypatch, caplog):
-    monkeypatch.setattr(permissions, 'PERM_MODE', 'audit')
+    monkeypatch.setattr(permissions, '_permission_mode', lambda: 'warn')
     uid = make_user('audited', 'developer')
     check(check_perm, uid, 'add_user')  #does not raise
     assert 'WOULD DENY' in caplog.text and 'add_user' in caplog.text

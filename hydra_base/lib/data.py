@@ -27,9 +27,8 @@ import pandas as pd
 from collections import namedtuple
 from decimal import Decimal
 
-from sqlalchemy import func, null, and_, or_, distinct
+from sqlalchemy import func, null, and_, or_, not_, distinct
 from sqlalchemy.orm import aliased, make_transient, joinedload
-from sqlalchemy.exc import OperationalError
 from sqlalchemy.orm.exc import NoResultFound
 from sqlalchemy.sql.expression import literal_column, case
 
@@ -62,6 +61,17 @@ NS = "soap_server.hydra_complexmodels"
 
 log = logging.getLogger(__name__)
 
+def _can_see_hidden_data(user_id):
+    """
+        SQL condition for 'this user may read the content of a hidden dataset': the creator, or an
+        owner with view access. Administrators get no implicit access here (the hidden value was
+        already masked from them by get_dataset).
+        The query it is used in must outer join DatasetOwner on this user's id.
+        Written so that NULL columns give False, never NULL.
+    """
+    return or_(and_(Dataset.created_by.isnot(None), Dataset.created_by == user_id),
+               and_(DatasetOwner.user_id.isnot(None), DatasetOwner.view == 'Y'))
+
 @expose
 def get_dataset(dataset_id,**kwargs):
     """
@@ -82,20 +92,22 @@ def get_dataset(dataset_id,**kwargs):
                 Dataset.created_by,
                 DatasetOwner.user_id,
                 null().label('metadata'),
-                case((and_(Dataset.hidden=='Y', DatasetOwner.user_id is not None), None),
-                        else_=Dataset.value).label('value')).filter(
+                case((and_(Dataset.hidden=='Y', not_(_can_see_hidden_data(user_id))), None),
+                        else_=Dataset.value).label('value'),
+                _can_see_hidden_data(user_id).label('can_see')).filter(
                 Dataset.id==dataset_id).outerjoin(DatasetOwner,
                                     and_(DatasetOwner.dataset_id==Dataset.id,
                                     DatasetOwner.user_id==user_id)).one()
 
         rs_dict = dataset_rs._asdict()
+        can_see = bool(rs_dict.pop('can_see'))
 
         #convert the value row into a string as it is returned as a binary
 
         if dataset_rs.value is not None:
             rs_dict['value'] = str(dataset_rs.value)
 
-        if dataset_rs.hidden == 'N' or (dataset_rs.hidden == 'Y' and dataset_rs.user_id is not None):
+        if dataset_rs.hidden == 'N' or can_see:
             metadata = db.DBSession.query(Metadata).filter(Metadata.dataset_id==dataset_id).all()
             rs_dict['metadata'] = metadata
         else:
@@ -194,8 +206,9 @@ def get_datasets(dataset_ids,**kwargs):
                 Dataset.created_by,
                 DatasetOwner.user_id,
                 null().label('metadata'),
-                case([(and_(Dataset.hidden=='Y', DatasetOwner.user_id is not None), None)],
-                        else_=Dataset.value).label('value')).filter(
+                case((and_(Dataset.hidden=='Y', not_(_can_see_hidden_data(user_id))), None),
+                        else_=Dataset.value).label('value'),
+                _can_see_hidden_data(user_id).label('can_see')).filter(
                 Dataset.id.in_(dataset_ids)).outerjoin(DatasetOwner,
                                     and_(DatasetOwner.dataset_id==Dataset.id,
                                     DatasetOwner.user_id==user_id)).all()
@@ -203,11 +216,12 @@ def get_datasets(dataset_ids,**kwargs):
         #convert the value row into a string as it is returned as a binary
         for dataset_row in dataset_rs:
             dataset_dict = dataset_row._asdict()
+            can_see = bool(dataset_dict.pop('can_see'))
 
             if dataset_row.value is not None:
                 dataset_dict['value'] = str(dataset_row.value)
 
-            if dataset_row.hidden == 'N' or (dataset_row.hidden == 'Y' and dataset_row.user_id is not None):
+            if dataset_row.hidden == 'N' or can_see:
                 metadata = db.DBSession.query(Metadata).filter(Metadata.dataset_id == dataset_row.id).all()
                 dataset_dict['metadata'] = metadata
             else:
@@ -388,16 +402,7 @@ def search_datasets(dataset_id=None,
                                 and_(DatasetOwner.dataset_id==Dataset.id,
                                 DatasetOwner.user_id==user_id))
 
-    #Apply the same rule as Dataset.check_read_permission: a hidden dataset is
-    #only visible to its creator, to administrators and to users who have been
-    #given view access. The outer join above leaves DatasetOwner.user_id empty
-    #for everyone else. (The test on it must be done in SQL: the Python
-    #expression `column is not None` is always True.)
-    if not _is_admin(user_id):
-        dataset_qry = dataset_qry.filter(or_(
-            Dataset.hidden == 'N',
-            Dataset.created_by == user_id,
-            and_(DatasetOwner.user_id.isnot(None), DatasetOwner.view == 'Y')))
+    dataset_qry = dataset_qry.filter(or_(Dataset.hidden=='N', _can_see_hidden_data(user_id)))
 
     log.info(str(dataset_qry))
 
@@ -502,13 +507,27 @@ def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush
     return dataset
 
 
-@expose(legacy_params={'datatype': 'data_type', 'value': 'val'})
-def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None, flush=False):
+@expose(legacy_params={'datatype': 'data_type', 'value': 'val'}, unsupported=['pending_cache'])  #pending_cache is internal
+def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None, flush=False,
+                 pending_cache=None):
     """
         Data can exist without scenarios. This is the mechanism whereby
         single pieces of data can be added without doing it through a scenario.
 
         A typical use of this would be for setting default values on types.
+
+        pending_cache (dict, optional): a hash -> Dataset map shared across several
+            add_dataset() calls within the same request/transaction (e.g. by
+            bulk_update_resourcedata). DBSession runs with autoflush=False (see
+            db/__init__.py), so a Dataset added by an earlier call in this same
+            batch is NOT visible yet to the Dataset.hash query below -- two new
+            datasets whose *values* are equal, even when their raw/pre-parse
+            representations differed, would otherwise both reach flush() and
+            collide on tDataset's UNIQUE(hash) constraint. Passing the same dict
+            into every add_dataset() call of a batch closes that gap: it is
+            keyed by each dataset's real, post-set_hash() hash, so it catches
+            batch-internal duplicates regardless of how their hash was estimated
+            upstream.
     """
 
     d = Dataset()
@@ -522,20 +541,31 @@ def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None
     d.created_by = user_id
     d.hash  = d.set_hash()
 
-    try:
-        existing_dataset = db.DBSession.query(Dataset).filter(Dataset.hash==d.hash).one()
-        if existing_dataset.check_read_permission(user_id, do_raise=False) is True:
-            d = existing_dataset
+    pending_match = pending_cache.get(d.hash) if pending_cache is not None else None
+    if pending_match is not None:
+        if pending_match.check_read_permission(user_id, do_raise=False) is True:
+            d = pending_match
         else:
-            #Can't reuse the existing dataset (no read permission) and can't keep
-            #this hash either -- tDataset.hash has a UNIQUE constraint, so leaving
-            #it as-is would raise IntegrityError on flush. set_unique_hash() salts
-            #the hash computation only, it does not touch this dataset's real
-            #(persisted) metadata.
             d.hash = d.set_unique_hash(metadata)
             db.DBSession.add(d)
-    except NoResultFound:
-        db.DBSession.add(d)
+    else:
+        try:
+            existing_dataset = db.DBSession.query(Dataset).filter(Dataset.hash==d.hash).one()
+            if existing_dataset.check_read_permission(user_id, do_raise=False) is True:
+                d = existing_dataset
+            else:
+                #Can't reuse the existing dataset (no read permission) and can't keep
+                #this hash either -- tDataset.hash has a UNIQUE constraint, so leaving
+                #it as-is would raise IntegrityError on flush. set_unique_hash() salts
+                #the hash computation only, it does not touch this dataset's real
+                #(persisted) metadata.
+                d.hash = d.set_unique_hash(metadata)
+                db.DBSession.add(d)
+        except NoResultFound:
+            db.DBSession.add(d)
+
+    if pending_cache is not None:
+        pending_cache[d.hash] = d
 
     if flush == True:
         db.DBSession.flush()
@@ -658,23 +688,21 @@ def _bulk_insert_data(bulk_data, user_id=None, source=None):
             new_data_for_insert[key]["value"] = str(inserted.inserted_ids[idx])  # Replace ds.values with _id ref
 
     if len(new_data_for_insert) > 0:
-    	#If we're working with mysql, we have to lock the table..
-    	#For sqlite, this is not possible. Hence the try: except
-        #try:
-        #    db.DBSession.execute("LOCK TABLES tDataset WRITE, tMetadata WRITE")
-        #except OperationalError:
-        #    pass
-
+        #Two concurrent imports can independently compute a dataset with the
+        #same content (and therefore the same hash) and both find it missing
+        #from the existing-data lookup above before either has committed.
+        #Insert-ignore rather than a plain insert so a hash that lands here
+        #as a duplicate is skipped instead of aborting the whole batch with
+        #an IntegrityError; the hash is re-queried below regardless of which
+        #concurrent transaction actually won the insert.
         log.info("Inserting new data %s", get_timing(start_time))
 
-        db.DBSession.execute(Dataset.__table__.insert(), new_data_for_insert)
+        #Insert by column name, as bulk_insert_ignore needs: the rows also carry
+        #the dataset's metadata, which is inserted separately below.
+        dataset_cols = set(c.name for c in Dataset.__table__.columns)
+        rows = [{k: v for k, v in d.items() if k in dataset_cols} for d in new_data_for_insert]
+        db.bulk_insert_ignore(Dataset.__table__, rows)
         log.info("New data Inserted %s", get_timing(start_time))
-
-        #try:
-        #    db.DBSession.execute("UNLOCK TABLES")
-        #except OperationalError:
-        #    pass
-
 
         new_data = _get_existing_data(new_data_hashes)
         log.info("New data retrieved %s", get_timing(start_time))
@@ -706,7 +734,9 @@ def _insert_metadata(metadata_hash_dict, dataset_id_hash_dict):
             metadata['dataset_id']      = dataset_id_hash_dict[_hash].id
             metadata_list.append(metadata)
 
-    db.DBSession.execute(Metadata.__table__.insert(), metadata_list)
+    #A dataset another concurrent import inserted first already has this
+    #metadata (the hash covers it), so skip the rows that are already there.
+    db.bulk_insert_ignore(Metadata.__table__, metadata_list)
 
 def _process_incoming_data(data, user_id=None, source=None):
 

@@ -105,8 +105,9 @@ ACCEPTED['update_rule'] = [(r"\.network_id: 1 \(int\) != None \(NoneType\)",
                            (r"\.ref_id: missing .*", 'ref_id was derived from ref_key by the original; the rule carries project_id / network_id / template_id')]
 ACCEPTED['clone_scenario'] = [(r"\.resourcescenarios: list of 0 != list of 1",
                                'the clone is returned with its copied data')]
-ACCEPTED['compare_scenarios'] = [(r"\.resourcescenarios\[\d+\]\.scenario_[12]_dataset(\.metadata)?: .*",
-                                  'an absent dataset is an empty dict, and metadata a dict, not a JSON string')]
+ACCEPTED['compare_scenarios'] = [(r"\.resourcescenarios: list of 1 != list of 0",
+                                  'fixed in hydra_base: a child scenario inherits its parent\'s data (the old call '
+                                  'passed a misspelt argument), so the same dataset is no longer a difference')]
 for label in ('get_network', 'get_network_with_attributes'):
     ACCEPTED[label] = [(r"\.scenarios\[\d+\]\.resourcescenarios\[\d+\]\.dataset\.value: 5 \(int\) != '5' \(str\)",
                         'a dataset value is returned as the stored text; the original (via JSONObject) turned '

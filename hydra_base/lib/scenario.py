@@ -56,19 +56,19 @@ def _check_network_ownership(network_id, user_id):
 
     net.check_write_permission(user_id)
 
-def _get_scenario(scenario_id, user_id, check_write=False, check_can_edit=False):
+def _get_scenario(scenario_id, user_id, check_can_edit=False, check_unlocked=False):
     log.info("Getting scenario %s", scenario_id)
     try:
         scenario_i = db.DBSession.query(Scenario).filter(Scenario.id == scenario_id).one()
 
-        if check_write is True:
+        if check_can_edit is True:
             scenario_i.network.check_write_permission(user_id)
         else:
-            #always check read permission. only do this if check write is false to
+            #always check read permission. only do this if check_can_edit is false to
             #avoid doing basically the same query twice.
             scenario_i.network.check_read_permission(user_id)
 
-        if check_can_edit is True:
+        if check_unlocked is True:
             if scenario_i.locked == 'Y':
                 raise PermissionError(f'Cannot update scenario {scenario_id} as it is locked.')
 
@@ -116,7 +116,7 @@ def merge_scenarios(source_scenario_id, target_scenario_id, match_all_names=True
     user_id = kwargs.get('user_id')
 
     source_scenario = _get_scenario(source_scenario_id, user_id)
-    target_scenario = _get_scenario(target_scenario_id, user_id, check_write=True)
+    target_scenario = _get_scenario(target_scenario_id, user_id, check_can_edit=True)
 
     source_network = source_scenario.network
     target_network = target_scenario.network
@@ -276,6 +276,8 @@ def get_scenario(scenario_id,
                  include_only_results=False,
                  include_metadata=True,
                  include_attr=True,
+                 include_values=True,
+                 attr_ids=None,
                  **kwargs):
     """
         Get the specified scenario
@@ -289,6 +291,10 @@ def get_scenario(scenario_id,
                 are necessary. This can have a significant performance impact
             include_only_results: Flag (default False). Set to True if you ONLY
                 want results data. This will only work when include_results is True
+            attr_ids: Optional list of attribute IDs. If given, only resource
+                scenarios for these attributes are returned (filtered in SQL).
+            include_values: Flag (default True). Set to False to omit the (potentially
+                large) dataset 'value' column and return structure only.
         return:
             A scenario JSONObject
     """
@@ -306,7 +312,9 @@ def get_scenario(scenario_id,
             get_parent_data=get_parent_data,
             include_results=include_results,
             include_only_results=include_only_results,
-            include_metadata=include_metadata)
+            include_values=include_values,
+            include_metadata=include_metadata,
+            attr_ids=attr_ids)
     log.info(f"Time taken to get data: {time.time() - t:.2f}")
     rgi_rs = []
     if include_group_items is True:
@@ -421,7 +429,7 @@ def update_scenario(scenario, update_data=True, update_groups=True, flush=True, 
                 of another process, like update_network.
     """
     user_id = kwargs.get('user_id')
-    scen = _get_scenario(scenario.id, user_id)
+    scen = _get_scenario(scenario.id, user_id, check_can_edit=True)
 
     if scen.locked == 'Y':
         raise PermissionError('Scenario is locked. Unlock before editing.')
@@ -487,7 +495,7 @@ def set_scenario_status(scenario_id, status, **kwargs):
 
     user_id = kwargs.get('user_id')
 
-    scenario_i = _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    scenario_i = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     scenario_i.status = status
     db.DBSession.flush()
@@ -502,7 +510,7 @@ def purge_scenario(scenario_id, **kwargs):
 
     user_id = kwargs.get('user_id')
 
-    scenario_i = _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    scenario_i = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     db.DBSession.delete(scenario_i)
     db.DBSession.flush()
@@ -519,7 +527,7 @@ def create_child_scenario(parent_scenario_id, child_name, **kwargs):
 
     user_id = kwargs.get('user_id')
 
-    scen_i = _get_scenario(parent_scenario_id, user_id)
+    scen_i = _get_scenario(parent_scenario_id, user_id, check_can_edit=True)
 
     log.info("Creating child scenario of %s", scen_i.name)
 
@@ -576,7 +584,7 @@ def clone_scenario(scenario_id, retain_results=False, scenario_name=None, **kwar
 
     user_id = kwargs.get('user_id')
 
-    scen_i = _get_scenario(scenario_id, user_id)
+    scen_i = _get_scenario(scenario_id, user_id, check_can_edit=True)
 
     log.info("cloning scenario %s", scen_i.name)
 
@@ -742,14 +750,14 @@ def compare_scenarios(scenario_id_1, scenario_id_2, allow_different_networks=Fal
     user_id = kwargs.get('user_id')
 
     scenario_1 = get_scenario(scenario_id_1,
-                              include_parent_data=True,
+                              get_parent_data=True,
                               include_results=include_results,
                               include_attr=True,
                               include_metadata=False,
                               user_id=user_id)
 
     scenario_2 = get_scenario(scenario_id_2,
-                              include_parent_data=True,
+                              get_parent_data=True,
                               include_results=include_results,
                               include_attr=True,
                               include_metadata=False,
@@ -801,7 +809,7 @@ def compare_scenarios(scenario_id_1, scenario_id_2, allow_different_networks=Fal
         s2_rs = r_scen_2_dict.get(ra_id)
         if s2_rs is not None:
             log.debug("Is %s == %s?"%(s1_rs.dataset_id, s2_rs.dataset_id))
-            if s1_rs.dataset.value != s2_rs.dataset.value:
+            if s1_rs.dataset_id != s2_rs.dataset_id and s1_rs.dataset.value != s2_rs.dataset.value:
                 resource_diff = dict(
                     resource_attr_id = s1_rs.resource_attr_id,
                     scenario_1_dataset = s1_rs.dataset,
@@ -1031,7 +1039,7 @@ def bulk_update_resourcedata(scenario_ids, resource_scenarios, **kwargs):
 
     for scenario_id in scenario_ids:
 
-        scen_i = _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+        scen_i = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
         #this is cast as a string so it can be read into a JSONObject
         res[str(scenario_id)] = []
@@ -1157,7 +1165,7 @@ def update_resourcedata(scenario_id, resource_scenarios, **kwargs):
     user_id = kwargs.get('user_id')
     res = None
 
-    scenario_i = _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    scenario_i = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     res = []
     for rs in resource_scenarios:
@@ -1179,7 +1187,7 @@ def delete_scenario_results(scenario_id, **kwargs):
     """
     user_id = kwargs.get('user_id')
 
-    _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     results_rs = db.DBSession.query(ResourceScenario)\
         .join(ResourceAttr)\
@@ -1200,7 +1208,7 @@ def delete_resource_scenario(scenario_id, resource_attr_id, quiet=False, **kwarg
     """
     user_id = kwargs.get('user_id')
 
-    _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     _delete_resourcescenario(scenario_id, resource_attr_id, suppress_error=quiet)
 
@@ -1213,7 +1221,7 @@ def delete_resource_scenarios(scenario_id, resource_attr_ids, quiet=False, **kwa
     user_id = kwargs.get('user_id')
 
     log.info("Deleting %s resource scenarios from from scenario %s", len(resource_attr_ids), scenario_id)
-    _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     for resource_attr_id in resource_attr_ids:
         _delete_resourcescenario(scenario_id, resource_attr_id, suppress_error=quiet)
@@ -1228,7 +1236,7 @@ def delete_resourcedata(scenario_id, resource_scenario, quiet = False, **kwargs)
     """
     user_id = kwargs.get('user_id')
 
-    _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     _delete_resourcescenario(scenario_id, resource_scenario.resource_attr_id, suppress_error=quiet)
 
@@ -1437,21 +1445,24 @@ def assign_value(rs, data_type, val,
         log.debug("Set RS dataset id to %s"%dataset.id)
     else:
         log.debug("Creating new dataset %s in scenario %s", name, rs.scenario_id)
-        if bulk_ctx is not None and data_hash in bulk_ctx.new_dataset_cache:
-            dataset = bulk_ctx.new_dataset_cache[data_hash]
-        else:
-            dataset = data.add_dataset(
-                data_type,
-                val,
-                unit_id,
-                metadata=metadata,
-                name=name,
-                **dict(user_id=user_id)
-            )
-            if bulk_ctx is not None:
-                bulk_ctx.created += 1
-                if data_hash is not None:
-                    bulk_ctx.new_dataset_cache[data_hash] = dataset
+        # Dedup is keyed by each dataset's real, post-set_hash() hash (handled
+        # inside add_dataset via pending_cache), NOT by the data_hash estimated
+        # here from the pre-parse raw value -- that estimate can legitimately
+        # differ from the real hash (parse_value() can reformat the value), so
+        # using it as the cache key let two new datasets with equal real values
+        # slip past this cache and both reach flush(), colliding on tDataset's
+        # UNIQUE(hash) constraint.
+        dataset = data.add_dataset(
+            data_type,
+            val,
+            unit_id,
+            metadata=metadata,
+            name=name,
+            pending_cache=bulk_ctx.new_dataset_cache if bulk_ctx is not None else None,
+            **dict(user_id=user_id)
+        )
+        if bulk_ctx is not None:
+            bulk_ctx.created += 1
         rs.dataset = dataset
         rs.source = source
 
@@ -1468,7 +1479,7 @@ def add_data_to_attribute(scenario_id, resource_attr_id, dataset,**kwargs):
     """
     user_id = kwargs.get('user_id')
 
-    scenario_i = _get_scenario(scenario_id, user_id, check_write=True, check_can_edit=True)
+    scenario_i = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     try:
         r_scen_i = db.DBSession.query(ResourceScenario).filter(
@@ -1792,11 +1803,12 @@ def delete_resourcegroupitems(scenario_id, item_ids, **kwargs):
         Delete specified items in a group, in a scenario.
     """
     user_id = int(kwargs.get('user_id'))
-    #check the scenario exists
-    _get_scenario(scenario_id, user_id)
+    #check the scenario exists and the user can edit it
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
     for item_id in item_ids:
         rgi = db.DBSession.query(ResourceGroupItem).\
-                filter(ResourceGroupItem.id == item_id).one()
+                filter(ResourceGroupItem.id == item_id,
+                       ResourceGroupItem.scenario_id == scenario_id).one()
         db.DBSession.delete(rgi)
 
     db.DBSession.flush()
@@ -1807,8 +1819,8 @@ def empty_group(group_id, scenario_id, **kwargs):
         Delete all itemas in a group, in a scenario.
     """
     user_id = int(kwargs.get('user_id'))
-    #check the scenario exists
-    _get_scenario(scenario_id, user_id)
+    #check the scenario exists and the user can edit it
+    _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     rgi = db.DBSession.query(ResourceGroupItem).\
             filter(ResourceGroupItem.group_id == group_id).\
@@ -1824,7 +1836,7 @@ def add_resourcegroupitems(scenario_id, items, scenario=None, **kwargs):
     user_id = int(kwargs.get('user_id'))
 
     if scenario is None:
-        scenario = _get_scenario(scenario_id, user_id)
+        scenario = _get_scenario(scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     _check_network_ownership(scenario.network_id, user_id)
 
@@ -1898,7 +1910,7 @@ def update_value_from_mapping(source_resource_attr_id, target_resource_attr_id, 
 
     #check scenarios exist
     s1 = _get_scenario(source_scenario_id, user_id)
-    s2 = _get_scenario(target_scenario_id, user_id)
+    s2 = _get_scenario(target_scenario_id, user_id, check_can_edit=True, check_unlocked=True)
 
     rs = aliased(ResourceScenario, name='rs')
     rs1 = db.DBSession.query(rs).filter(rs.resource_attr_id == source_resource_attr_id,

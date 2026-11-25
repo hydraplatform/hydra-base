@@ -21,6 +21,7 @@ import logging
 import json
 from collections import defaultdict
 from sqlalchemy.orm.exc import NoResultFound
+from sqlalchemy import or_
 from sqlalchemy.orm import noload, joinedload
 
 from ..util import hdb
@@ -153,16 +154,17 @@ def update_project(project, **kwargs):
             proj_i.appdata = newdict
 
     #A project can only be moved to another if the user has write access on both,
-    #so we need to check the permissions on the target project if it is specified
-    if parent_id := getattr(project, "parent_id", None):
+    #so we need to check the permissions on the target project if it is specified.
+    #Only touch parent_id if the caller's payload actually includes the key -- a
+    #partial update (e.g. one that only patches 'appdata') must not clear the
+    #project's existing parent just because it didn't mention it.
+    if "parent_id" in project:
+        parent_id = project.parent_id
         if parent_id != proj_i.parent_id:
-            #check the user has the correct permission to write to the target project
-            _get_project(project.parent_id, user_id, check_write=True)
-            proj_i.parent_id = project.parent_id
-    else:
-        # parent_id has changed to None
-        if proj_i.parent_id is not None:
-            proj_i.parent_id = None
+            if parent_id is not None:
+                #check the user has the correct permission to write to the target project
+                _get_project(parent_id, user_id, check_write=True)
+            proj_i.parent_id = parent_id
 
     if project.attributes:
         attr_map = hdb.add_resource_attributes(proj_i, project.attributes)
@@ -382,7 +384,7 @@ def get_project_by_name(project_name, **kwargs):
         legacy_params={'user_id': 'uid'},
         legacy_defaults={'uid': SESSION_USER})
 @required_perms('get_project')
-def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=None, project_id=None, **kwargs):
+def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=None, project_id=None, summary=False, **kwargs):
     """
         Get all the projects owned by the specified user.
         These include projects created by the user, but also ones shared with the user.
@@ -390,6 +392,12 @@ def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=Non
 
         the include_shared_projects flag indicates whether to include projects which have been shared
         with the user, or to only return projects created directly by this user.
+
+        If summary is True, each returned project carries only stubs for its contents: 'networks'
+        and 'projects' are lists of {id, name} entries rather than full objects, so
+        len() of each is the visible network / sub-project count. Attribute data, scenarios, network
+        owners and grandchildren are not loaded. The number of queries is then independent of the
+        number of projects, which is what a listing page needs.
     """
     req_user_id = kwargs.get('user_id')
 
@@ -445,6 +453,9 @@ def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=Non
     user = db.DBSession.query(User).filter(User.id == req_user_id).one()
     isadmin = user.is_admin()
 
+    if summary:
+        return _get_project_summaries(uid, req_user_id, isadmin, scoped_projects, nav_projects_i)
+
     #nav_project_ids aren't in projects_i (the user doesn't own/have direct
     #view access to them), so their networks aren't in project_network_lookup
     #below -- look them up separately, otherwise a nav_only project always
@@ -498,6 +509,73 @@ def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=Non
         projects_j.append(project_j)
 
     log.info("Networks loaded projects for user %s", uid)
+
+    return projects_j + nav_projects
+
+def _get_project_summaries(uid, req_user_id, isadmin, scoped_projects, nav_projects_i):
+    """
+        Build the summary form of the project list for get_projects(summary=True).
+        Uses a fixed number of queries whatever the number of projects, and returns
+        the same structure as the full form, with 'networks' and 'projects' holding
+        {id, name} stubs for the networks / sub-projects the user can see.
+    """
+    #Networks one level further down, in a nav project's direct sub-projects.
+    #Project.get_cache(uid) already holds the tree, so this is a dict lookup.
+    nav_child_ids = {}
+    for nav_project_i in nav_projects_i:
+        nav_child_ids[nav_project_i.id] = [
+            cid for cid in Project.get_cache(uid).get(nav_project_i.id, [])
+            if cid != nav_project_i.id
+        ]
+
+    network_project_ids = {p.id for p in scoped_projects}
+    network_project_ids.update(p.id for p in nav_projects_i)
+    for cids in nav_child_ids.values():
+        network_project_ids.update(cids)
+
+    #One query for the visible networks of every project listed, the same
+    #visibility rules as get_projects_networks()
+    networks_by_project = defaultdict(list)
+    if network_project_ids:
+        network_qry = db.DBSession.query(Network.id, Network.name, Network.project_id)\
+            .filter(Network.project_id.in_(network_project_ids), Network.status == 'A')
+        if not isadmin:
+            network_qry = network_qry.join(NetworkOwner, NetworkOwner.network_id == Network.id)\
+                .filter(NetworkOwner.user_id == uid, NetworkOwner.view == 'Y')
+        for net in network_qry.order_by(Network.id).all():
+            networks_by_project[net.project_id].append(JSONObject({'id': net.id, 'name': net.name}))
+
+    #One query for the readable direct sub-projects of the scoped projects, the same
+    #rule as Project.get_child_projects(): created by the user, admin, or a view owner.
+    children_by_project = defaultdict(list)
+    scoped_ids = [p.id for p in scoped_projects]
+    if scoped_ids:
+        child_qry = db.DBSession.query(Project.id, Project.name, Project.parent_id)\
+            .filter(Project.parent_id.in_(scoped_ids), Project.status == 'A')
+        if not isadmin:
+            viewable = db.DBSession.query(ProjectOwner.project_id).filter(
+                ProjectOwner.user_id == req_user_id, ProjectOwner.view == 'Y')
+            child_qry = child_qry.filter(or_(Project.created_by == req_user_id,
+                                             Project.id.in_(viewable)))
+        for child in child_qry.order_by(Project.id).all():
+            children_by_project[child.parent_id].append(JSONObject({'id': child.id, 'name': child.name}))
+
+    projects_j = []
+    for project_i in scoped_projects:
+        project_j = JSONObject(project_i)
+        project_j.networks = networks_by_project.get(project_i.id, [])
+        project_j.projects = children_by_project.get(project_i.id, [])
+        projects_j.append(project_j)
+
+    nav_projects = []
+    for nav_project_i in nav_projects_i:
+        nav_project_j = JSONObject(nav_project_i)
+        nav_project_j.nav_only = True
+        nav_project_j.owners = []
+        nav_project_j.networks = list(networks_by_project.get(nav_project_i.id, []))
+        for cid in nav_child_ids[nav_project_i.id]:
+            nav_project_j.networks.extend(networks_by_project.get(cid, []))
+        nav_projects.append(nav_project_j)
 
     return projects_j + nav_projects
 
@@ -650,57 +728,92 @@ def get_network_project(network_id, **kwargs):
 
     return net_proj
 
-@expose
-@required_perms('get_project', 'add_project')
-def clone_project(project_id,
-    recipient_user_id=None,
-    new_project_name=None,
-    new_project_description=None,
-    creator_is_owner=False,
-    **kwargs):
+def _get_unique_project_name(new_project_name, recipient_user_id):
     """
-        Create an exact clone of the specified project for the specified user.
+        Ensure the name of a project about to be created does not clash with an
+        existing project of the same user, as the combination of name, creator and
+        status must be unique.
         args:
-            recipient_user_id (int): The ID of the user who will be granted ownership of the project after cloning.
-                If None, ownership will be granted to the requesting user.
-            new_project_name (str): The name of the cloned project. If None, then the project's name will be postfixed with ('Cloned by XXX')
-            new_project_description (str): The description of the cloned project.
-                If None, the current project's description will be used.
-            creator_is_owner (Bool) : The user who creates the network isn't added as an owner
-                (won't have an entry in tNetworkOwner and therefore won't see the network in 'get_project')
+            new_project_name (str): The proposed name of the new project
+            recipient_user_id (int): The ID of the user who will create (own) the project
+        returns:
+            (str): A name which is unique for this user
+    """
+    #check a project with this name doesn't already exist:
+    project_with_name = db.DBSession.query(Project).filter(
+        Project.name == new_project_name,
+        Project.created_by == recipient_user_id).first()
+
+    if project_with_name is None:
+        return new_project_name
+
+    now = datetime.now().strftime("%Y%m%d%H%M%S")
+
+    if project_with_name.status == 'X':
+        #The clashing project is deleted, so rename it and keep the requested name
+        unique_project_name = f"{new_project_name} {now}"
+        counter = 1
+        while db.DBSession.query(Project).filter(
+                Project.name == unique_project_name,
+                Project.created_by == recipient_user_id).first() is not None:
+            unique_project_name = f"{new_project_name} {now}-{counter}"
+            counter += 1
+        project_with_name.name = unique_project_name
+        log.info("Updating an existing deleted project %s with new project name to avoid naming clash %s",
+                 project_with_name.id, project_with_name.name)
+        db.DBSession.flush()
+        return new_project_name
+
+    #If there is a naming clash, then add a timestamp to the name of the new project to make it unique for
+    #this user.
+    unique_project_name = f"{new_project_name} ({now})"
+
+    #Cloning a project tree can create several projects within the same second, so
+    #fall back to a counter if the timestamp alone isn't enough to make the name unique
+    counter = 1
+    while db.DBSession.query(Project).filter(
+            Project.name == unique_project_name,
+            Project.created_by == recipient_user_id).first() is not None:
+        unique_project_name = f"{new_project_name} ({now}-{counter})"
+        counter += 1
+
+    return unique_project_name
+
+def _clone_project(project_id,
+    recipient_user_id,
+    new_project_name,
+    new_project_description,
+    creator_is_owner,
+    new_parent_id,
+    include_child_projects,
+    user_id,
+    cloned_project_ids):
+    """
+        Clone a single project (its networks, attributes and, if requested, its
+        sub-projects) into a new project owned by the recipient.
+        args:
+            new_parent_id (int): The ID of the project which the new project is a child of.
+                None for the project at the top of the clone.
+            cloned_project_ids (set): The IDs of the projects cloned so far in this request,
+                used to protect against a loop in the project hierarchy.
         returns:
             (int): The ID of the newly created project
     """
 
-    user_id = kwargs['user_id']
-
-    log.info("Creating a new project for cloned network")
-
     project = _get_project(project_id, user_id, check_write=True)
-    if recipient_user_id is None:
-        recipient_user_id = user_id
 
-    recipient_user = db.DBSession.query(User).filter(User.id == recipient_user_id).one()
-    cloning_user = db.DBSession.query(User).filter(User.id == user_id).one()
+    cloned_project_ids.add(project_id)
 
     if new_project_name is None:
-        new_project_name = project.name + ' Cloned By {}'.format(cloning_user.display_name)
-
-    #check a project with this name doesn't already exist:
-    project_with_name =  db.DBSession.query(Project).filter(
-        Project.name == new_project_name,
-        Project.created_by == recipient_user_id).first()
-
-    if project_with_name is not None:
-        now = datetime.now().strftime("%Y%m%d%H%M%S")
-        if project_with_name.status == 'X':
-            project_with_name.name = f"{new_project_name} {now}"
-            log.info("Updating an existing deleted project %s with new project anme to avoid naming clash %s",
-                      project_with_name.id, project_with_name.name)
+        if new_parent_id is None:
+            cloning_user = db.DBSession.query(User).filter(User.id == user_id).one()
+            new_project_name = project.name + ' Cloned By {}'.format(cloning_user.display_name)
         else:
-            #If there is a naming clash, then add a timestamp to the name of the new project to make it unique for
-            #this user.
-            new_project_name = f"{new_project_name} ({now})"
+            #sub-projects keep their own name, as they are identified by their position
+            #in the hierarchy rather than by the user who cloned them
+            new_project_name = project.name
+
+    new_project_name = _get_unique_project_name(new_project_name, recipient_user_id)
 
     new_project = Project()
     new_project.name = new_project_name
@@ -713,8 +826,9 @@ def clone_project(project_id,
 
     new_project.created_by = recipient_user_id
 
+    new_project.parent_id = new_parent_id
+
     if recipient_user_id is not None and recipient_user_id != user_id:
-        project.check_share_permission(user_id)
         new_project.set_owner(recipient_user_id)
 
     if creator_is_owner is True:
@@ -744,7 +858,90 @@ def clone_project(project_id,
 
     db.DBSession.flush()
 
+    if include_child_projects is True:
+        child_project_ids = db.DBSession.query(Project.id).filter(
+            Project.parent_id == project_id,
+            Project.status == 'A').all()
+
+        for child_project in child_project_ids:
+            if child_project.id in cloned_project_ids:
+                #Protect against a loop in the project hierarchy
+                log.warning("Not cloning project %s again. It has already been cloned "
+                            "as part of this request.", child_project.id)
+                continue
+
+            log.info("Cloning sub-project %s into new project %s",
+                     child_project.id, new_project.id)
+
+            _clone_project(child_project.id,
+                           recipient_user_id,
+                           None, #sub-projects keep their own name
+                           None, #and their own description
+                           creator_is_owner,
+                           new_project.id,
+                           include_child_projects,
+                           user_id,
+                           cloned_project_ids)
+
     return new_project.id
+
+@expose
+@required_perms('get_project', 'add_project')
+def clone_project(project_id,
+    recipient_user_id=None,
+    new_project_name=None,
+    new_project_description=None,
+    creator_is_owner=False,
+    include_child_projects=True,
+    **kwargs):
+    """
+        Create an exact clone of the specified project for the specified user.
+        args:
+            recipient_user_id (int): The ID of the user who will be granted ownership of the project after cloning.
+                If None, ownership will be granted to the requesting user.
+            new_project_name (str): The name of the cloned project. If None, then the project's name will be postfixed with ('Cloned by XXX')
+            new_project_description (str): The description of the cloned project.
+                If None, the current project's description will be used.
+            creator_is_owner (Bool) : The user who creates the network isn't added as an owner
+                (won't have an entry in tNetworkOwner and therefore won't see the network in 'get_project')
+            include_child_projects (Bool): Clone the sub-projects of this project (and their
+                sub-projects) into the new project, keeping the structure of the project tree.
+                The new name and description apply only to the project at the top of the tree.
+        returns:
+            (int): The ID of the newly created project
+    """
+
+    user_id = kwargs['user_id']
+
+    log.info("Creating a new project for cloned network")
+
+    project = _get_project(project_id, user_id, check_write=True)
+
+    if recipient_user_id is None:
+        recipient_user_id = user_id
+
+    #verify the recipient exists before cloning anything
+    db.DBSession.query(User).filter(User.id == recipient_user_id).one()
+
+    if recipient_user_id != user_id:
+        #The share check is done on the project at the top of the tree. Its sub-projects
+        #are shared by virtue of being within it.
+        project.check_share_permission(user_id)
+
+    new_project_id = _clone_project(project_id,
+                                    recipient_user_id,
+                                    new_project_name,
+                                    new_project_description,
+                                    creator_is_owner,
+                                    None, #the cloned project is at the top of the new tree
+                                    include_child_projects,
+                                    user_id,
+                                    set())
+
+    #The recipient has a new project tree, so their cached view of it is out of date
+    Project.clear_cache(recipient_user_id)
+
+    return new_project_id
 
 @expose
 def get_project_hierarchy(project_id, **kwargs):

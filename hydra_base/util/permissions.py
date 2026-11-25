@@ -27,6 +27,8 @@ from ..db.model import Perm, User, Role, RolePerm, RoleUser
 from sqlalchemy.orm.exc import NoResultFound
 from ..exceptions import PermissionError
 
+log = logging.getLogger(__name__)
+
 _perm_cache = threading.local()
 
 #Seconds a positive permission check is cached for before being re-verified
@@ -35,18 +37,20 @@ _perm_cache = threading.local()
 PERM_CACHE_TTL = config.getint('permissions', 'cache_ttl', 30)
 
 
-#'enforce' (default): a failed check raises PermissionError.
-#'audit': a failed check is logged ("WOULD DENY") and allowed. For rolling the
-#enforcement out: run in audit mode, grant whatever the log shows real users
-#need, then switch to enforce. Set with ``[permissions] mode`` in hydra.ini.
-PERM_MODE = str(config.get('permissions', 'mode', 'enforce')).strip().lower()
-
-log = logging.getLogger(__name__)
+def _permission_mode():
+    """
+        'enforce' (default): a failed check raises PermissionError.
+        'warn' (or 'audit'): a failed check is logged and allowed. Only intended for a
+                staging run to find which calls would be denied before enforcing on a live system.
+        Set with [permissions] mode in hydra.ini.
+    """
+    mode = str(config.get('permissions', 'mode', 'enforce')).strip().lower()
+    return 'warn' if mode in ('warn', 'audit') else 'enforce'
 
 
 def _deny(message):
-    if PERM_MODE == 'audit':
-        log.warning("WOULD DENY (audit mode): %s", message)
+    if _permission_mode() == 'warn':
+        log.warning("[permissions] WOULD DENY (mode=warn, allowed): %s", message)
         return
     raise PermissionError(message)
 
@@ -57,10 +61,11 @@ def check_perm(user_id, permission_code):
         The permission_code parameter should be a permission contained in tPerm.
 
         If the user does not have permission to perfom an action, a permission
-        error is thrown.
+        error is thrown. A missing user_id is never permitted.
     """
     if user_id is None:
-        return _deny("Permission denied. No user for permission %s" % permission_code)
+        _deny("Permission denied. No user specified for permission %s" % (permission_code,))
+        return
 
     cache = _perm_cache.__dict__.setdefault('cache', {})
     key = (user_id, permission_code)
@@ -73,16 +78,16 @@ def check_perm(user_id, permission_code):
     except NoResultFound:
         return _deny("Nonexistent permission type: %s"%(permission_code))
 
-    #the roles in which the user has the permission. An empty result means no.
-    granted = db.DBSession.query(RoleUser.role_id)\
+    #is there any role assigned to the user which carries the permission?
+    has_perm = db.DBSession.query(RoleUser.role_id)\
         .join(RolePerm, RolePerm.role_id == RoleUser.role_id)\
         .filter(RolePerm.perm_id == perm.id)\
         .filter(RoleUser.user_id == user_id)\
-        .first()
+        .first() is not None
 
-    if granted is None:
-        return _deny("Permission denied. User %s does not have permission %s"%
-                     (user_id, permission_code))
+    if not has_perm:
+        _deny("Permission denied. User %s does not have permission %s" % (user_id, permission_code))
+        return
 
     cache[key] = time.time()
 
@@ -91,24 +96,25 @@ def check_role(user_id, role_code):
         Checks whether a user has been assigned the specified role
         The role_code parameter should be a role code contained in tRole.
 
-        If the user does not have code a permission error is thrown.
+        If the user does not have the role a permission error is thrown.
+        A missing user_id is never permitted.
     """
     if user_id is None:
-        return _deny("Permission denied. No user for role %s" % role_code)
+        _deny("Permission denied. No user specified for role %s" % (role_code,))
+        return
 
     try:
         role = db.DBSession.query(Role).filter(Role.code==role_code).one()
     except NoResultFound:
         return _deny("Nonexistent role type: %s"%(role_code))
 
-    assigned = db.DBSession.query(RoleUser.role_id)\
+    has_role = db.DBSession.query(RoleUser.role_id)\
         .filter(RoleUser.role_id == role.id)\
         .filter(RoleUser.user_id == user_id)\
-        .first()
+        .first() is not None
 
-    if assigned is None:
-        return _deny("Permission denied. User %s does not have role %s"%
-                     (user_id, role_code))
+    if not has_role:
+        _deny("Permission denied. User %s does not have role %s" % (user_id, role_code))
 
 
 

@@ -331,9 +331,16 @@
           "default": false,
           "name": "flush",
           "required": false
+        },
+        {
+          "default": null,
+          "name": "pending_cache",
+          "required": false
         }
       ],
-      "unsupported": []
+      "unsupported": [
+        "pending_cache"
+      ]
     },
     "add_dataset_collection": {
       "aliases": [],
@@ -1740,6 +1747,11 @@
         {
           "default": false,
           "name": "creator_is_owner",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_child_projects",
           "required": false
         }
       ],
@@ -4514,6 +4526,11 @@
           "default": null,
           "name": "project_id",
           "required": false
+        },
+        {
+          "default": false,
+          "name": "summary",
+          "required": false
         }
       ],
       "unsupported": []
@@ -5012,6 +5029,16 @@
         {
           "default": true,
           "name": "include_attr",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "attr_ids",
           "required": false
         }
       ],

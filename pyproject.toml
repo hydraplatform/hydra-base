@@ -20,7 +20,7 @@ dependencies=[
     "packaging",
     "pandas",
     "psycopg2-binary",
-    "pylibmc",
+    "pymemcache",
     "pymongo",
     "python-dateutil",
     "pytz",
@@ -39,6 +39,7 @@ server = [
 test = [
     "pytest",
     "pytest-order",
+    "alembic",
     "httpx",
     "hydra-client",
     "starlette>=0.40",
