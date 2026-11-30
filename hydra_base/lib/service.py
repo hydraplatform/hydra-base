@@ -39,8 +39,9 @@ from .. import util
 from .. import config
 from .. import db
 from ..db.model import User, UserSession
+from ..exceptions import HydraError
 
-__all__ = ['login', 'logout', 'get_session_user', 'revoke_user_sessions']
+__all__ = ['login', 'create_session', 'logout', 'get_session_user', 'revoke_user_sessions']
 
 log = logging.getLogger(__name__)
 
@@ -83,6 +84,27 @@ def login(username, password, **kwargs):
 
     user_id = util.hdb.login_user(username, password)
 
+    return (user_id, _new_session(user_id))
+
+
+def create_session(user_id, **kwargs):
+    """
+        Create a session for a user whose identity has already been established
+        elsewhere, for example by HWI after a second factor. No password is
+        checked, so this is for in-process callers only and is not exposed on the
+        wire.
+
+        returns:
+            A tuple (user_id, session_id)
+    """
+    if db.DBSession.query(User.id).filter(User.id == int(user_id)).first() is None:
+        raise HydraError("User {0} not found".format(user_id))
+
+    return (int(user_id), _new_session(int(user_id)))
+
+
+def _new_session(user_id):
+    """ Store a new session for ``user_id`` and return its token (only the hash is kept) """
     now = _now()
     max_hours = _hours('SESSION_MAX_HOURS', DEFAULT_MAX_HOURS)
     token = secrets.token_urlsafe(32)
@@ -98,7 +120,7 @@ def login(username, password, **kwargs):
     ))
     db.DBSession.flush()
 
-    return (user_id, token)
+    return token
 
 def logout(session_id, **kwargs):
     """

@@ -198,3 +198,28 @@ def test_password_changes_and_user_deletion_end_sessions(app):
     with request_transaction():
         users.delete_user(uid, user_id=1)
     assert lookup(t) is None
+
+
+def test_create_session_for_an_authenticated_user(app):
+    """ HWI creates the session itself once the second factor is verified; the server must accept it """
+    with request_transaction():
+        user_id, token = service.create_session(1, username='root')
+    assert user_id == 1 and len(token) >= 40
+    assert lookup(token) == {'user_id': 1, 'username': 'root'}
+    with request_transaction():
+        assert db.DBSession.query(UserSession).filter(UserSession.token_hash == service._hash(token)).count() == 1
+        assert token not in [r.token_hash for r in db.DBSession.query(UserSession).all()]
+    c = TestClient(app)
+    assert c.post('/json', json={'get_remote_session': {'session_id': token}}).json() == {'user_id': 1}
+
+
+def test_create_session_rejects_an_unknown_user(app):
+    from hydra_base.exceptions import HydraError
+    with pytest.raises(HydraError):
+        with request_transaction():
+            service.create_session(999999)
+
+
+def test_create_session_is_not_on_the_wire(app):
+    r = TestClient(app).post('/json', json={'create_session': {'user_id': 1}})
+    assert r.status_code == 404
