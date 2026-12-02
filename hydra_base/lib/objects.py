@@ -139,6 +139,11 @@ class JSONObject(dict):
                 if parent is not None and type(v) == type(parent):
                     continue
 
+                #A dataset's value is text ('007' is not 7): never coerce it to a number.
+                if k == 'value' and 'type' in obj and isinstance(v, (str, int, float)) and not isinstance(v, bool):
+                    self['value'] = six.text_type(v)
+                    continue
+
                 if isinstance(v, str) and v.replace('.', '', 1).isdigit():
                     v = float(v) if '.' in v else int(v)
 
@@ -156,6 +161,10 @@ class JSONObject(dict):
 
         for k, v in extras.items():
             self[k] = v
+
+        table = getattr(obj_dict, '__tablename__', None)
+        if table in _LEGACY_SUMMARIES:
+            _LEGACY_SUMMARIES[table](self, obj_dict)
 
     def normalise_input(self, obj_dict):
         """
@@ -288,12 +297,57 @@ class ResourceScenario(JSONObject):
                 self[k] = Dataset(v)
 
 
+def _loaded(instance, name):
+    """True if relationship ``name`` is already loaded (so reading it costs no query)."""
+    from sqlalchemy import inspect as sa_inspect
+    return name not in sa_inspect(instance).unloaded
+
+
+_REF_ID_COLUMN = {'NETWORK': 'network_id', 'NODE': 'node_id', 'LINK': 'link_id',
+                  'GROUP': 'group_id', 'PROJECT': 'project_id'}
+
+
+def _resource_attr_summary(obj, orm):
+    """A resource attribute also carries the attribute's name and the id of its resource."""
+    column = _REF_ID_COLUMN.get(obj.get('ref_key'))
+    if column is not None and 'ref_id' not in obj:
+        obj['ref_id'] = obj.get(column)
+    if 'name' not in obj and _loaded(orm, 'attr') and orm.attr is not None:
+        obj['name'] = orm.attr.name
+
+
+def _resource_type_summary(obj, orm):
+    """
+    A resource's type is described by the template type, not by the link row: ``id`` is the
+    template type's id, the same id a client sends back when it assigns types to a resource.
+    """
+    template_type = orm.templatetype
+    if template_type is None:
+        return
+    obj['id'] = obj['type_id'] = template_type.id
+    obj['name'] = obj['type_name'] = template_type.name
+    obj['template_id'] = template_type.template_id
+    template = template_type.template
+    if template is not None:
+        obj['template_name'] = template.name
+
+
+def _type_attr_summary(obj, orm):
+    """The original called a type attribute's flag ``is_var``; the column is ``attr_is_var``."""
+    if 'is_var' not in obj and 'attr_is_var' in obj:
+        obj['is_var'] = obj['attr_is_var']
+
+
+_LEGACY_SUMMARIES = {'tResourceAttr': _resource_attr_summary,
+                     'tResourceType': _resource_type_summary,
+                     'tTypeAttr': _type_attr_summary}
+
+
 class Dataset(JSONObject):
 
     def __init__(self, dataset={}, parent=None, extras={}):
 
         super(Dataset, self).__init__(dataset, parent=parent, extras=extras)
-
 
     def __getattr__(self, name):
 

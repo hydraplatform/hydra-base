@@ -570,6 +570,28 @@ class TestResourceAttribute:
         assert lowest_id in [a.id for a in reduced_attrs]
         assert dupe_attr_2.id not in [a.id for a in reduced_attrs]
 
+    def test_delete_duplicate_resourceattributes_in_one_network(self, client, network_with_data,
+                                                                second_network_with_data):
+        """
+            When a network_id is given, only duplicates in that network are removed.
+        """
+        dupe_ra_ids = {}
+        for net in (network_with_data, second_network_with_data):
+            net.attributes.sort(key=lambda x: x.attr_id)
+            original = client.get_attribute_by_id(net.attributes[-1].attr_id)
+            dupe_attr = client.add_attribute(JSONObject({'name': original.name,
+                                                         'dimension_id': 1}))
+            dupe_ra = client.add_resource_attribute('NETWORK', net.id, dupe_attr.id, 'N')
+            dupe_ra_ids[net.id] = dupe_attr.id
+
+        client.delete_duplicate_resourceattributes(network_id=network_with_data.id)
+
+        first = client.get_network(network_with_data.id)
+        second = client.get_network(second_network_with_data.id)
+        assert dupe_ra_ids[network_with_data.id] not in [ra.attr_id for ra in first.attributes]
+        #the duplicate in the other network has not been touched
+        assert dupe_ra_ids[second_network_with_data.id] in [ra.attr_id for ra in second.attributes]
+
     def test_delete_duplicate_resourceattributes(self, client, network_with_data):
 
         #first add a duplicate resourceattr to the network

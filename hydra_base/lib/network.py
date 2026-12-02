@@ -49,6 +49,7 @@ from collections import namedtuple
 from hydra_base import config
 
 import logging
+from ..api.registry import expose
 log = logging.getLogger(__name__)
 
 # Python 2 and 3 compatible string checking
@@ -543,6 +544,7 @@ def _add_resource_groups(net_i, resourcegroups, template_lookup):
     return group_id_map, group_attrs, defaults
 
 
+@expose(legacy_params={'net': 'network'})
 @required_perms("add_network")
 def add_network(network, **kwargs):
     """
@@ -1104,6 +1106,8 @@ def _get_scenarios(network_id, include_data, include_results, user_id,
 
     return scens
 
+@expose(
+        legacy_defaults={'include_attributes': False, 'include_data': True, 'include_results': False})
 def get_network(network_id,
                 include_attributes=True,
                 include_data=False,
@@ -1390,6 +1394,7 @@ def get_resource_network_id(resource_type, resource_id, **kwargs):
 
     return net_i.id
 
+@expose
 def get_node(node_id, scenario_id=None, **kwargs):
     try:
         n = db.DBSession.query(Node).filter(Node.id==node_id).options(joinedload(Node.attributes).joinedload(ResourceAttr.attr)).one()
@@ -1423,6 +1428,7 @@ def get_node(node_id, scenario_id=None, **kwargs):
 
     return n
 
+@expose
 def get_link(link_id, scenario_id=None, **kwargs):
     try:
         l = db.DBSession.query(Link).filter(Link.id==link_id).options(joinedload(Link.attributes).joinedload(ResourceAttr.attr)).one()
@@ -1456,6 +1462,7 @@ def get_link(link_id, scenario_id=None, **kwargs):
 
     return l
 
+@expose
 def get_resourcegroup(group_id, scenario_id=None, **kwargs):
     try:
         rg = db.DBSession.query(ResourceGroup).filter(ResourceGroup.id==group_id).options(joinedload(ResourceGroup.attributes).joinedload(ResourceAttr.attr)).one()
@@ -1515,6 +1522,7 @@ def get_resourcegroup_by_name(network_id, group_name,**kwargs):
     except NoResultFound:
         raise ResourceNotFoundError("ResourceGroup %s not found in network %s"%(group_name,network_id))
 
+@expose
 def get_network_by_name(project_id, network_name,**kwargs):
     """
     Return a whole network as a complex model.
@@ -1529,6 +1537,7 @@ def get_network_by_name(project_id, network_name,**kwargs):
         raise ResourceNotFoundError("Network with name %s not found"%(network_name))
 
 
+@expose
 def network_exists(project_id, network_name,**kwargs):
     """
     Return a whole network as a complex model.
@@ -1539,6 +1548,7 @@ def network_exists(project_id, network_name,**kwargs):
     except NoResultFound:
         return 'N'
 
+@expose(legacy_params={'net': 'network'})
 @required_perms("edit_network")
 def update_network(network,
     update_nodes = True,
@@ -1781,6 +1791,7 @@ def get_resource(resource_type, resource_id, **kwargs):
         network = get_network_simple(resource_id, **kwargs)
         return network
 
+@expose
 def set_network_status(network_id,status,**kwargs):
     """
     Activates a network by setting its status attribute to 'A'.
@@ -1796,6 +1807,7 @@ def set_network_status(network_id,status,**kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 def get_network_extents(network_id,**kwargs):
     """
     Given a network, return its maximum extents.
@@ -1877,6 +1889,7 @@ def get_network_extents(network_id,**kwargs):
     return ne
 
 #########################################
+@expose
 def add_nodes(network_id, nodes,**kwargs):
     """
         Add nodes to network
@@ -1919,6 +1932,7 @@ def add_nodes(network_id, nodes,**kwargs):
     return node_s
 
 ##########################################################################
+@expose
 def add_links(network_id, links,**kwargs):
     '''
     add links to network
@@ -1954,6 +1968,7 @@ def add_links(network_id, links,**kwargs):
 #########################################
 
 
+@expose
 def add_node(network_id, node, **kwargs):
 
     """
@@ -2014,6 +2029,16 @@ def add_node(network_id, node, **kwargs):
     return new_node
 #########################################################################
 
+
+def _load_children(resource):
+    """Load a node's, link's or group's attributes and types so they are in the result."""
+    for resource_attr in resource.attributes:
+        resource_attr.attr  #the attribute's name is part of the result
+    resource.types
+    return resource
+
+
+@expose
 def update_node(node, flush=True, **kwargs):
     """
     Update a node.
@@ -2049,6 +2074,9 @@ def update_node(node, flush=True, **kwargs):
 
     if flush is True:
         db.DBSession.flush()
+        #a single update returns the node with its attributes and types, as it always has;
+        #the bulk path (flush=False) does not pay for the extra queries
+        _load_children(node_i)
 
     return node_i
 
@@ -2074,6 +2102,7 @@ def update_nodes(nodes,**kwargs):
 
     return updated_nodes
 
+@expose
 def set_node_status(node_id, status, **kwargs):
     """
         Set the status of a node to 'X'
@@ -2117,12 +2146,16 @@ def _unique_data_qry(count=1):
     return unique_data
 
 
+@expose
 def delete_network(network_id, purge_data,**kwargs):
     """
         Call the original purge network call for backward compatibility
     """
     return purge_network(network_id, purge_data, **kwargs)
 
+@expose(
+        legacy_defaults={'purge_data': True},
+        legacy_flags=('purge_data',))
 def purge_network(network_id, purge_data,**kwargs):
     """
         Remove a network from DB completely
@@ -2187,6 +2220,7 @@ def _purge_datasets_unique_to_resource(ref_key, ref_id):
 
             db.DBSession.delete(dataset_to_delete)
 
+@expose
 def delete_node(node_id, purge_data,**kwargs):
     """
         Remove node from DB completely
@@ -2218,6 +2252,7 @@ def delete_node(node_id, purge_data,**kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 def add_link(network_id, link,**kwargs):
     """
         Add a link to a network
@@ -2285,9 +2320,10 @@ def add_link(network_id, link,**kwargs):
 def update_links(links, **kwargs):
     log.info("Updating %s links", len(links))
     for l in links:
-        update_link(l, flush=False, **kwargs)
+        update_link(l, flush=False, _bulk=True, **kwargs)
     db.DBSession.flush()
 
+@expose
 def update_link(link, flush=False, **kwargs):
     """
         Update a link.
@@ -2317,8 +2353,11 @@ def update_link(link, flush=False, **kwargs):
         hdb.add_resource_types(link_i, link.types)
     if flush is True:
         db.DBSession.flush()
+    if not kwargs.get('_bulk'):
+        _load_children(link_i)
     return link_i
 
+@expose(legacy_params={'status_code': 'status'})
 def set_link_status(link_id, status, **kwargs):
     """
         Set the status of a link
@@ -2335,6 +2374,7 @@ def set_link_status(link_id, status, **kwargs):
     link_i.status = status
     db.DBSession.flush()
 
+@expose
 def delete_link(link_id, purge_data,**kwargs):
     """
         Remove link from DB completely
@@ -2364,6 +2404,7 @@ def delete_link(link_id, purge_data,**kwargs):
     db.DBSession.delete(link_i)
     db.DBSession.flush()
 
+@expose
 def add_group(network_id, group,**kwargs):
     """
         Add a resourcegroup to a network
@@ -2442,9 +2483,12 @@ def update_group(group,**kwargs):
 
     db.DBSession.flush()
 
+    _load_children(group_i)
+
     return group_i
 
 
+@expose
 def set_group_status(group_id, status, **kwargs):
     """
         Set the status of a group to 'X'
@@ -2464,6 +2508,9 @@ def set_group_status(group_id, status, **kwargs):
     return group_i
 
 
+@expose(
+        legacy_defaults={'purge_data': True},
+        legacy_flags=('purge_data',))
 def delete_group(group_id, purge_data,**kwargs):
     """
         Remove group from DB completely
@@ -2507,6 +2554,7 @@ def get_scenarios(network_id,**kwargs):
 
     return net_i.scenarios
 
+@expose
 def validate_network_topology(network_id,**kwargs):
     """
         Check for the presence of orphan nodes in a network.
@@ -2556,6 +2604,7 @@ def get_resource(resource_type, resource_id, **kwargs):
         return network
 
 
+@expose
 def get_resources_of_type(network_id, type_id, **kwargs):
     """
         Return the Nodes, Links and ResourceGroups which
@@ -2574,6 +2623,7 @@ def get_resources_of_type(network_id, type_id, **kwargs):
 
     return nodes_with_type+links_with_type+groups_with_type
 
+@expose
 def clean_up_network(network_id, **kwargs):
     """
         Purge any deleted nodes, links, resourcegroups and scenarios in a given network
@@ -2615,6 +2665,7 @@ def clean_up_network(network_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 def get_all_node_data(network_id, scenario_id, node_ids=None, include_metadata=False, **kwargs):
     resource_scenarios = get_attributes_for_resource(network_id, scenario_id, 'NODE', ref_ids=node_ids, include_metadata='N', **kwargs)
 
@@ -2631,6 +2682,7 @@ def get_all_node_data(network_id, scenario_id, node_ids=None, include_metadata=F
 
     return node_data
 
+@expose
 def get_all_link_data(network_id, scenario_id, link_ids=None, include_metadata=False, **kwargs):
     resource_scenarios = get_attributes_for_resource(network_id, scenario_id, 'LINK', ref_ids=link_ids, include_metadata='N', **kwargs)
 
@@ -2648,6 +2700,7 @@ def get_all_link_data(network_id, scenario_id, link_ids=None, include_metadata=F
     return link_data
 
 
+@expose
 def get_all_group_data(network_id, scenario_id, group_ids=None, include_metadata=False, **kwargs):
     resource_scenarios = get_attributes_for_resource(network_id, scenario_id, 'GROUP', ref_ids=group_ids, include_metadata='N', **kwargs)
 
@@ -2664,6 +2717,8 @@ def get_all_group_data(network_id, scenario_id, group_ids=None, include_metadata
 
     return group_data
 
+@expose(
+        legacy_params={'resource_type': 'ref_key', 'resource_ids': 'ref_ids'})
 def get_attributes_for_resource(network_id, scenario_id, ref_key, ref_ids=None, include_metadata=False, **kwargs):
 
     try:
@@ -2764,6 +2819,7 @@ def get_attributes_for_resource(network_id, scenario_id, ref_key, ref_ids=None, 
 
     return resource_scenarios
 
+@expose
 def get_all_resource_attributes_in_network(attr_id, network_id, include_resources=True, **kwargs):
     """
         Find every resource attribute in the network matching the supplied attr_id
@@ -2875,6 +2931,7 @@ def get_all_attributes_in_network(network_id, **kwargs):
     return [JSONObject(a) for a in attrs]
 
 
+@expose(legacy_defaults={'include_values': False})
 def get_all_resource_data(
         scenario_id,
         include_metadata=False,
@@ -2990,6 +3047,7 @@ def _get_project_for_write(project_id, user_id):
 
     return proj_i
 
+@expose(legacy_defaults={'include_outputs': True})
 def clone_network(network_id,
                   recipient_user_id=None,
                   new_network_name=None,
@@ -3825,6 +3883,7 @@ def _clone_scenario(old_scenario,
 
     return scenario_id
 
+@expose
 @required_perms("edit_network")
 def apply_unit_to_network_rs(network_id, unit_id, attr_id, scenario_id=None, **kwargs):
     """

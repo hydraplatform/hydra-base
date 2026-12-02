@@ -19,6 +19,7 @@
 import pytest
 
 import hydra_base
+from hydra_client.connection import RemoteJSONConnection
 import hydra_base.exceptions
 
 @pytest.mark.order("last")
@@ -52,7 +53,7 @@ class TestLogin:
 
         #only run this for local clients, as the remote client doesn't
         # user sessions (in the test suite)
-        if client.test_server is not None:
+        if isinstance(client, RemoteJSONConnection):
             return
 
         user_id, session_id = client.login('root', '')
@@ -67,7 +68,7 @@ class TestLogin:
 
         retrieved_user_id = client.get_session_user(session_id=session_id)
 
-        assert retrieved_user_id == user_id
+        assert retrieved_user_id['user_id'] == user_id
         client.logout()
 
     def test_login_wrong_user(self, client):

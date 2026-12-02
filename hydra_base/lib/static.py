@@ -17,167 +17,174 @@
 # along with HydraPlatform.  If not, see <http://www.gnu.org/licenses/>
 #
 
-import os
-from ..exceptions import HydraError
-from ..import config
 import base64
+import binascii
 import logging
+import os
+import re
+
+from .. import config, db
+from ..api.errors import BadRequest
+from ..api.registry import expose
+from ..db.model import Network, Project
+from ..db.model.base import _is_admin
+from ..exceptions import HydraError, PermissionError, ResourceNotFoundError
+
 log = logging.getLogger(__name__)
 
-def add_image(name, file,**kwargs):
-    path = config.get('filesys', 'img_src')
+#One path component: no separators, no leading dot (so no '..'), no control characters.
+_NAME = re.compile(r'^[A-Za-z0-9_][A-Za-z0-9_. -]{0,99}$')
+_IMAGE_TYPES = ('.png', '.jpg', '.jpeg', '.gif', '.webp')
+#Resources that files can be attached to, and the model that decides who may use them
+_RESOURCES = {'network': Network, 'project': Project}
+DEFAULT_MAX_BYTES = 20 * 1024 * 1024
+
+
+def _name(name, what='name'):
+    if not isinstance(name, str) or not _NAME.match(name) or name.endswith(('.', ' ')):
+        raise BadRequest("Invalid file %s: use letters, digits, '_', '-', '.' and spaces, up to 100 "
+                         "characters, and no path" % what)
+    return name
+
+
+def _max_bytes():
     try:
-        os.makedirs(path)
-    except OSError:
-        pass
+        return int(config.get('filesys', 'max_bytes', DEFAULT_MAX_BYTES))
+    except (TypeError, ValueError):
+        return DEFAULT_MAX_BYTES
 
-    path = os.path.join(path, name)
 
-    #The safest way to check if a file exists is to try to open
-    #it. If the open succeeds, then throw an exception to this effect.
+def _decode(file):
+    """The file arrives as base64 text (as a Spyne ByteArray did in JSON); raw bytes are also accepted."""
+    if isinstance(file, (list, tuple)):  #Spyne sent a list of chunks
+        file = b''.join(c.encode() if isinstance(c, str) else bytes(c) for c in file)
+    if isinstance(file, str):
+        file = file.encode('ascii', 'ignore')
+    if not isinstance(file, (bytes, bytearray)):
+        raise BadRequest("The file must be base64 text")
+    if len(file) > _max_bytes() * 4 // 3 + 4:
+        raise BadRequest("The file is larger than the %d byte limit" % _max_bytes())
     try:
-        f = open(path)
-        raise HydraError("A file with this name (%s) already exists!"%(name))
-    except IOError:
-        pass
+        data = base64.b64decode(bytes(file), validate=True)
+    except (binascii.Error, ValueError):
+        raise BadRequest("The file is not valid base64")
+    if len(data) > _max_bytes():
+        raise BadRequest("The file is larger than the %d byte limit" % _max_bytes())
+    return data
 
 
-    log.info("Path: %r" % path)
-    if not path.startswith(path):
-        log.critical("Could not open file: %s"%name)
-        return False
+def _under(base, *parts):
+    """Join ``parts`` below ``base``; refuse anything that resolves outside it (symlinks included)."""
+    base = os.path.realpath(base)
+    path = os.path.realpath(os.path.join(base, *parts))
+    if os.path.commonpath([base, path]) != base or path == base:
+        raise BadRequest("Invalid file path")
+    return path
 
-    f = open(path, 'wb') # if this fails, the client will see an
-    # # internal error.
 
+def _write(path, data):
+    os.makedirs(os.path.dirname(path), mode=0o750, exist_ok=True)
     try:
-        for data in file:
+        f = open(path, 'xb')  #exclusive: never overwrites
+    except FileExistsError:
+        raise HydraError("A file with this name (%s) already exists!" % os.path.basename(path))
+    try:
+        with f:
             f.write(data)
-        f.close()
+    except Exception:
+        log.exception("Error writing %s", os.path.basename(path))
+        try:
+            os.remove(path)
+        except OSError:
+            pass
+        raise HydraError("The file could not be written")
 
-        log.debug("File written: %r" % name)
 
-    except:
-        log.critical("Error writing to file: %s", name)
-        f.close()
-        os.remove(name)
-        log.debug("File removed: %r" % name)
-        return False
-
-    return True
-
-def get_image(name,**kwargs):
-    path = config.get('filesys', 'img_src')
-
-    path = os.path.join(path, name)
-
-    #The safest way to check if a file exists is to try to open
-    #it. If the open succeeds, then throw an exception to this effect.
+def _read(path, name):
     try:
-        f = open(path, 'rb')
-    except IOError:
-        raise HydraError("File with name (%s) does not exist!"%(name))
+        with open(path, 'rb') as f:
+            return base64.b64encode(f.read()).decode('ascii')
+    except (IOError, OSError):
+        raise ResourceNotFoundError("File with name (%s) does not exist!" % name)
 
-    #read the contents of the file
-    imageFile = f.read()
 
-    #encode the contents of the file as a byte array
-    #encodedFile = base64.b64encode(imageFile)
-
-    return imageFile
-
-def remove_image(name,**kwargs):
-    path = config.get('filesys', 'img_src')
-
-    path = os.path.join(path, name)
-    if(os.path.exists(path)):
+def _remove(path, name):
+    try:
         os.remove(path)
+    except (IOError, OSError):
+        raise ResourceNotFoundError("File with name (%s) does not exist!" % name)
+
+
+def _image_path(name):
+    _name(name)
+    if os.path.splitext(name)[1].lower() not in _IMAGE_TYPES:
+        raise BadRequest("An image must be one of: %s" % ', '.join(_IMAGE_TYPES))
+    return _under(config.get('filesys', 'img_src'), name)
+
+
+def _resource_path(resource_type, resource_id, name, write, user_id):
+    """The path of a file attached to a network or project the user may read (or, to change it, write)."""
+    model = _RESOURCES.get(resource_type)
+    if model is None:
+        raise BadRequest("resource_type must be one of: %s" % ', '.join(sorted(_RESOURCES)))
+    try:
+        resource_id = int(resource_id)
+    except (TypeError, ValueError):
+        raise BadRequest("resource_id must be a number")
+    _name(name)
+    resource = db.DBSession.query(model).filter(model.id == resource_id).first()
+    if resource is None:
+        raise ResourceNotFoundError("%s %s not found" % (resource_type.capitalize(), resource_id))
+    if write:
+        resource.check_write_permission(user_id)
+    elif model is Project:
+        resource.check_read_permission(user_id, nav=False)  #seeing it to navigate is not read access
     else:
-        raise HydraError("File with name (%s) does not exist!"%(name))
+        resource.check_read_permission(user_id)
+    return _under(config.get('filesys', 'file_src'), resource_type, str(resource_id), name)
 
+
+def _admin_only(user_id):
+    if user_id is None or not _is_admin(user_id):
+        raise PermissionError("Only an administrator can change the shared images")
+
+
+@expose
+def add_image(name, file, **kwargs):
+    """Store a shared image (administrators only). ``file`` is base64 text."""
+    _admin_only(kwargs.get('user_id'))
+    _write(_image_path(name), _decode(file))
     return True
 
 
-def add_file(resource_type, resource_id, name, file,**kwargs):
-    path = config.get('filesys', 'file_src')
-    path = os.path.join(path, resource_type)
-    try:
-        os.makedirs(path)
-    except OSError:
-        pass
-
-    path = os.path.join(path, str(resource_id))
-    try:
-        os.makedirs(path)
-    except OSError:
-        pass
-
-    path = os.path.join(path, name)
-
-    #The safest way to check if a file exists is to try to open
-    #it. If the open succeeds, then throw an exception to this effect.
-    try:
-        f = open(path)
-        raise HydraError("A file with this name (%s) already exists!"%(name))
-    except IOError:
-        pass
+@expose
+def get_image(name, **kwargs):
+    """The image as base64 text."""
+    return _read(_image_path(name), name)
 
 
-    log.info("Path: %r" % path)
-    if not path.startswith(path):
-        log.critical("Could not open file: %s"%name)
-        return False
-
-    f = open(path, 'wb') # if this fails, the client will see an
-    # # internal error.
-
-    try:
-        for data in file:
-            f.write(data)
-
-        log.debug("File written: %r" % name)
-        f.close()
-
-    except:
-        log.critical("Error writing to file: %s", name)
-        f.close()
-        os.remove(name)
-        log.debug("File removed: %r" % name)
-        return False
-
+@expose
+def remove_image(name, **kwargs):
+    _admin_only(kwargs.get('user_id'))
+    _remove(_image_path(name), name)
     return True
 
-def get_file(resource_type, resource_id, name,**kwargs):
-    path = config.get('filesys', 'file_src')
 
-    path = os.path.join(path, resource_type, str(resource_id), name)
-
-    #The safest way to check if a file exists is to try to open
-    #it. If the open succeeds, then throw an exception to this effect.
-    try:
-        f = open(path, 'rb')
-    except IOError:
-        raise HydraError("File with name (%s) does not exist!"%(name))
-
-    #read the contents of the file
-    file_to_send = f.read()
-    f.close()
-
-    #encode the contents of the file as a byte array
-
-    #encodedFile = base64.b64encode(file_to_send)
-
-    return file_to_send
-
-def remove_file(resource_type, resource_id, name,**kwargs):
-    path = config.get('filesys', 'file_src')
-
-    path = os.path.join(path, resource_type, str(resource_id), name)
-
-    if(os.path.exists(path)):
-        os.remove(path)
-    else:
-        raise HydraError("File with name (%s) does not exist!"%(name))
-
+@expose
+def add_file(resource_type, resource_id, name, file, **kwargs):
+    """Attach a file to a network or project the user can write. ``file`` is base64 text."""
+    path = _resource_path(resource_type, resource_id, name, True, kwargs.get('user_id'))
+    _write(path, _decode(file))
     return True
 
+
+@expose
+def get_file(resource_type, resource_id, name, **kwargs):
+    """A file attached to a network or project the user can read, as base64 text."""
+    return _read(_resource_path(resource_type, resource_id, name, False, kwargs.get('user_id')), name)
+
+
+@expose
+def remove_file(resource_type, resource_id, name, **kwargs):
+    _remove(_resource_path(resource_type, resource_id, name, True, kwargs.get('user_id')), name)
+    return True

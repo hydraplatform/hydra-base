@@ -712,7 +712,7 @@ def validate_value(restriction_dict, inval):
             func(inval, restriction)
     except ValidationError as e:
         log.exception(e)
-        err_val = re.sub('\s+', ' ', str(inval)).strip()
+        err_val = re.sub(r'\s+', ' ', str(inval)).strip()
         if len(err_val) > 60:
             err_val = "{}...".format(err_val[:60])
         raise HydraError("Validation error ({}). Val {} does not conform with rule {}".format(restriction_type, err_val, e.args[0]))

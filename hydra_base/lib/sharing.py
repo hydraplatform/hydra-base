@@ -25,6 +25,7 @@ from ..db.model import Network, Project, ProjectOwner, NetworkOwner, User, Datas
 from hydra_base.lib.objects import JSONObject
 from sqlalchemy.orm.exc import NoResultFound
 from hydra_base.util.permissions import required_role
+from ..api.registry import expose
 
 def _get_project(project_id):
     try:
@@ -54,6 +55,7 @@ def _get_dataset(dataset_id):
     except NoResultFound:
         raise ResourceNotFoundError("Dataset %s not found"%(dataset_id))
 
+@expose(legacy_defaults={'share': True}, legacy_flags=('share',))
 def share_network(network_id, usernames, read_only, share, is_admin=False, **kwargs):
     """
         Share a network with a list of users, identified by their usernames.
@@ -98,6 +100,7 @@ def share_network(network_id, usernames, read_only, share, is_admin=False, **kwa
         Project.clear_cache(user_i.id)
     db.DBSession.flush()
 
+@expose
 def unshare_network(network_id, usernames, **kwargs):
     """
         Un-Share a network with a list of users, identified by their usernames.
@@ -115,6 +118,7 @@ def unshare_network(network_id, usernames, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 def share_project(project_id, usernames, read_only=False, share=False, is_admin=False, flush=True, **kwargs):
     """
         Share an entire project with a list of users, identifed by
@@ -164,6 +168,7 @@ def share_project(project_id, usernames, read_only=False, share=False, is_admin=
     if flush is True:
         db.DBSession.flush()
 
+@expose
 def unshare_project(project_id, usernames, **kwargs):
     """
         Un-share a project with a list of users, identified by their usernames.
@@ -180,6 +185,7 @@ def unshare_project(project_id, usernames, **kwargs):
         Project.clear_cache(user_i.id)
     db.DBSession.flush()
 
+@expose
 def set_project_permission(project_id, usernames, read, write, share,**kwargs):
     """
         Set permissions on a project to a list of users, identifed by
@@ -217,6 +223,7 @@ def set_project_permission(project_id, usernames, read, write, share,**kwargs):
             net_i.set_owner(user_i.id, read=read, write=write, share=share)
     db.DBSession.flush()
 
+@expose
 def set_network_permission(network_id, usernames, read, write, share,**kwargs):
     """
         Set permissions on a network to a list of users, identifed by
@@ -251,6 +258,7 @@ def set_network_permission(network_id, usernames, read, write, share,**kwargs):
         net_i.set_owner(user_i.id, read=read, write=write, share=share)
     db.DBSession.flush()
 
+@expose
 def hide_dataset(dataset_id, exceptions, read, write, share,**kwargs):
     """
         Hide a particular piece of data so it can only be seen by its owner.
@@ -277,6 +285,7 @@ def hide_dataset(dataset_id, exceptions, read, write, share,**kwargs):
             dataset_i.set_owner(user_i.id, read=read, write=write, share=share)
     db.DBSession.flush()
 
+@expose
 def unhide_dataset(dataset_id,**kwargs):
     """
         Hide a particular piece of data so it can only be seen by its owner.
@@ -298,6 +307,7 @@ def unhide_dataset(dataset_id,**kwargs):
     dataset_i.hidden = 'N'
     db.DBSession.flush()
 
+@expose
 @required_role("admin")
 def get_all_project_owners(project_ids=None, **kwargs):
     """
@@ -316,6 +326,7 @@ def get_all_project_owners(project_ids=None, **kwargs):
 
     return [JSONObject(project_owner_i) for project_owner_i in project_owners_i]
 
+@expose
 @required_role("admin")
 def get_all_network_owners(network_ids=None, **kwargs):
     """
@@ -334,6 +345,7 @@ def get_all_network_owners(network_ids=None, **kwargs):
 
     return [JSONObject(network_owner_i) for network_owner_i in network_owners_i]
 
+@expose
 @required_role("admin")
 def bulk_set_project_owners(project_owners, **kwargs):
     """
@@ -375,6 +387,7 @@ def bulk_set_project_owners(project_owners, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_role("admin")
 def bulk_set_network_owners(network_owners, **kwargs):
     """

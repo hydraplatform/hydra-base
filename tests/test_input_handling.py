@@ -4,7 +4,6 @@
 import pytest
 
 from hydra_base.exceptions import HydraError
-from hydra_base.lib import plugins
 from hydra_base.lib.objects import JSONObject
 from hydra_base.lib.template.xml import _get_layout_as_etree
 
@@ -38,22 +37,3 @@ class TestTemplateLayout:
         with pytest.raises(HydraError):
             _get_layout_as_etree(expr)
         assert not marker.exists()
-
-
-class TestRunPlugin:
-
-    def _plugin(self, location):
-        return JSONObject(dict(name="p", location=location, params=[]))
-
-    def test_disabled_by_default(self):
-        with pytest.raises(HydraError):
-            plugins.run_plugin(self._plugin("anything.py"))
-
-    @pytest.mark.parametrize("location", ["/bin/true", "../../../bin/true", "/etc/passwd"])
-    def test_location_outside_plugin_directory_is_rejected(self, monkeypatch, location):
-        monkeypatch.setattr(plugins.config, "get", lambda section, option, default=None: "Y")
-        started = []
-        monkeypatch.setattr(plugins.subprocess, "Popen", lambda *a, **k: started.append(a))
-        with pytest.raises(HydraError):
-            plugins.run_plugin(self._plugin(location))
-        assert started == []

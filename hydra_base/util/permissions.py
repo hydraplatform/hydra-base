@@ -17,6 +17,7 @@
 # along with HydraPlatform.  If not, see <http://www.gnu.org/licenses/>
 #
 
+import inspect
 import logging
 import threading
 import time
@@ -39,12 +40,12 @@ PERM_CACHE_TTL = config.getint('permissions', 'cache_ttl', 30)
 def _permission_mode():
     """
         'enforce' (default): a failed check raises PermissionError.
-        'warn': a failed check is logged and allowed. Only intended for a staging run
-                to find which calls would be denied before enforcing on a live system.
+        'warn' (or 'audit'): a failed check is logged and allowed. Only intended for a
+                staging run to find which calls would be denied before enforcing on a live system.
         Set with [permissions] mode in hydra.ini.
     """
     mode = str(config.get('permissions', 'mode', 'enforce')).strip().lower()
-    return 'warn' if mode == 'warn' else 'enforce'
+    return 'warn' if mode in ('warn', 'audit') else 'enforce'
 
 
 def _deny(message):
@@ -75,7 +76,7 @@ def check_perm(user_id, permission_code):
     try:
         perm = db.DBSession.query(Perm).filter(Perm.code==permission_code).one()
     except NoResultFound:
-        raise PermissionError("Nonexistent permission type: %s"%(permission_code))
+        return _deny("Nonexistent permission type: %s"%(permission_code))
 
     #is there any role assigned to the user which carries the permission?
     has_perm = db.DBSession.query(RoleUser.role_id)\
@@ -105,7 +106,7 @@ def check_role(user_id, role_code):
     try:
         role = db.DBSession.query(Role).filter(Role.code==role_code).one()
     except NoResultFound:
-        raise PermissionError("Nonexistent role type: %s"%(role_code))
+        return _deny("Nonexistent role type: %s"%(role_code))
 
     has_role = db.DBSession.query(RoleUser.role_id)\
         .filter(RoleUser.role_id == role.id)\
@@ -130,13 +131,38 @@ def required_perms(*req_perms):
 
             #bind this here so that the 'updated by' columns can be updated
             #automatically in the DB, in order to ensure correct auditing
-            db.DBSession.user_id = user_id
+            db.set_audit_user(user_id)
 
             for perm in req_perms:
                 check_perm(user_id, perm)
 
             return wfunc(*args, **kwargs)
 
+        #lets tools (the API manifest, the admin UI, audits) see what a function needs
+        wrapped.required_perms = tuple(getattr(wfunc, 'required_perms', ())) + tuple(req_perms)
+        return wrapped
+    return dec_wrapper
+
+def required_perms_unless_self(perm, target):
+    """
+       Like ``required_perms(perm)``, but no permission is needed when the caller
+       is acting on their own account. ``target`` takes the bound arguments (a
+       dict) and returns the id of the user being acted on, so people can always
+       change their own password and name without being given ``edit_user``.
+    """
+    def dec_wrapper(wfunc):
+        signature = inspect.signature(wfunc)
+
+        @wraps(wfunc)
+        def wrapped(*args, **kwargs):
+            user_id = kwargs.get("user_id")
+            db.set_audit_user(user_id)
+            bound = signature.bind_partial(*args, **kwargs).arguments
+            if user_id is None or str(target(bound)) != str(user_id):
+                check_perm(user_id, perm)
+            return wfunc(*args, **kwargs)
+
+        wrapped.required_perms = tuple(getattr(wfunc, 'required_perms', ())) + (perm + ' (unless acting on yourself)',)
         return wrapped
     return dec_wrapper
 
@@ -148,13 +174,11 @@ def required_role(req_role):
         @wraps(wfunc)
         def wrapped(*args, **kwargs):
             user_id = kwargs.get("user_id")
-            try:
-                res = db.DBSession.query(RoleUser).filter(RoleUser.user_id==user_id).join(Role).filter(Role.code==req_role).one()
-            except NoResultFound:
-                raise PermissionError("Permission denied. User %s does not have role %s"%
-                                (user_id, req_role))
+            check_role(user_id, req_role)
 
             return wfunc(*args, **kwargs)
 
+        #lets tools (the permissions report) see which role a function needs
+        wrapped.required_roles = tuple(getattr(wfunc, 'required_roles', ())) + (req_role,)
         return wrapped
     return dec_wrapper

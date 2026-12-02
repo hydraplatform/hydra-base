@@ -91,7 +91,8 @@ class RoleUser(Base, Inspect):
     role_id = Column(Integer(), ForeignKey('tRole.id'), primary_key=True, nullable=False)
     cr_date = Column(TIMESTAMP(),  nullable=False, server_default=text(u'CURRENT_TIMESTAMP'))
     role = relationship('Role', backref=backref('roleusers', uselist=True))
-    user = relationship('User', backref=backref('roleusers', uselist=True))
+    #a user's role assignments go with the user (without this, deleting a user who has a role fails)
+    user = relationship('User', backref=backref('roleusers', uselist=True, cascade='all, delete-orphan'))
 
     _parents  = ['tRole', 'tUser']
     _children = []

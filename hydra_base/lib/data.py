@@ -35,6 +35,7 @@ from sqlalchemy.sql.expression import literal_column, case
 from .objects import JSONObject, Dataset as JSONDataset
 from .. import db
 from .. import config
+from ..db.model.base import _is_admin
 from ..db.model import Dataset, Metadata, DatasetOwner, DatasetCollection,\
         DatasetCollectionItem, ResourceScenario, ResourceAttr, TypeAttr
 from ..exceptions import HydraError, PermissionError, ResourceNotFoundError
@@ -46,6 +47,7 @@ from hydra_base.lib.storage import (
     MongoStorageAdapter,
     HdfStorageAdapter
 )
+from ..api.registry import expose
 
 
 global FORMAT
@@ -70,6 +72,7 @@ def _can_see_hidden_data(user_id):
     return or_(and_(Dataset.created_by.isnot(None), Dataset.created_by == user_id),
                and_(DatasetOwner.user_id.isnot(None), DatasetOwner.view == 'Y'))
 
+@expose
 def get_dataset(dataset_id,**kwargs):
     """
         Get a single dataset, by ID
@@ -115,8 +118,20 @@ def get_dataset(dataset_id,**kwargs):
 
     dataset = JSONDataset(rs_dict)
 
+    #JSONObject turns digit-only strings into numbers, which is wrong for a dataset
+    #value (a descriptor '007' is not 7). Restore the stored text, then let the
+    #dataset's own type cast and validate it.
+    if rs_dict.get('value') is not None and dataset.type is not None:
+        dataset.value = rs_dict['value']  #Dataset stores text as given
+        try:
+            dataset.value = dataset.parse_value()
+        except Exception:
+            log.warning("Dataset %s: value does not parse as %s; returning it as stored",
+                        dataset_id, dataset.type)
+
     return dataset
 
+@expose
 def clone_dataset(dataset_id,**kwargs):
     """
         Get a single dataset, by ID
@@ -171,6 +186,7 @@ def clone_dataset(dataset_id,**kwargs):
 
     return cloned_dataset
 
+@expose
 def get_datasets(dataset_ids,**kwargs):
     """
         Get a single dataset, by ID
@@ -221,6 +237,9 @@ def get_datasets(dataset_ids,**kwargs):
 
 
 
+#The old server called this with 'name' and 'metadata_name'.
+@expose(legacy_params={'name': 'dataset_name', 'metadata_name': 'metadata_key'},
+        unsupported=('dimension', 'unit'))
 def search_datasets(dataset_id=None,
                 dataset_name=None,
                 collection_name=None,
@@ -276,7 +295,7 @@ def search_datasets(dataset_id=None,
                 page_size))
 
     if page_size is None:
-        page_size = config.get('SEARCH', 'page_size', 2000)
+        page_size = int(config.get('SEARCH', 'page_size', 2000))
 
     user_id = int(kwargs.get('user_id'))
 
@@ -324,22 +343,32 @@ def search_datasets(dataset_id=None,
             dataset_qry = dataset_qry.filter(
                 Dataset.unit_id == unit_id)
 
+        #Each of the following filters needs the resource scenario table, so
+        #each gets its own alias. Joining the table itself more than once makes
+        #the query ambiguous when filters are combined.
         if scenario_id is not None:
-            dataset_qry = dataset_qry.join(ResourceScenario,
-                                and_(ResourceScenario.dataset_id == Dataset.id,
-                                ResourceScenario.scenario_id == scenario_id))
+            scenario_rs = aliased(ResourceScenario)
+            dataset_qry = dataset_qry.join(scenario_rs,
+                                and_(scenario_rs.dataset_id == Dataset.id,
+                                scenario_rs.scenario_id == scenario_id))
 
         if attr_id is not None:
+            attr_rs = aliased(ResourceScenario)
+            attr_ra = aliased(ResourceAttr)
             dataset_qry = dataset_qry.join(
-                ResourceScenario, ResourceScenario.dataset_id == Dataset.id).join(
-                ResourceAttr, and_(ResourceAttr.id==ResourceScenario.resource_attr_id,
-                                  ResourceAttr.attr_id==attr_id))
+                attr_rs, attr_rs.dataset_id == Dataset.id).join(
+                attr_ra, and_(attr_ra.id == attr_rs.resource_attr_id,
+                              attr_ra.attr_id == attr_id))
 
         if type_id is not None:
+            type_rs = aliased(ResourceScenario)
+            type_ra = aliased(ResourceAttr)
+            type_ta = aliased(TypeAttr)
             dataset_qry = dataset_qry.join(
-                ResourceScenario, ResourceScenario.dataset_id == Dataset.id).join(
-                ResourceAttr, ResourceAttr.id==ResourceScenario.resource_attr_id).join(
-                TypeAttr, and_(TypeAttr.attr_id==ResourceAttr.attr_id, TypeAttr.type_id==type_id))
+                type_rs, type_rs.dataset_id == Dataset.id).join(
+                type_ra, type_ra.id == type_rs.resource_attr_id).join(
+                type_ta, and_(type_ta.attr_id == type_ra.attr_id,
+                              type_ta.type_id == type_id))
 
         if unconnected == 'Y':
             stmt = db.DBSession.query(distinct(ResourceScenario.dataset_id).label('dataset_id'),
@@ -417,6 +446,8 @@ def search_datasets(dataset_id=None,
 
     return datasets_to_return
 
+@expose(
+        legacy_params={'id': 'dataset_id', 'datatype': 'data_type', 'value': 'val'})
 def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush=True, **kwargs):
     """
         Update an existing dataset
@@ -476,6 +507,7 @@ def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush
     return dataset
 
 
+@expose(legacy_params={'datatype': 'data_type', 'value': 'val'}, unsupported=['pending_cache'])  #pending_cache is internal
 def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None, flush=False,
                  pending_cache=None):
     """
@@ -539,6 +571,7 @@ def add_dataset(data_type, val, unit_id=None, metadata={}, name="", user_id=None
         db.DBSession.flush()
     return d
 
+@expose(legacy_params={'bulk_data': 'data'})
 def bulk_insert_data(data, **kwargs):
     datasets = _bulk_insert_data(data, user_id=kwargs.get('user_id'), source=kwargs.get('app_name'))
     #This line exists to make the db.DBSession 'dirty',
@@ -749,6 +782,7 @@ def _process_incoming_data(data, user_id=None, source=None):
     return datasets
 
 
+@expose
 def get_metadata(dataset_ids, **kwargs):
     return _get_metadata(dataset_ids)
 
@@ -844,6 +878,7 @@ def _get_datasets(dataset_ids):
 
     return dataset_dict
 
+@expose
 def get_all_dataset_collections(**kwargs):
     all_collections = db.DBSession.query(DatasetCollection).all()
 
@@ -871,6 +906,7 @@ def _get_collection_item(collection_id, dataset_id):
                    DatasetCollectionItem.dataset_id==dataset_id).first()
     return collection_item
 
+@expose
 def add_dataset_to_collection(dataset_id, collection_id, **kwargs):
     """
         Add a single dataset to a dataset collection.
@@ -891,6 +927,7 @@ def add_dataset_to_collection(dataset_id, collection_id, **kwargs):
     return 'OK'
 
 
+@expose
 def add_datasets_to_collection(dataset_ids, collection_id, **kwargs):
     """
         Add multiple datasets to a dataset collection.
@@ -911,6 +948,7 @@ def add_datasets_to_collection(dataset_ids, collection_id, **kwargs):
     db.DBSession.flush()
     return 'OK'
 
+@expose
 def remove_dataset_from_collection(dataset_id, collection_id, **kwargs):
     """
         Add a single dataset to a dataset collection.
@@ -929,6 +967,7 @@ def remove_dataset_from_collection(dataset_id, collection_id, **kwargs):
     return 'OK'
 
 
+@expose
 def check_dataset_in_collection(dataset_id, collection_id, **kwargs):
     """
         Check whether a dataset is contained inside a collection
@@ -946,6 +985,7 @@ def check_dataset_in_collection(dataset_id, collection_id, **kwargs):
 
 
 
+@expose
 def get_dataset_collection(collection_id,**kwargs):
     try:
         collection = db.DBSession.query(DatasetCollection).filter(DatasetCollection.id==collection_id).one()
@@ -955,6 +995,7 @@ def get_dataset_collection(collection_id,**kwargs):
     collection.items
     return collection
 
+@expose
 def get_dataset_collection_by_name(collection_name,**kwargs):
     try:
         collection = db.DBSession.query(DatasetCollection).filter(DatasetCollection.name==collection_name).one()
@@ -964,6 +1005,7 @@ def get_dataset_collection_by_name(collection_name,**kwargs):
     collection.items
     return collection
 
+@expose
 def add_dataset_collection(collection,**kwargs):
 
     coln_i = DatasetCollection(name=collection.name)
@@ -975,6 +1017,7 @@ def add_dataset_collection(collection,**kwargs):
     db.DBSession.flush()
     return coln_i
 
+@expose
 def delete_dataset_collection(collection_id,**kwargs):
 
     try:
@@ -985,6 +1028,7 @@ def delete_dataset_collection(collection_id,**kwargs):
     db.DBSession.delete(collection)
     db.DBSession.flush()
 
+@expose
 def get_collections_like_name(collection_name,**kwargs):
     """
         Get all the datasets from the collection with the specified name
@@ -998,6 +1042,7 @@ def get_collections_like_name(collection_name,**kwargs):
     [collection.items for collection in collections]
     return collections
 
+@expose
 def get_collection_datasets(collection_id,**kwargs):
     """
         Get all the datasets from the collection with the specified name
@@ -1007,6 +1052,7 @@ def get_collection_datasets(collection_id,**kwargs):
                                         DatasetCollection.id==collection_id).all()
     return collection_datasets
 
+@expose
 def get_val_at_time(dataset_id, timestamps,**kwargs):
     """
     Given a timestamp (or list of timestamps) and some timeseries data,
@@ -1031,6 +1077,7 @@ def get_val_at_time(dataset_id, timestamps,**kwargs):
 
     return dataset
 
+@expose
 def get_multiple_vals_at_time(dataset_ids, timestamps,**kwargs):
     """
     Given a timestamp (or list of timestamps) and a list of timeseries datasets,
@@ -1055,6 +1102,7 @@ def get_multiple_vals_at_time(dataset_ids, timestamps,**kwargs):
 
     return return_vals
 
+@expose(legacy_defaults={'increment': 1})
 def get_vals_between_times(dataset_id, start_time, end_time, timestep, increment, **kwargs):
     """
         Retrive data between two specified times within a timeseries. The times
@@ -1116,6 +1164,7 @@ def get_vals_between_times(dataset_id, start_time, end_time, timestep, increment
 
     return dataset
 
+@expose
 def delete_dataset(dataset_id,**kwargs):
     """
         Removes a piece of data from the DB.

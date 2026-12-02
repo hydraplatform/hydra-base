@@ -1,0 +1,7300 @@
+{
+  "functions": {
+    "activate_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "activate_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "check_existing",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_attribute_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attributegroup",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_attribute_group_items": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attributegroupitems",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attrs",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_child_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "parent_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "description",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_child_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "parent_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "child_template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_child_typeattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "parent_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "child_template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_data_to_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "dataset",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "datatype": "data_type",
+        "value": "val"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "data_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "val",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": false
+        },
+        {
+          "default": {},
+          "name": "metadata",
+          "required": false
+        },
+        {
+          "default": "",
+          "name": "name",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "flush",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "pending_cache",
+          "required": false
+        }
+      ],
+      "unsupported": [
+        "pending_cache"
+      ]
+    },
+    "add_dataset_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_dataset_to_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_datasets_to_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_ids",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_file": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "file",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "group",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_group_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "is_var": "N"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "error_on_duplicate",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_group_attrs_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_image": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "file",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "link",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_link_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "is_var": "N"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "error_on_duplicate",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_link_attrs_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_link_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_links": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "links",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "net": "network"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "network",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_network_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "is_var": "N"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "error_on_duplicate",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_network_attrs_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_network_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "node",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_node_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "is_var": "N"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "error_on_duplicate",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_node_attrs_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_node_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_nodes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "nodes",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_perm": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "perm",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_project_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resource_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "is_var": false
+      },
+      "legacy_flags": [
+        "is_var"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "error_on_duplicate",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resource_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attributes",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resource_attrs_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resource_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resourcegroup": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resourcegroup_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resourcegroup_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_resourcegroupitem": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_item",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [
+        "include_network_users"
+      ],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_rule_type_definition": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "ruletypedefinition",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_rules": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "rule_list": "rules"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "rules",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "scen": "scenario"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_scenario_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "tmpl": "template"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "template",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "templatetype",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_typeattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typeattr",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "add_user": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "user",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "apply_template_to_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "apply_unit_to_network_rs": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "assign_type_to_resource": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "assign_types_to_resources": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_types",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "bulk_insert_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "bulk_data": "data"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "bulk_set_network_owners": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_owners",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "bulk_set_project_owners": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_owners",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "bulk_update_resourcedata": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_ids",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_scenarios",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "check_attr_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "check_attribute_mapping_exists": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id_source",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_id_target",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "check_consistency": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "unit": "measure_or_unit_abbreviation"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "measure_or_unit_abbreviation",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "dimension",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "check_dataset_in_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "check_type_compatibility": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_1_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_2_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "clean_up_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_outputs": true
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "recipient_user_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "new_network_name",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "new_network_description",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_name",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "new_project",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": [],
+          "name": "scenario_ids",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "creator_is_owner",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "recipient_user_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "new_project_name",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "new_project_description",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "creator_is_owner",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_child_projects",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [
+        "scenario_id_map"
+      ],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_ref_key",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "target_ref_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "retain_results",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "scenario_name",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "clone_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "compare_scenarios": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id_1",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id_2",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "allow_different_networks",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_results",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "convert_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "to_unit": "target_unit_abbreviation"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_unit_abbreviation",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "convert_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "value",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "unit1",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "unit2",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "convert_units": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "unit1": "source_measure_or_unit_abbreviation",
+        "unit2": "target_measure_or_unit_abbreviation"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "values",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "source_measure_or_unit_abbreviation",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_measure_or_unit_abbreviation",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "copy_data_from_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "resource_attr_ids": "resource_attrs"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attrs",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "source_scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "create_child_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "scenario_id": "parent_scenario_id"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "parent_scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "child_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "deactivate_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_all_duplicate_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "delete_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_attribute_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_attribute_group_items": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attributegroupitems",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_attribute_mapping": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_a",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_b",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_dataset_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_duplicate_resourceattributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": true
+      },
+      "legacy_flags": [
+        "purge_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_mappings_in_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_2_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_perm": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "perm_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resource_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resource_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "quiet",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resource_scenarios": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_ids",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "quiet",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resourceattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resourcedata": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_scenario",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "quiet",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resourcegroup": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": "Y"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": "N",
+          "name": "purge_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_resourcegroupitem": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "item_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_role_perm": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "perm_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "delete_resourcetypes",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_i",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "delete_resourcetypes",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "delete_children",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_typeattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typeattr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_user": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "user_id": "deleted_user_id"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "deleted_user_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "delete_user_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "deleted_user_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_id",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_global",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_network_attributes",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_hierarchy",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_dataset_collections": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_all_group_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_group_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "group_ids",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_link_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_link_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "link_ids",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_network_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_network_owners": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_ids",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_node_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_node_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "node_ids",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_perms": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_all_project_owners": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_ids",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_resource_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "resource_id": "network_id",
+        "resource_type": "ref_key"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_resource_attributes_in_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "include_resources",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_resource_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_values": false
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "page_start",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "page_end",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_all_roles": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_all_users": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_attribute_by_id": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attribute_by_name_and_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "dimension_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "network_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attribute_datasets": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attribute_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attribute_item_groups": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_id",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_global",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_network_attributes",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_hierarchy",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attributes_by_id": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_ids",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_attributes_for_resource": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "resource_ids": "ref_ids",
+        "resource_type": "ref_key"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_ids",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_collection_datasets": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_collections_like_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dataset_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dataset_collection_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "collection_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dataset_scenarios": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_datasets": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_ids",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "do_accept_dimension_id_none",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dimension_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dimension_by_unit_id": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "do_accept_unit_id_none",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dimension_by_unit_measure_or_abbreviation": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "measure_or_unit_abbreviation",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_dimensions": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_empty_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_failed_login_count": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "username",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_file": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_group_attributegroup_items": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_group_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_image": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_link_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_link_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [
+        "get_parent_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "expunge_session",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_inputs",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_types",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_types",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_type_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_type_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_link_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_mappings_in_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_2_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_matching_resource_types": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_max_login_attempts": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_metadata": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_ids",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_multiple_vals_at_time": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_ids",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "timestamps",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_attributes": false,
+        "include_data": true,
+        "include_results": false
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "include_attributes",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_results",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "scenario_ids",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_non_template_attributes",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_metadata",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_topology",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_as_xml_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_attributegroup_items": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [
+        "get_parent_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "expunge_session",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_inputs",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_types",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_types",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_type_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_type_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_extents": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_network_rules": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [
+        "scenario_id"
+      ],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "summary",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_networks": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_attributes": "N"
+      },
+      "legacy_flags": [
+        "include_attributes"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": "N",
+          "name": "include_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_attributes",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node_attribute_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr_ids",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "node_ids",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [
+        "get_parent_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "expunge_session",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_inputs",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_types",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_types",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_type_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_type_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node_mappings": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "node_2_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_node_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "note_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_perm": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "perm_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_perm_by_code": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "perm_code",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "include_deleted_networks",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project_attribute_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project_by_network_id": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project_hierarchy": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_project_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_projects": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "uid": "<session user>"
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "user_id": "uid"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "uid",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "include_shared_projects",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "projects_ids_list_filter",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "project_id",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "summary",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_remaining_login_attempts": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "username",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resource_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resource_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "resource_id": "ref_id",
+        "resource_type": "ref_key"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "expunge_session",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_inputs",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_types",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_types",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_type_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_type_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resource_rules": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [
+        "scenario_id"
+      ],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "ref_key",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "ref_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "summary",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resource_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resourcegroup": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resourcegroup_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [
+        "get_parent_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resourcegroup_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "expunge_session",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_inputs",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_outputs",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_types",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_types",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "include_data_type_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "exclude_data_type_values",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resourcegroup_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resourcegroup_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resourcegroupitems": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_items",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_resources_of_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_role_by_code": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role_code",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_rule_type_definition": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typecode",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_rule_type_definitions": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_rules_of_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typecode",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_data": false,
+        "include_group_items": false,
+        "include_results": false
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_group_items",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_results",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_only_results",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_metadata",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_attr",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_values",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "attr_ids",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_scenario_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "include_data": false,
+        "include_group_items": false
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_name",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "include_group_items",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_scenario_data": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "get_parent_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_scenario_notes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_scenarios": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_ids",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_template_as_dict": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_template_as_xml": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_template_attributes": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_template_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "template_name": "name"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_templates": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": true,
+          "name": "load_all",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "include_inactive",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "include_parent_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_templatetype_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "type_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_typeattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typeattr_id",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "include_parent_data",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_types_by_attr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "get_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_unit_by_abbreviation": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "unit_abbr": "unit_abbreviation"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "unit_abbreviation",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_units": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    },
+    "get_user_by_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "username": "uname"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "uname",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_user_permissions": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "user_id": "uid"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "uid",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_user_roles": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "user_id": "uid"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "uid",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_username": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "uid",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_val_at_time": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "timestamps",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "get_vals_between_times": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "increment": 1
+      },
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "start_time",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "end_time",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "timestep",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "increment",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "hide_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "exceptions",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "read",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "write",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "share",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "import_template_dict": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_dict",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "allow_update",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "import_template_json": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "template_dict": "template_json_string"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "template_json_string",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "allow_update",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "import_template_xml": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "template_xml",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "allow_update",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "inc_failed_login_attempts": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "username",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "is_global_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "is_global_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "lock_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "move_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_project_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "network_exists": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "network_name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": true
+      },
+      "legacy_flags": [
+        "purge_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": true
+      },
+      "legacy_flags": [
+        "purge_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": true
+      },
+      "legacy_flags": [
+        "purge_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "purge_data": true
+      },
+      "legacy_flags": [
+        "purge_data"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "purge_data",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "note_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_rule_type_definition": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typecode",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "purge_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_attr_from_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_dataset_from_collection": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "collection_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_file": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_image": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_template_from_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "remove_attrs": false
+      },
+      "legacy_flags": [
+        "remove_attrs"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "remove_attrs",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "remove_type_from_resource": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "type_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "reset_failed_logins": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "username",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "search_datasets": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "metadata_name": "metadata_key",
+        "name": "dataset_name"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "dataset_name",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "collection_name",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "data_type",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "metadata_key",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "metadata_val",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "attr_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "type_id",
+          "required": false
+        },
+        {
+          "default": null,
+          "name": "unconnected",
+          "required": false
+        },
+        {
+          "default": "N",
+          "name": "inc_metadata",
+          "required": false
+        },
+        {
+          "default": "N",
+          "name": "inc_val",
+          "required": false
+        },
+        {
+          "default": 0,
+          "name": "page_start",
+          "required": false
+        },
+        {
+          "default": 2000,
+          "name": "page_size",
+          "required": false
+        }
+      ],
+      "unsupported": [
+        "dimension",
+        "unit"
+      ]
+    },
+    "set_attribute_mapping": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_a",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_attr_b",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_group_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_link_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "status_code": "status"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "link_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_network_permission": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "read",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "write",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "share",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_network_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_node_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_project_permission": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "read",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "write",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "share",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_project_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_role_perm": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "perm_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_rs_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_rule_type": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "typecode",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_scenario_status": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "status",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "set_user_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "new_user_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "role_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "share_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {
+        "share": true
+      },
+      "legacy_flags": [
+        "share"
+      ],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "read_only",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "share",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "is_admin",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "share_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "read_only",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "share",
+          "required": false
+        },
+        {
+          "default": false,
+          "name": "is_admin",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "unhide_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "unlock_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "unshare_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "unshare_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "usernames",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attr",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_attribute_group": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "attributegroup",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_dataset": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "datatype": "data_type",
+        "id": "dataset_id",
+        "value": "val"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "dataset_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "name",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "data_type",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "val",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "unit_id",
+          "required": true
+        },
+        {
+          "default": {},
+          "name": "metadata",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_dimension": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "dimension",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_link": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "link",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "net": "network"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "network",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "update_nodes",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "update_links",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "update_groups",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "update_scenarios",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_node": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "node",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_note": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "note",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_project": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "project",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_resource_attribute": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "is_var",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_resourcedata": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "resource_scenarios",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_resourcegroup": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "group",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_role": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "role",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_rule": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "rule",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "scen": "scenario"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "scenario",
+          "required": true
+        },
+        {
+          "default": true,
+          "name": "update_data",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "update_groups",
+          "required": false
+        },
+        {
+          "default": true,
+          "name": "flush",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_template": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "tmpl": "template"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "template",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "auto_delete",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_templatetype": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "templatetype",
+          "required": true
+        },
+        {
+          "default": false,
+          "name": "auto_delete",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "update_typeattr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "typeattr",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_unit": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "unit",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_user_display_name": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "user",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_user_password": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {
+        "user_id": "new_pwd_user_id"
+      },
+      "params": [
+        {
+          "default": null,
+          "name": "new_pwd_user_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "new_password",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "update_value_from_mapping": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "source_resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "source_scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "target_scenario_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "validate_attr": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "validate_attrs": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "resource_attr_ids",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "validate_network": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "validate_network_topology": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "network_id",
+          "required": true
+        }
+      ],
+      "unsupported": []
+    },
+    "validate_scenario": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [
+        {
+          "default": null,
+          "name": "scenario_id",
+          "required": true
+        },
+        {
+          "default": null,
+          "name": "template_id",
+          "required": false
+        }
+      ],
+      "unsupported": []
+    },
+    "whoami": {
+      "aliases": [],
+      "auth": true,
+      "deprecated": null,
+      "legacy_defaults": {},
+      "legacy_flags": [],
+      "legacy_ignored": [],
+      "legacy_params": {},
+      "params": [],
+      "unsupported": []
+    }
+  },
+  "manifest_version": 1
+}

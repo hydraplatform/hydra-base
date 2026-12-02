@@ -31,6 +31,7 @@ jobs:
              pip install --upgrade pytest
              pip install --upgrade pytest-cov  # Includes coverage
              pip install --upgrade pytest-order  # Run test_login last
+             pip install --upgrade httpx  # Needed by starlette.testclient (tests/server)
 
       - name: Setup MySQL
         run: |

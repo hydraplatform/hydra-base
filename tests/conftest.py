@@ -109,6 +109,56 @@ def testdb_uri(db_backend):
     else:
         raise ValueError('Database backend "{}" not supported when running the tests.'.format(db_backend))
 
+class _Server:
+    def __init__(self, app):
+        import socket
+        import threading
+        import uvicorn
+        sock = socket.socket()
+        sock.bind(('127.0.0.1', 0))
+        self.port = sock.getsockname()[1]
+        self.server = uvicorn.Server(uvicorn.Config(app, log_level='warning'))
+        self.thread = threading.Thread(target=self.server.run, kwargs={'sockets': [sock]}, daemon=True)
+        self.thread.start()
+        deadline = time.time() + 30
+        while not self.server.started:
+            assert self.thread.is_alive() and time.time() < deadline, 'test server did not start'
+            time.sleep(0.05)
+
+    def stop(self):
+        self.server.should_exit = True
+        self.thread.join(10)
+
+
+def _start_server(db_url):
+    from hydra_base.server.app import create_app
+    from hydra_base.server.config import Settings
+    assert db_url.startswith('sqlite:'), 'the test server only runs on a throwaway sqlite database'
+    app = create_app(Settings(db_url=db_url, login_max_failures=10000))
+    create_default_users_and_perms()
+    create_default_units_and_dimensions()
+    make_root_user()
+    hydra_base.db.commit_transaction()
+    hydra_base.db.close_session()
+    return _Server(app)
+
+
+@pytest.fixture(scope='module')
+def http_server(testdb_uri):
+    """hydra_base.server running in this process, for the unchanged hydra_client to talk to."""
+    if not testdb_uri.startswith('sqlite:'):
+        #the server connects this process to its own throwaway sqlite database
+        pytest.skip('the in-process test server only runs on sqlite (--db-backend=sqlite)')
+    server = _start_server(testdb_uri)
+    yield server
+    server.stop()
+    hydra_base.db.close_session()
+    try:
+        drop_tables(testdb_uri)
+    except Exception:
+        pass
+
+
 @pytest.fixture(scope='module')
 def client(connection_type, testdb_uri):
     print("GETTING CLIENT")
@@ -119,31 +169,11 @@ def client(connection_type, testdb_uri):
         client.connect()
     else:
 
-        from spyne.server.null import NullServer
-        from hydra_server import initialize_api_server
-
-        hydra_server = initialize_api_server(testdb_uri, test=True)
-
-        #The server does not create the default users, permissions, units and root user
-        #(the local connection does this in connect()), so do it here for a fresh test DB.
-        try:
-            hydra_base.util.hdb.create_default_users_and_perms()
-            hydra_base.util.hdb.create_default_units_and_dimensions()
-            hydra_base.util.hdb.make_root_user()
-            hydra_base.util.hdb.create_default_net()
-            hydra_base.commit_transaction()
-        except Exception:
-            hydra_base.rollback_transaction()
-            raise
-
-        null_server = NullServer(hydra_server.json_application, ostr=True)
-
-        #The url argument here is to avoid the connection complaining.
-        #It's not actually used, as we're using a null (testing) server
-        client = RemoteJSONConnection(url='localhost:8080/json',
-                                      app_name='Hydra Remote Test Suite',
-                                      test_server=null_server)
-        client.login('root', '')
+        #The shared helpers (testutils) call the client with positional arguments, which
+        #RemoteJSONConnection cannot send over HTTP (it sends only the first). They need the
+        #local connection; the remote client is covered by tests/test_remote_client.py.
+        pytest.skip('--connection-type remote: use the local connection for the shared '
+                    'fixtures; see tests/test_remote_client.py')
 
     client.testutils = testing.TestUtil(client)
     pytest.root_user_id = 1

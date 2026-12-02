@@ -1,7 +1,7 @@
 [project]
 name="hydra-base"
 description="Hydra Platform Base Library"
-readme="README.rst"
+readme="README.md"
 dynamic = ["version"]
 authors = [
   {name = "Stephen Knox", email = "knoxsp@gmail.com"},
@@ -10,12 +10,6 @@ requires-python=">=3.8"
 license-files = ["LICENSE"]
 dependencies=[
     "bcrypt",
-    "lxml",
-    "pymongo",
-    "mysqlclient",
-    "python-dateutil",
-    "cheroot",
-    "beaker",
     "click",
     "diskcache",
     "fsspec",
@@ -29,6 +23,7 @@ dependencies=[
     "pymemcache",
     "pymongo",
     "python-dateutil",
+    "pytz",
     "requests",
     "s3fs",
     "sqlalchemy",
@@ -36,6 +31,23 @@ dependencies=[
     "zope.sqlalchemy"
 ]
 
+[project.optional-dependencies]
+server = [
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+test = [
+    "pytest",
+    "pytest-order",
+    "alembic",
+    "httpx",
+    "hydra-client",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+hydra-api-server = "hydra_base.server.cli:main"
 
 [project.urls]
 Documentation="https://hydraplatform.org"

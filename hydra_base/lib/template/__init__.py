@@ -64,6 +64,7 @@ from hydra_base.lib.template.resource import (get_types_by_attr,
 
 
 from hydra_base.lib.cache import cache
+from ...api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -211,6 +212,7 @@ def get_template_as_json(template_id, **kwargs):
     user_id = kwargs['user_id']
     return json.dumps(get_template_as_dict(template_id, user_id=user_id))
 
+@expose
 @required_perms("get_template")
 def get_template_as_dict(template_id, **kwargs):
     attr_dict = {}
@@ -267,6 +269,7 @@ def get_template_as_dict(template_id, **kwargs):
 
     return output_data
 
+@expose(legacy_params={'template_dict': 'template_json_string'})
 @required_perms("add_template")
 def import_template_json(template_json_string, allow_update=True, **kwargs):
     """
@@ -288,6 +291,7 @@ def import_template_json(template_json_string, allow_update=True, **kwargs):
 
     return import_template_dict(template_dict, allow_update=allow_update, user_id=user_id)
 
+@expose
 @required_perms("add_template")
 def import_template_dict(template_dict, allow_update=True, **kwargs):
 
@@ -503,6 +507,7 @@ def _parse_data_restriction(restriction_dict):
 
     return json.dumps(ret_dict)
 
+@expose(legacy_params={'tmpl': 'template'})
 @required_perms("add_template")
 def add_template(template, **kwargs):
     """
@@ -544,6 +549,8 @@ def _get_network_type(template_id):
             return templatetype
     return None
 
+@expose
+@required_perms("add_template")
 def add_child_template(parent_id, name, description=None, **kwargs):
     """
         Add template and a type and typeattrs.
@@ -601,6 +608,7 @@ def _set_template_status(template_id, status, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_perms("edit_template")
 def activate_template(template_id, **kwargs):
     """
@@ -609,6 +617,7 @@ def activate_template(template_id, **kwargs):
 
     _set_template_status(template_id, 'A')
 
+@expose
 @required_perms("edit_template")
 def deactivate_template(template_id, **kwargs):
     """
@@ -617,6 +626,7 @@ def deactivate_template(template_id, **kwargs):
 
     _set_template_status(template_id, 'X')
 
+@expose(legacy_params={'tmpl': 'template'})
 @required_perms("edit_template")
 def update_template(template, auto_delete=False, **kwargs):
     """
@@ -682,6 +692,7 @@ def update_template(template, auto_delete=False, **kwargs):
 
     return tmpl_j
 
+@expose
 @required_perms("delete_template")
 def delete_template(template_id, delete_resourcetypes=False, **kwargs):
     """
@@ -704,6 +715,7 @@ def delete_template(template_id, delete_resourcetypes=False, **kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("get_template")
 def get_templates(load_all=True, include_inactive=False, **kwargs):
     """
@@ -732,6 +744,7 @@ def get_templates(load_all=True, include_inactive=False, **kwargs):
 
     return full_templates
 
+@expose
 @required_perms("edit_template")
 def remove_attr_from_type(type_id, attr_id, **kwargs):
     """
@@ -744,6 +757,7 @@ def remove_attr_from_type(type_id, attr_id, **kwargs):
 
     db.DBSession.delete(typeattr_i)
 
+@expose
 @required_perms("get_template")
 def get_template(template_id, **kwargs):
     """
@@ -798,6 +812,7 @@ def get_template(template_id, **kwargs):
     except NoResultFound:
         raise HydraError("Template %s not found"%template_id)
 
+@expose(legacy_params={'template_name': 'name'})
 @required_perms("get_template")
 def get_template_by_name(name, **kwargs):
     """
@@ -815,6 +830,7 @@ def get_template_by_name(name, **kwargs):
         log.info("%s is not a valid identifier for a template", name)
         raise HydraError('Template "%s" not found'%name)
 
+@expose
 @required_perms("edit_template")
 def add_templatetype(templatetype, **kwargs):
     """
@@ -834,6 +850,8 @@ def add_templatetype(templatetype, **kwargs):
 
     return type_i
 
+@expose
+@required_perms("edit_template")
 def add_child_templatetype(parent_id, child_template_id, **kwargs):
     """
         Add a child templatetype
@@ -869,6 +887,8 @@ def add_child_templatetype(parent_id, child_template_id, **kwargs):
 
     return child_type_i
 
+@expose
+@required_perms("edit_template")
 def add_child_typeattr(parent_id, child_template_id, **kwargs):
     """
         Add template and a type and typeattrs.
@@ -885,7 +905,7 @@ def add_child_typeattr(parent_id, child_template_id, **kwargs):
     parent_typeattr = db.DBSession.query(TypeAttr)\
             .filter(TypeAttr.id == parent_id).one()
 
-    child_type = add_child_templatetype(parent_typeattr.type_id, child_template_id)
+    child_type = add_child_templatetype(parent_typeattr.type_id, child_template_id, **kwargs)
 
     child_typeattr_i = TypeAttr()
     child_typeattr_i.attr_id = parent_typeattr.attr_id
@@ -902,6 +922,7 @@ def add_child_typeattr(parent_id, child_template_id, **kwargs):
 
 
 
+@expose
 @required_perms("edit_template")
 def update_templatetype(templatetype, auto_delete=False, **kwargs):
     """
@@ -1144,6 +1165,7 @@ def _update_templatetype(templatetype, existing_tt=None, auto_delete=False, **kw
 
     return tmpltype_i
 
+@expose
 @required_perms("edit_template")
 def delete_templatetype(type_id, template_i=None, delete_resourcetypes=False, flush=True, delete_children=False, **kwargs):
     """
@@ -1183,6 +1205,7 @@ def delete_templatetype(type_id, template_i=None, delete_resourcetypes=False, fl
     if flush:
         db.DBSession.flush()
 
+@expose
 @required_perms("get_template")
 def get_templatetype(type_id, include_parent_data=True, **kwargs):
     """
@@ -1210,6 +1233,7 @@ def get_templatetype(type_id, include_parent_data=True, **kwargs):
 
     return inherited_templatetype
 
+@expose
 @required_perms("edit_template")
 def clone_templatetype(type_id, name=None, **kwargs):
     """
@@ -1264,6 +1288,7 @@ def clone_templatetype(type_id, name=None, **kwargs):
 
     return cloned_templatetype
 
+@expose
 @required_perms("get_template")
 def get_typeattr(typeattr_id, include_parent_data=True, **kwargs):
     """
@@ -1288,6 +1313,7 @@ def get_typeattr(typeattr_id, include_parent_data=True, **kwargs):
 
 
 
+@expose
 @required_perms("get_template")
 def get_templatetype_by_name(template_id, type_name, **kwargs):
     """
@@ -1305,6 +1331,7 @@ def get_templatetype_by_name(template_id, type_name, **kwargs):
 
     return inherited_templatetype
 
+@expose
 @required_perms("edit_template")
 def add_typeattr(typeattr, **kwargs):
     """
@@ -1321,6 +1348,7 @@ def add_typeattr(typeattr, **kwargs):
 
     return ta
 
+@expose
 @required_perms("edit_template")
 def update_typeattr(typeattr, **kwargs):
     """
@@ -1344,6 +1372,7 @@ def update_typeattr(typeattr, **kwargs):
 
     return typeattr_updated
 
+@expose
 @required_perms("edit_template")
 def delete_typeattr(typeattr_id, **kwargs):
     """

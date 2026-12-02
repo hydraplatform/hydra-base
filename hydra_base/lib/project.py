@@ -34,6 +34,7 @@ from ..util.permissions import required_perms
 from . import scenario
 from ..exceptions import ResourceNotFoundError
 from datetime import datetime
+from ..api.registry import expose, SESSION_USER
 
 log = logging.getLogger(__name__)
 
@@ -69,6 +70,7 @@ def _add_project_attribute_data(project_i, attr_map, attribute_data, user_id=Non
 
     return resource_scenarios
 
+@expose
 @required_perms('add_project')
 def add_project(project, **kwargs):
     """
@@ -124,6 +126,7 @@ def add_project(project, **kwargs):
 
     return proj_i
 
+@expose
 @required_perms('edit_project')
 def update_project(project, **kwargs):
     """
@@ -227,6 +230,7 @@ def update_project_appdata(project_id, key, value, **kwargs):
 
     return appdata
 
+@expose
 @required_perms('edit_project')
 def move_project(project_id, target_project_id, **kwargs):
     """
@@ -294,6 +298,7 @@ def check_project_read_permission(project_id, user_id):
     proj_i = _get_project(project_id, user_id)
     return proj_i.check_read_permission(user_id)
 
+@expose
 @required_perms('get_project')
 def get_project(project_id, include_deleted_networks=False, **kwargs):
     """
@@ -341,6 +346,7 @@ def get_project(project_id, include_deleted_networks=False, **kwargs):
 
     return proj_j
 
+@expose
 @required_perms('get_project')
 def get_project_by_network_id(network_id, **kwargs):
     """
@@ -359,6 +365,7 @@ def get_project_by_network_id(network_id, **kwargs):
 
 
 
+@expose
 @required_perms('get_project')
 def get_project_by_name(project_name, **kwargs):
     """
@@ -373,6 +380,9 @@ def get_project_by_name(project_name, **kwargs):
 
     return projects_i
 
+@expose(
+        legacy_params={'user_id': 'uid'},
+        legacy_defaults={'uid': SESSION_USER})
 @required_perms('get_project')
 def get_projects(uid, include_shared_projects=True, projects_ids_list_filter=None, project_id=None, summary=False, **kwargs):
     """
@@ -636,6 +646,7 @@ def get_projects_networks(project_ids, uid, isadmin=None, **kwargs):
     return project_network_lookup
 
 
+@expose
 @required_perms('get_project')
 def get_project_attribute_data(project_id, **kwargs):
     req_user_id = kwargs.get('user_id')
@@ -644,6 +655,7 @@ def get_project_attribute_data(project_id, **kwargs):
 
     return project_i.get_attribute_data()
 
+@expose
 @required_perms('delete_project')
 def set_project_status(project_id, status, **kwargs):
     """
@@ -657,6 +669,7 @@ def set_project_status(project_id, status, **kwargs):
         project.remove_from_cache()
     db.DBSession.flush()
 
+@expose
 @required_perms('edit_project', 'delete_project')
 def delete_project(project_id, **kwargs):
     """
@@ -670,8 +683,9 @@ def delete_project(project_id, **kwargs):
 
     return 'OK'
 
+@expose(legacy_defaults={'include_attributes': 'N'}, legacy_flags=('include_attributes',))
 @required_perms("get_project")
-def get_networks(project_id, include_data='N', **kwargs):
+def get_networks(project_id, include_data='N', include_attributes=True, **kwargs):
     """
         Get all networks in a project
         Returns an array of network objects.
@@ -688,7 +702,8 @@ def get_networks(project_id, include_data='N', **kwargs):
         if r.status != 'A':
             continue
         try:
-            net = network.get_network(r.id, summary=True, include_data=include_data, **kwargs)
+            net = network.get_network(r.id, summary=True, include_data=include_data,
+                                      include_attributes=include_attributes, **kwargs)
             log.info("Network %s retrieved", net.name)
             networks.append(net)
         except PermissionError:
@@ -697,6 +712,7 @@ def get_networks(project_id, include_data='N', **kwargs):
 
     return networks
 
+@expose
 @required_perms('get_project')
 def get_network_project(network_id, **kwargs):
     """
@@ -869,6 +885,7 @@ def _clone_project(project_id,
 
     return new_project.id
 
+@expose
 @required_perms('get_project', 'add_project')
 def clone_project(project_id,
     recipient_user_id=None,
@@ -926,6 +943,7 @@ def clone_project(project_id,
 
     return new_project_id
 
+@expose
 def get_project_hierarchy(project_id, **kwargs):
     """
         Return a list of project JSONObjects which represent the links in the chain up to the root project

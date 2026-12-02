@@ -25,10 +25,11 @@ from ..db.model import User, Role, Perm, RoleUser, RolePerm
 from ..exceptions import ResourceNotFoundError, HydraError, HydraLoginUserNotFound
 from .. import db
 from .. import config
-from ..util.permissions import required_perms
+from ..util.permissions import required_perms, required_perms_unless_self
 
 import bcrypt
 import logging
+from ..api.registry import expose
 
 log = logging.getLogger(__name__)
 
@@ -63,6 +64,7 @@ def _get_perm(perm_id,**kwargs):
 
     return perm_i
 
+@expose
 @required_perms("get_user")
 def get_username(uid,**kwargs):
     """
@@ -93,6 +95,7 @@ def get_users_like(username,**kwargs):
     rs = db.DBSession.query(User.username, User.id).filter(User.username.like(checkname)).all()
     return [JSONObject({'username': r.username, 'id': r.id}) for r in rs]
 
+@expose
 @required_perms("add_user")
 def add_user(user, **kwargs):
     """
@@ -117,7 +120,8 @@ def add_user(user, **kwargs):
 
     return u
 
-@required_perms("edit_user")
+@expose
+@required_perms_unless_self("edit_user", lambda a: a['user'].id)
 def update_user_display_name(user, **kwargs):
     """
         Update a user's display name
@@ -129,16 +133,22 @@ def update_user_display_name(user, **kwargs):
     except NoResultFound:
         raise ResourceNotFoundError("User (id=%s) not found"%(user.id))
 
-@required_perms("edit_user")
+@expose(legacy_params={'user_id': 'new_pwd_user_id'})
+@required_perms_unless_self("edit_user", lambda a: a['new_pwd_user_id'])
 def update_user_password(new_pwd_user_id, new_password, **kwargs):
     """
-        Update a user's password
+        Update a user's password.
+
+        All of the user's login sessions are ended, whoever changes the
+        password, the current session included: the user logs in again.
     """
     try:
         user_i = db.DBSession.query(User).filter(User.id == new_pwd_user_id).one()
         user_i.password = bcrypt.hashpw(str(new_password).encode('utf-8'), bcrypt.gensalt())
-        reset_failed_logins(user_i.username, flush=False, **kwargs)
+        _reset_failed_logins(user_i.username, flush=False)
         db.DBSession.flush()
+        from .service import revoke_user_sessions
+        revoke_user_sessions(user_i.id)
         return user_i
     except NoResultFound:
         raise ResourceNotFoundError("User (id=%s) not found"%(new_pwd_user_id))
@@ -178,6 +188,7 @@ def get_user(uid, **kwargs):
     user_i = _get_user(uid)
     return user_i
 
+@expose(legacy_params={'username': 'uname'})
 @required_perms("get_user")
 def get_user_by_name(uname, **kwargs):
     """
@@ -201,6 +212,7 @@ def get_user_by_id(uid,**kwargs):
     except NoResultFound:
         return None
 
+@expose(legacy_params={'user_id': 'deleted_user_id'})
 @required_perms("edit_user")
 def delete_user(deleted_user_id,**kwargs):
     """
@@ -208,12 +220,20 @@ def delete_user(deleted_user_id,**kwargs):
     """
     try:
         user_i = db.DBSession.query(User).filter(User.id==deleted_user_id).one()
+        from .service import revoke_user_sessions
+        revoke_user_sessions(user_i.id)
         db.DBSession.delete(user_i)
     except NoResultFound:
         raise ResourceNotFoundError("User (user_id=%s) does not exist"%(deleted_user_id))
 
 
     return 'OK'
+
+@expose
+@required_perms("get_user")
+def get_failed_login_count(username, **kwargs):
+    return _failed_login_count(username)
+
 
 def _failed_login_count(username):
     """
@@ -233,17 +253,21 @@ def _failed_login_count(username):
     return user_i.failed_logins
 
 
+@expose
+def whoami(**kwargs):
+    """
+        Return the user making the request.
+    """
+    #no permission needed: everyone may look themselves up
+    try:
+        return _get_user(kwargs.get('user_id'))
+    except NoResultFound:
+        return None
+
+
+@expose
 @required_perms("get_user")
-def get_failed_login_count(username, **kwargs):
-    return _failed_login_count(username)
-
-
-def _max_login_attempts():
-    return int(config.get("security", "max_login_attempts", 0))
-
-
-@required_perms("get_user")
-def get_max_login_attempts(*args, **kwargs):
+def get_max_login_attempts(**kwargs):
     """
         Get the max number of login attempts a user can have. This usually
         comes from config.
@@ -255,6 +279,11 @@ def get_max_login_attempts(*args, **kwargs):
     return _max_login_attempts()
 
 
+def _max_login_attempts():
+    return int(config.get("security", "max_login_attempts", 0))
+
+
+@expose
 @required_perms("get_user")
 def get_remaining_login_attempts(username, **kwargs):
     """
@@ -279,6 +308,7 @@ def _remaining_login_attempts(username):
     return max_login_attempts - failed_attempts
 
 
+@expose
 @required_perms("edit_user")
 def inc_failed_login_attempts(username, flush=True, **kwargs):
     """
@@ -314,6 +344,7 @@ def _increment_failed_logins(username, flush=True):
         db.DBSession.flush()
 
 
+@expose
 @required_perms("edit_user")
 def reset_failed_logins(username, flush=True, **kwargs):
     """
@@ -329,6 +360,11 @@ def reset_failed_logins(username, flush=True, **kwargs):
         raises:
             HydraError if the username does not exist
     """
+    _reset_failed_logins(username, flush=flush)
+
+
+def _reset_failed_logins(username, flush=True):
+    """Reset a failed-login count with no permission check, for internal use (for example by a user changing their own password)."""
     try:
         user_i = db.DBSession.query(User).filter(User.username == username).one()
     except NoResultFound:
@@ -341,6 +377,7 @@ def reset_failed_logins(username, flush=True, **kwargs):
         db.DBSession.flush()
 
 
+@expose
 @required_perms("add_role")
 def add_role(role,**kwargs):
     """
@@ -352,6 +389,7 @@ def add_role(role,**kwargs):
 
     return role_i
 
+@expose
 @required_perms("edit_role")
 def delete_role(role_id,**kwargs):
     """
@@ -365,6 +403,7 @@ def delete_role(role_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("add_perm")
 def add_perm(perm,**kwargs):
     """
@@ -376,6 +415,7 @@ def add_perm(perm,**kwargs):
 
     return perm_i
 
+@expose
 @required_perms("edit_perm")
 def delete_perm(perm_id,**kwargs):
     """
@@ -391,6 +431,7 @@ def delete_perm(perm_id,**kwargs):
     return 'OK'
 
 
+@expose
 @required_perms("edit_user")
 def set_user_role(new_user_id, role_id, **kwargs):
     """
@@ -410,6 +451,7 @@ def set_user_role(new_user_id, role_id, **kwargs):
 
     return role_i
 
+@expose
 @required_perms("edit_user")
 def delete_user_role(deleted_user_id, role_id,**kwargs):
     """
@@ -425,6 +467,7 @@ def delete_user_role(deleted_user_id, role_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("edit_role")
 def set_role_perm(role_id, perm_id,**kwargs):
     """
@@ -442,6 +485,7 @@ def set_role_perm(role_id, perm_id,**kwargs):
     return role_i
 
 
+@expose
 @required_perms("edit_role")
 def delete_role_perm(role_id, perm_id,**kwargs):
     """
@@ -458,6 +502,7 @@ def delete_role_perm(role_id, perm_id,**kwargs):
 
     return 'OK'
 
+@expose
 @required_perms("edit_role")
 def update_role(role,**kwargs):
     """
@@ -522,6 +567,7 @@ def _parse_id_filter(filter_value):
 
     return ids
 
+@expose
 @required_perms("get_user")
 def get_all_users(**kwargs):
     """
@@ -577,6 +623,7 @@ def get_all_users(**kwargs):
 
     return basic_user_data
 
+@expose
 def get_all_perms(**kwargs):
     """
         Get all permissions
@@ -584,6 +631,7 @@ def get_all_perms(**kwargs):
     rs = db.DBSession.query(Perm).all()
     return rs
 
+@expose
 def get_all_roles(**kwargs):
     """
         Get all roles
@@ -591,6 +639,7 @@ def get_all_roles(**kwargs):
     rs = db.DBSession.query(Role).all()
     return rs
 
+@expose
 def get_role(role_id,**kwargs):
     """
         Get a role by its ID.
@@ -601,6 +650,7 @@ def get_role(role_id,**kwargs):
     except NoResultFound:
         raise HydraError("Role not found (role_id={})".format(role_id))
 
+@expose(legacy_params={'user_id': 'uid'})
 @required_perms("get_user")
 def get_user_roles(uid,**kwargs):
     """
@@ -614,6 +664,7 @@ def get_user_roles(uid,**kwargs):
     except NoResultFound:
         raise HydraError("Roles not found for user (user_id={})".format(uid))
 
+@expose(legacy_params={'user_id': 'uid'})
 @required_perms("get_user")
 def get_user_permissions(uid, **kwargs):
     """
@@ -631,6 +682,7 @@ def get_user_permissions(uid, **kwargs):
     except:
         raise HydraError("Permissions not found for user (user_id={})".format(uid))
 
+@expose
 @required_perms("get_role")
 def get_role_by_code(role_code,**kwargs):
     """
@@ -643,6 +695,7 @@ def get_role_by_code(role_code,**kwargs):
         raise ResourceNotFoundError("Role not found (role_code={})".format(role_code))
 
 
+@expose
 @required_perms("get_perm")
 def get_perm(perm_id,**kwargs):
     """
@@ -655,6 +708,7 @@ def get_perm(perm_id,**kwargs):
     except NoResultFound:
         raise ResourceNotFoundError("Permission not found (perm_id={})".format(perm_id))
 
+@expose
 @required_perms("get_perm")
 def get_perm_by_code(perm_code,**kwargs):
     """

@@ -25,6 +25,7 @@ from .. import db
 from ..exceptions import HydraError, ResourceNotFoundError
 
 from ..util.permissions import required_perms
+from ..api.registry import expose
 
 LOG = logging.getLogger(__name__)
 
@@ -44,6 +45,7 @@ def _get_rule(rule_id, user_id, check_write=False):
 
     return rule_i
 
+@expose(legacy_ignored=('scenario_id',))
 @required_perms("get_network", "get_rules")
 def get_network_rules(network_id, summary=True, **kwargs):
     """
@@ -145,6 +147,7 @@ def get_project_rules(project_id, summary=True, **kwargs):
     return project_rules
 
 
+@expose(legacy_ignored=('scenario_id',))
 @required_perms("get_rules")
 def get_resource_rules(ref_key, ref_id, summary=True, **kwargs):
     """
@@ -176,6 +179,7 @@ def get_resource_rules(ref_key, ref_id, summary=True, **kwargs):
     return rules
 
 
+@expose
 @required_perms("get_rules")
 def get_rules_of_type(typecode, scenario_id=None, **kwargs):
     """
@@ -203,6 +207,7 @@ def get_rules_of_type(typecode, scenario_id=None, **kwargs):
 
     return rules
 
+@expose
 @required_perms("get_rules")
 def get_rule(rule_id, **kwargs):
     """
@@ -216,6 +221,7 @@ def get_rule(rule_id, **kwargs):
     rule = _get_rule(rule_id, user_id)
     return rule
 
+@expose(legacy_params={'rule_list': 'rules'})
 @required_perms("add_rules")
 def add_rules(rules, **kwargs):
     LOG.info("Adding %s rules."%len(rules))
@@ -224,6 +230,7 @@ def add_rules(rules, **kwargs):
 
     LOG.info("Rules Added")
 
+@expose(legacy_ignored=('include_network_users',))
 @required_perms("add_rules")
 def add_rule(rule, **kwargs):
     """
@@ -260,6 +267,7 @@ def add_rule(rule, **kwargs):
 
     return rule_i
 
+@expose
 @required_perms("update_rules")
 def update_rule(rule, **kwargs):
     """
@@ -278,7 +286,7 @@ def update_rule(rule, **kwargs):
     if rule.ref_key.upper() == 'NETWORK':
         rule_i.network_id = rule.network_id if rule.network_id else rule.ref_id
     elif rule.ref_key.upper() == 'PROJECT':
-        rule_i.network_id = rule.project_id if rule.project_id else rule.ref_id
+        rule_i.project_id = rule.project_id if rule.project_id else rule.ref_id
     elif rule.ref_key.upper() == 'TEMPLATE':
         rule_i.template_id = rule.template_id if rule.template_id else rule.ref_id
     else:
@@ -286,9 +294,13 @@ def update_rule(rule, **kwargs):
 
     rule_i.name = rule.name
     rule_i.description = rule.description
-    rule_i.format = rule.format
+    #format and status cannot be null: a client that leaves them out keeps what is stored
+    #(the original server filled in its declared defaults here).
+    if rule.format is not None:
+        rule_i.format = rule.format
     rule_i.value = rule.value
-    rule_i.status = rule.status
+    if rule.status is not None:
+        rule_i.status = rule.status
 
     rule_i.set_types(rule.types)
 
@@ -296,6 +308,7 @@ def update_rule(rule, **kwargs):
 
     return rule_i
 
+@expose
 @required_perms("update_rules")
 def set_rule_type(rule_id, typecode, **kwargs):
     """
@@ -354,6 +367,7 @@ def clone_resource_rules(ref_key, ref_id, target_ref_key=None, target_ref_id=Non
 
     return cloned_rules
 
+@expose(legacy_ignored=('scenario_id_map',))
 @required_perms("edit_network", "get_rules", "add_rules")
 def clone_rule(rule_id, target_ref_key=None, target_ref_id=None, **kwargs):
     """
@@ -400,6 +414,7 @@ def clone_rule(rule_id, target_ref_key=None, target_ref_id=None, **kwargs):
 
     return cloned_rule
 
+@expose
 @required_perms("update_rules")
 def delete_rule(rule_id, **kwargs):
     """
@@ -417,6 +432,7 @@ def delete_rule(rule_id, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_perms("update_rules")
 def activate_rule(rule_id, **kwargs):
     """
@@ -434,6 +450,7 @@ def activate_rule(rule_id, **kwargs):
 
     db.DBSession.flush()
 
+@expose
 @required_perms("delete_rules")
 def purge_rule(rule_id, **kwargs):
     """
@@ -450,6 +467,7 @@ def purge_rule(rule_id, **kwargs):
     db.DBSession.delete(rule_i)
     db.DBSession.flush()
 
+@expose
 @required_perms("update_rules")
 def add_rule_type_definition(ruletypedefinition, **kwargs):
     """
@@ -480,6 +498,7 @@ def add_rule_type_definition(ruletypedefinition, **kwargs):
     else:
         return existing_rtd
 
+@expose
 @required_perms("get_rules")
 def get_rule_type_definitions(**kwargs):
     """
@@ -493,6 +512,7 @@ def get_rule_type_definitions(**kwargs):
 
     return all_rule_type_definitions_i
 
+@expose
 @required_perms("get_rules")
 def get_rule_type_definition(typecode, **kwargs):
     """
@@ -512,6 +532,7 @@ def get_rule_type_definition(typecode, **kwargs):
 
     return rule_type_definition_i
 
+@expose
 @required_perms("update_rules")
 def purge_rule_type_definition(typecode, **kwargs):
     """

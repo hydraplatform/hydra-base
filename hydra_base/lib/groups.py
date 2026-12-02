@@ -26,6 +26,7 @@ from .scenario import _get_scenario
 from sqlalchemy.orm.exc import NoResultFound
 
 import logging
+from ..api.registry import expose
 log = logging.getLogger(__name__)
 
 def _get_group(group_id):
@@ -41,6 +42,7 @@ def _get_item(item_id):
     except NoResultFound:
         raise ResourceNotFoundError("ResourceGroupItem %s not found"%(item_id,))
 
+@expose
 def add_resourcegroup(group, network_id,**kwargs):
     """
         Add a new group to a network.
@@ -60,6 +62,8 @@ def add_resourcegroup(group, network_id,**kwargs):
     db.DBSession.flush()
     return group_i
 
+#The legacy server defaulted purge_data to 'Y'; kept for existing clients.
+@expose(legacy_defaults={'purge_data': 'Y'})
 def delete_resourcegroup(group_id, purge_data='N', **kwargs):
     """
         Add a new group to a scenario.
@@ -75,6 +79,7 @@ def delete_resourcegroup(group_id, purge_data='N', **kwargs):
 
     return 'OK'
 
+@expose
 def update_resourcegroup(group,**kwargs):
     """
         Add a new group to a network.
@@ -91,6 +96,7 @@ def update_resourcegroup(group,**kwargs):
     return group_i
 
 
+@expose
 def add_resourcegroupitem(group_item, scenario_id,**kwargs):
 
     _get_scenario(scenario_id, kwargs['user_id'], check_can_edit=True, check_unlocked=True)
@@ -132,6 +138,7 @@ def add_resourcegroupitem(group_item, scenario_id,**kwargs):
 
     return group_item_i
 
+@expose
 def delete_resourcegroupitem(item_id,**kwargs):
     group_item_i = _get_item(item_id)
 

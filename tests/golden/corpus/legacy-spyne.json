@@ -1,0 +1,7694 @@
+[
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "Invalid authentication request for HydraLoginUserPasswordWrong({'message': 'root', 'code': '802'})"
+  },
+  "function": "login",
+  "label": "login_wrong_password",
+  "request": {
+   "password": "wrong",
+   "username": "root"
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "Invalid authentication request for HydraLoginUserNotFound({'message': 'nobody', 'code': '800'})"
+  },
+  "function": "login",
+  "label": "login_unknown_user",
+  "request": {
+   "password": "x",
+   "username": "nobody"
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "user_id": 1
+  },
+  "function": "login",
+  "label": "login",
+  "request": {
+   "password": "",
+   "username": "root"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "display_name": "Root User",
+   "id": 1,
+   "password": "$2b$12$GZjjbtkiTGfj0S5o3BocEejX4x9asG80Mg5zF.fqcMFf0wXQFn0Sq",
+   "username": "root"
+  },
+  "function": "get_user_by_name",
+  "label": "get_user_by_name",
+  "request": {
+   "username": "root"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "display_name": "Golden",
+   "id": 2,
+   "password": "$2b$12$CJ8RLbw8P2ZzovR7c8FNN.cuOHdSPHT0dYS4S4CkKb42c.qlkTeVK",
+   "username": "golden user"
+  },
+  "function": "add_user",
+  "label": "add_user",
+  "request": {
+   "user": {
+    "display_name": "Golden",
+    "password": "pw",
+    "username": "golden user"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": "root",
+  "function": "get_username",
+  "label": "get_username",
+  "request": {
+   "uid": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "id": 1,
+   "name": "Length",
+   "units": [
+    {
+     "abbr": "\u00c5",
+     "abbreviation": "\u00c5",
+     "cf": 0,
+     "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+     "dimension_id": 1,
+     "id": 1,
+     "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+     "lf": 1e-10,
+     "name": "angstr\u00f6m"
+    },
+    {
+     "abbr": "AU",
+     "abbreviation": "AU",
+     "cf": 0,
+     "description": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+     "dimension_id": 1,
+     "id": 2,
+     "info": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+     "lf": 149598550000,
+     "name": "astronomical unit"
+    },
+    {
+     "abbr": "cm",
+     "abbreviation": "cm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 3,
+     "lf": 0.01,
+     "name": "centimetre"
+    },
+    {
+     "abbr": "dm",
+     "abbreviation": "dm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 4,
+     "lf": 0.1,
+     "name": "decimetre"
+    },
+    {
+     "abbr": "fm",
+     "abbreviation": "fm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 5,
+     "lf": 1e-15,
+     "name": "femtometre"
+    },
+    {
+     "abbr": "ft",
+     "abbreviation": "ft",
+     "cf": 0,
+     "description": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+     "dimension_id": 1,
+     "id": 6,
+     "info": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+     "lf": 0.3048,
+     "name": "foot"
+    },
+    {
+     "abbr": "hm",
+     "abbreviation": "hm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 7,
+     "lf": 100,
+     "name": "hectometre"
+    },
+    {
+     "abbr": "in",
+     "abbreviation": "in",
+     "cf": 0,
+     "description": "The international inch is defined to be precisely 25.4 mm",
+     "dimension_id": 1,
+     "id": 8,
+     "info": "The international inch is defined to be precisely 25.4 mm",
+     "lf": 0.0254,
+     "name": "inch"
+    },
+    {
+     "abbr": "km",
+     "abbreviation": "km",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 9,
+     "lf": 1000,
+     "name": "kilometre"
+    },
+    {
+     "abbr": "ly",
+     "abbreviation": "ly",
+     "cf": 0,
+     "description": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+     "dimension_id": 1,
+     "id": 10,
+     "info": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+     "lf": 9460528405000000,
+     "name": "light-year"
+    },
+    {
+     "abbr": "m",
+     "abbreviation": "m",
+     "cf": 0,
+     "description": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+     "dimension_id": 1,
+     "id": 11,
+     "info": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+     "lf": 1,
+     "name": "metre"
+    },
+    {
+     "abbr": "\u00b5m",
+     "abbreviation": "\u00b5m",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 12,
+     "lf": 1e-06,
+     "name": "micrometre"
+    },
+    {
+     "abbr": "mi",
+     "abbreviation": "mi",
+     "cf": 0,
+     "description": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+     "dimension_id": 1,
+     "id": 13,
+     "info": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+     "lf": 1609.344,
+     "name": "mile"
+    },
+    {
+     "abbr": "nmi",
+     "abbreviation": "nmi",
+     "cf": 0,
+     "description": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+     "dimension_id": 1,
+     "id": 14,
+     "info": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+     "lf": 1852,
+     "name": "mile(nautical)"
+    },
+    {
+     "abbr": "mm",
+     "abbreviation": "mm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 15,
+     "lf": 0.001,
+     "name": "millimetre"
+    },
+    {
+     "abbr": "nm",
+     "abbreviation": "nm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 16,
+     "lf": 1e-09,
+     "name": "nanometre"
+    },
+    {
+     "abbr": "pc",
+     "abbreviation": "pc",
+     "cf": 0,
+     "description": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+     "dimension_id": 1,
+     "id": 17,
+     "info": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+     "lf": 30856776000000000,
+     "name": "parsec"
+    },
+    {
+     "abbr": "pm",
+     "abbreviation": "pm",
+     "cf": 0,
+     "dimension_id": 1,
+     "id": 18,
+     "lf": 1e-12,
+     "name": "picometre"
+    },
+    {
+     "abbr": "yd",
+     "abbreviation": "yd",
+     "cf": 0,
+     "description": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+     "dimension_id": 1,
+     "id": 19,
+     "info": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+     "lf": 0.9144,
+     "name": "yard"
+    }
+   ]
+  },
+  "function": "get_dimension",
+  "label": "get_dimension",
+  "request": {
+   "dimension_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "abbr": "\u00c5",
+   "abbreviation": "\u00c5",
+   "cf": 0,
+   "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+   "dimension_id": 1,
+   "id": 1,
+   "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+   "lf": 1e-10,
+   "name": "angstr\u00f6m"
+  },
+  "function": "get_unit",
+  "label": "get_unit",
+  "request": {
+   "unit_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:36",
+   "description": null,
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "add_attribute",
+  "label": "add_attribute",
+  "request": {
+   "attr": {
+    "dimension_id": 1,
+    "name": "Flow"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network_id": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 3,
+    "name": "Volume",
+    "network_id": null,
+    "project_id": null
+   }
+  ],
+  "function": "add_attributes",
+  "label": "add_attributes",
+  "request": {
+   "attrs": [
+    {
+     "name": "Level"
+    },
+    {
+     "name": "Volume"
+    }
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 3,
+    "name": "Volume",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   }
+  ],
+  "function": "get_attributes",
+  "label": "get_attributes",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:36",
+   "description": null,
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "get_attribute_by_name_and_dimension",
+  "label": "get_attribute_by_name_and_dimension",
+  "request": {
+   "dimension_id": 1,
+   "name": "Flow"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": {},
+   "attribute_data": [],
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "for the corpus",
+   "id": 1,
+   "name": "Golden project",
+   "status": "A"
+  },
+  "function": "add_project",
+  "label": "add_project",
+  "request": {
+   "project": {
+    "description": "for the corpus",
+    "name": "Golden project"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 0000",
+   "faultstring": "A Project with the name \"Golden project\" already exists"
+  },
+  "function": "add_project",
+  "label": "add_project_duplicate",
+  "request": {
+   "project": {
+    "name": "Golden project"
+   }
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attribute_data": [],
+   "attributes": [],
+   "children": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "for the corpus",
+   "id": 1,
+   "name": "Golden project",
+   "nav_only": false,
+   "networks": [],
+   "owners": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "edit": "Y",
+     "project_id": 1,
+     "project_name": "Golden project",
+     "share": "Y",
+     "type": "PROJECT",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "parent_id": null,
+   "projects": [],
+   "status": "A"
+  },
+  "function": "get_project",
+  "label": "get_project",
+  "request": {
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Project 99999 not found"
+  },
+  "function": "get_project",
+  "label": "get_project_missing",
+  "request": {
+   "project_id": 99999
+  },
+  "status": 500
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Project None not found"
+  },
+  "function": "get_project",
+  "label": "get_project_no_arguments",
+  "request": {},
+  "status": 500
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:37",
+    "created_by": 1,
+    "description": "for the corpus",
+    "id": 1,
+    "name": "Golden project",
+    "status": "A"
+   }
+  ],
+  "function": "get_projects",
+  "label": "get_projects",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": {},
+   "attribute_data": [],
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "updated",
+   "id": 1,
+   "name": "Golden project",
+   "status": "A"
+  },
+  "function": "update_project",
+  "label": "update_project",
+  "request": {
+   "project": {
+    "description": "updated",
+    "id": 1,
+    "name": "Golden project"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": null,
+   "description": "d",
+   "id": 1,
+   "name": "Golden network",
+   "ref_key": null,
+   "types": []
+  },
+  "function": "add_network",
+  "label": "add_network",
+  "request": {
+   "net": {
+    "description": "d",
+    "links": [
+     {
+      "id": -1,
+      "name": "l1",
+      "node_1_id": -1,
+      "node_2_id": -2
+     }
+    ],
+    "name": "Golden network",
+    "nodes": [
+     {
+      "attributes": [
+       {
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "id": -1
+       }
+      ],
+      "id": -1,
+      "name": "n1",
+      "x": "1",
+      "y": "2"
+     },
+     {
+      "id": -2,
+      "name": "n2",
+      "x": "3",
+      "y": "4"
+     }
+    ],
+    "project_id": 1,
+    "scenarios": [
+     {
+      "description": "base scenario",
+      "name": "base",
+      "resourcescenarios": [
+       {
+        "dataset": {
+         "metadata": {
+          "source": "corpus"
+         },
+         "name": "ds1",
+         "type": "scalar",
+         "unit_id": 1,
+         "value": "5"
+        },
+        "resource_attr_id": -1
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [
+      {
+       "dataset": {
+        "cr_date": "2026-11-20 15:46:37",
+        "created_by": 1,
+        "hash": 6257577930587988129,
+        "hidden": "N",
+        "id": 1,
+        "metadata": {},
+        "name": "ds1",
+        "type": "scalar",
+        "unit_id": 1,
+        "value": 5
+       },
+       "dataset_id": 1,
+       "resource_attr_id": 1,
+       "resourceattr": {
+        "attr": {
+         "description": null,
+         "id": 1,
+         "name": "Flow"
+        },
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "group_id": null,
+        "id": 1,
+        "link_id": null,
+        "network_id": null,
+        "node_id": 1,
+        "ref_key": "NODE"
+       },
+       "scenario_id": 1
+      }
+     ],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network_no_data",
+  "request": {
+   "include_data": "N",
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": null,
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "d",
+   "id": 1,
+   "layout": null,
+   "links": [
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "l1",
+     "network": null,
+     "network_id": 1,
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "attributes": [
+      {
+       "attr_id": 1,
+       "attr_is_var": "N",
+       "cr_date": "2026-11-20 15:46:37",
+       "dimension_id": 1,
+       "group_id": null,
+       "id": 1,
+       "link_id": null,
+       "name": "Flow",
+       "network_id": null,
+       "node_id": 1,
+       "ref_key": "NODE"
+      }
+     ],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 1,
+     "layout": null,
+     "name": "n1",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "attributes": [],
+     "cr_date": "2026-11-20 15:46:37",
+     "description": null,
+     "id": 2,
+     "layout": null,
+     "name": "n2",
+     "network": null,
+     "network_id": 1,
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "projection": null,
+   "resourcegroups": [],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "description": "base scenario",
+     "end_time": null,
+     "id": 1,
+     "layout": null,
+     "locked": "N",
+     "name": "base",
+     "network": null,
+     "network_id": 1,
+     "parent_id": null,
+     "resourcegroupitems": [],
+     "resourcescenarios": [
+      {
+       "dataset": {
+        "cr_date": "2026-11-20 15:46:37",
+        "created_by": 1,
+        "hash": 6257577930587988129,
+        "hidden": "N",
+        "id": 1,
+        "metadata": {},
+        "name": "ds1",
+        "type": "scalar",
+        "unit_id": 1,
+        "value": 5
+       },
+       "dataset_id": 1,
+       "resource_attr_id": 1,
+       "resourceattr": {
+        "attr": {
+         "description": null,
+         "id": 1,
+         "name": "Flow"
+        },
+        "attr_id": 1,
+        "attr_is_var": "N",
+        "group_id": null,
+        "id": 1,
+        "link_id": null,
+        "network_id": null,
+        "node_id": 1,
+        "ref_key": "NODE"
+       },
+       "scenario_id": 1
+      }
+     ],
+     "start_time": null,
+     "status": "A",
+     "time_step": null
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "get_network",
+  "label": "get_network_with_attributes",
+  "request": {
+   "include_attributes": "Y",
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "HydraError 300",
+   "faultstring": "Network (network_id=99999) not found."
+  },
+  "function": "get_network",
+  "label": "get_network_missing",
+  "request": {
+   "network_id": 99999
+  },
+  "status": 500
+ },
+ {
+  "body": [
+   {
+    "appdata": null,
+    "attributes": [],
+    "cr_date": "2026-11-20 15:46:37",
+    "created_by": 1,
+    "description": "d",
+    "id": 1,
+    "layout": null,
+    "links": [
+     {
+      "attributes": [],
+      "cr_date": "2026-11-20 15:46:37",
+      "description": null,
+      "id": 1,
+      "layout": null,
+      "name": "l1",
+      "network": null,
+      "network_id": 1,
+      "node_1_id": 1,
+      "node_2_id": 2,
+      "status": "A",
+      "types": []
+     }
+    ],
+    "name": "Golden network",
+    "nodes": [
+     {
+      "attributes": [],
+      "cr_date": "2026-11-20 15:46:37",
+      "description": null,
+      "id": 1,
+      "layout": null,
+      "name": "n1",
+      "network": null,
+      "network_id": 1,
+      "status": "A",
+      "types": [],
+      "x": 1.0,
+      "y": 2.0
+     },
+     {
+      "attributes": [],
+      "cr_date": "2026-11-20 15:46:37",
+      "description": null,
+      "id": 2,
+      "layout": null,
+      "name": "n2",
+      "network": null,
+      "network_id": 1,
+      "status": "A",
+      "types": [],
+      "x": 3.0,
+      "y": 4.0
+     }
+    ],
+    "owners": [
+     {
+      "cr_date": "2026-11-20 15:46:37",
+      "edit": "Y",
+      "network_id": 1,
+      "share": "Y",
+      "user_id": 1,
+      "view": "Y"
+     }
+    ],
+    "project_id": 1,
+    "projection": null,
+    "resourcegroups": [],
+    "scenarios": [
+     {
+      "cr_date": "2026-11-20 15:46:37",
+      "created_by": 1,
+      "description": "base scenario",
+      "end_time": null,
+      "id": 1,
+      "layout": null,
+      "locked": "N",
+      "name": "base",
+      "network": null,
+      "network_id": 1,
+      "parent_id": null,
+      "resourcegroupitems": [],
+      "resourcescenarios": [],
+      "start_time": null,
+      "status": "A",
+      "time_step": null
+     }
+    ],
+    "status": "A",
+    "types": []
+   }
+  ],
+  "function": "get_networks",
+  "label": "get_networks",
+  "request": {
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [
+    {
+     "attr_id": 1,
+     "attr_is_var": "N",
+     "cr_date": "2026-11-20 15:46:37",
+     "id": 1,
+     "name": "Flow",
+     "ref_id": 1,
+     "ref_key": "NODE"
+    }
+   ],
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "",
+   "id": 1,
+   "name": "n1",
+   "status": "A",
+   "types": [],
+   "x": 1.0,
+   "y": 2.0
+  },
+  "function": "get_node",
+  "label": "get_node",
+  "request": {
+   "node_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "",
+   "id": 1,
+   "name": "l1",
+   "node_1_id": 1,
+   "node_2_id": 2,
+   "status": "A",
+   "types": []
+  },
+  "function": "get_link",
+  "label": "get_link",
+  "request": {
+   "link_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "base scenario",
+   "end_time": null,
+   "id": 1,
+   "layout": null,
+   "locked": "N",
+   "name": "base",
+   "network_id": 1,
+   "parent_id": null,
+   "resourcegroupitems": [],
+   "resourcescenarios": [],
+   "start_time": null,
+   "status": "A",
+   "time_step": null
+  },
+  "function": "get_scenario",
+  "label": "get_scenario",
+  "request": {
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "hidden": "N",
+   "id": 1,
+   "metadata": "{\"source\": \"corpus\", \"user_id\": \"1\"}",
+   "name": "ds1",
+   "type": "scalar",
+   "unit_id": 1,
+   "value": "5"
+  },
+  "function": "get_dataset",
+  "label": "get_dataset",
+  "request": {
+   "dataset_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "added",
+   "id": 3,
+   "name": "n3",
+   "status": "A",
+   "types": [],
+   "x": 5.0,
+   "y": 6.0
+  },
+  "function": "add_node",
+  "label": "add_node",
+  "request": {
+   "network_id": 1,
+   "node": {
+    "description": "added",
+    "name": "n3",
+    "x": 5.0,
+    "y": 6.0
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [
+    {
+     "attr_id": 1,
+     "attr_is_var": "N",
+     "cr_date": "2026-11-20 15:46:37",
+     "id": 1,
+     "name": "Flow",
+     "ref_id": 1,
+     "ref_key": "NODE"
+    }
+   ],
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "",
+   "id": 1,
+   "name": "n1 renamed",
+   "status": "A",
+   "types": [],
+   "x": 1.0,
+   "y": 2.0
+  },
+  "function": "update_node",
+  "label": "update_node",
+  "request": {
+   "node": {
+    "id": 1,
+    "name": "n1 renamed",
+    "x": 1.0,
+    "y": 2.0
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": [],
+  "function": "get_templates",
+  "label": "get_templates",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "a rule",
+   "format": "text",
+   "id": 1,
+   "name": "r1",
+   "owners": [
+    {
+     "user_id": 1
+    }
+   ],
+   "project_id": 1,
+   "ref_key": "PROJECT",
+   "status": "A",
+   "types": [],
+   "value": "x = 1"
+  },
+  "function": "add_rule",
+  "label": "add_rule",
+  "request": {
+   "rule": {
+    "description": "a rule",
+    "name": "r1",
+    "ref_id": 1,
+    "ref_key": "PROJECT",
+    "value": "x = 1"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 3,
+    "name": "Volume",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   }
+  ],
+  "function": "get_all_attributes",
+  "label": "get_all_attributes",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:36",
+   "description": null,
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "get_attribute_by_id",
+  "label": "get_attribute_by_id",
+  "request": {
+   "attr_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   },
+   {
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": null,
+    "id": 2,
+    "name": "Level",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   }
+  ],
+  "function": "get_attributes_by_id",
+  "label": "get_attributes_by_id",
+  "request": {
+   "attr_ids": [
+    1,
+    2
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "id": 1,
+    "name": "Length",
+    "units": [
+     {
+      "abbr": "\u00c5",
+      "abbreviation": "\u00c5",
+      "cf": 0,
+      "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+      "dimension_id": 1,
+      "id": 1,
+      "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+      "lf": 1e-10,
+      "name": "angstr\u00f6m"
+     },
+     {
+      "abbr": "AU",
+      "abbreviation": "AU",
+      "cf": 0,
+      "description": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+      "dimension_id": 1,
+      "id": 2,
+      "info": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+      "lf": 149598550000,
+      "name": "astronomical unit"
+     },
+     {
+      "abbr": "cm",
+      "abbreviation": "cm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 3,
+      "lf": 0.01,
+      "name": "centimetre"
+     },
+     {
+      "abbr": "dm",
+      "abbreviation": "dm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 4,
+      "lf": 0.1,
+      "name": "decimetre"
+     },
+     {
+      "abbr": "fm",
+      "abbreviation": "fm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 5,
+      "lf": 1e-15,
+      "name": "femtometre"
+     },
+     {
+      "abbr": "ft",
+      "abbreviation": "ft",
+      "cf": 0,
+      "description": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+      "dimension_id": 1,
+      "id": 6,
+      "info": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+      "lf": 0.3048,
+      "name": "foot"
+     },
+     {
+      "abbr": "hm",
+      "abbreviation": "hm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 7,
+      "lf": 100,
+      "name": "hectometre"
+     },
+     {
+      "abbr": "in",
+      "abbreviation": "in",
+      "cf": 0,
+      "description": "The international inch is defined to be precisely 25.4 mm",
+      "dimension_id": 1,
+      "id": 8,
+      "info": "The international inch is defined to be precisely 25.4 mm",
+      "lf": 0.0254,
+      "name": "inch"
+     },
+     {
+      "abbr": "km",
+      "abbreviation": "km",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 9,
+      "lf": 1000,
+      "name": "kilometre"
+     },
+     {
+      "abbr": "ly",
+      "abbreviation": "ly",
+      "cf": 0,
+      "description": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+      "dimension_id": 1,
+      "id": 10,
+      "info": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+      "lf": 9460528405000000,
+      "name": "light-year"
+     },
+     {
+      "abbr": "m",
+      "abbreviation": "m",
+      "cf": 0,
+      "description": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+      "dimension_id": 1,
+      "id": 11,
+      "info": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+      "lf": 1,
+      "name": "metre"
+     },
+     {
+      "abbr": "\u00b5m",
+      "abbreviation": "\u00b5m",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 12,
+      "lf": 1e-06,
+      "name": "micrometre"
+     },
+     {
+      "abbr": "mi",
+      "abbreviation": "mi",
+      "cf": 0,
+      "description": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+      "dimension_id": 1,
+      "id": 13,
+      "info": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+      "lf": 1609.344,
+      "name": "mile"
+     },
+     {
+      "abbr": "nmi",
+      "abbreviation": "nmi",
+      "cf": 0,
+      "description": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+      "dimension_id": 1,
+      "id": 14,
+      "info": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+      "lf": 1852,
+      "name": "mile(nautical)"
+     },
+     {
+      "abbr": "mm",
+      "abbreviation": "mm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 15,
+      "lf": 0.001,
+      "name": "millimetre"
+     },
+     {
+      "abbr": "nm",
+      "abbreviation": "nm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 16,
+      "lf": 1e-09,
+      "name": "nanometre"
+     },
+     {
+      "abbr": "pc",
+      "abbreviation": "pc",
+      "cf": 0,
+      "description": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+      "dimension_id": 1,
+      "id": 17,
+      "info": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+      "lf": 30856776000000000,
+      "name": "parsec"
+     },
+     {
+      "abbr": "pm",
+      "abbreviation": "pm",
+      "cf": 0,
+      "dimension_id": 1,
+      "id": 18,
+      "lf": 1e-12,
+      "name": "picometre"
+     },
+     {
+      "abbr": "yd",
+      "abbreviation": "yd",
+      "cf": 0,
+      "description": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+      "dimension_id": 1,
+      "id": 19,
+      "info": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+      "lf": 0.9144,
+      "name": "yard"
+     }
+    ]
+   },
+   {
+    "id": 2,
+    "name": "Area",
+    "units": [
+     {
+      "abbr": "m^2",
+      "abbreviation": "m^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 20,
+      "lf": 1,
+      "name": "square metre"
+     },
+     {
+      "abbr": "km^2",
+      "abbreviation": "km^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 21,
+      "lf": 1000000,
+      "name": "square kilometre"
+     },
+     {
+      "abbr": "a",
+      "abbreviation": "a",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 22,
+      "lf": 100,
+      "name": "are"
+     },
+     {
+      "abbr": "ac",
+      "abbreviation": "ac",
+      "cf": 0,
+      "description": "International acre.",
+      "dimension_id": 2,
+      "id": 23,
+      "info": "International acre.",
+      "lf": 4046.8564224,
+      "name": "acre"
+     },
+     {
+      "abbr": "ac (US)",
+      "abbreviation": "ac (US)",
+      "cf": 0,
+      "description": "United States survey acre.",
+      "dimension_id": 2,
+      "id": 24,
+      "info": "United States survey acre.",
+      "lf": 4046.87261,
+      "name": "acre(US)"
+     },
+     {
+      "abbr": "ha",
+      "abbreviation": "ha",
+      "cf": 0,
+      "description": "Commonly used for measuring land area.",
+      "dimension_id": 2,
+      "id": 25,
+      "info": "Commonly used for measuring land area.",
+      "lf": 10000,
+      "name": "hectare"
+     },
+     {
+      "abbr": "yd^2",
+      "abbreviation": "yd^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 26,
+      "lf": 0.83612736,
+      "name": "square yard"
+     },
+     {
+      "abbr": "ft^2",
+      "abbreviation": "ft^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 27,
+      "lf": 0.09290304,
+      "name": "square foot"
+     },
+     {
+      "abbr": "in^2",
+      "abbreviation": "in^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 28,
+      "lf": 0.00064516,
+      "name": "square inch"
+     },
+     {
+      "abbr": "mi^2",
+      "abbreviation": "mi^2",
+      "cf": 0,
+      "dimension_id": 2,
+      "id": 29,
+      "lf": 2589988.110336,
+      "name": "square mile"
+     }
+    ]
+   },
+   {
+    "id": 3,
+    "name": "Area Density",
+    "units": [
+     {
+      "abbr": "kg m^-2",
+      "abbreviation": "kg m^-2",
+      "cf": 0,
+      "dimension_id": 3,
+      "id": 30,
+      "lf": 1,
+      "name": "kilograms per square metre"
+     },
+     {
+      "abbr": "t ac^-1",
+      "abbreviation": "t ac^-1",
+      "cf": 0.0,
+      "dimension_id": 3,
+      "id": 31,
+      "lf": 4.0469,
+      "name": "tonnes per acre"
+     },
+     {
+      "abbr": "t ha^-1",
+      "abbreviation": "t ha^-1",
+      "cf": 0.0,
+      "dimension_id": 3,
+      "id": 32,
+      "lf": 10.0,
+      "name": "tonnes per hectare"
+     }
+    ]
+   },
+   {
+    "id": 4,
+    "name": "Volume",
+    "units": [
+     {
+      "abbr": "bbl",
+      "abbreviation": "bbl",
+      "cf": 0,
+      "description": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+      "dimension_id": 4,
+      "id": 33,
+      "info": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+      "lf": 0.158987295,
+      "name": "barrel(oil)"
+     },
+     {
+      "abbr": "cl",
+      "abbreviation": "cl",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 34,
+      "lf": 1e-05,
+      "name": "centilitre"
+     },
+     {
+      "abbr": "cm^3",
+      "abbreviation": "cm^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 35,
+      "lf": 1e-06,
+      "name": "cubic centimetre"
+     },
+     {
+      "abbr": "dm^3",
+      "abbreviation": "dm^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 36,
+      "lf": 0.001,
+      "name": "cubic decimetre"
+     },
+     {
+      "abbr": "hm^3",
+      "abbreviation": "hm^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 37,
+      "lf": 1000000.0,
+      "name": "cubic hectometre"
+     },
+     {
+      "abbr": "ft^3",
+      "abbreviation": "ft^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 38,
+      "lf": 0.028316846592,
+      "name": "cubic foot"
+     },
+     {
+      "abbr": "in^3",
+      "abbreviation": "in^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 39,
+      "lf": 1.6387064e-05,
+      "name": "cubic inch"
+     },
+     {
+      "abbr": "m^3",
+      "abbreviation": "m^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 40,
+      "lf": 1,
+      "name": "cubic metre"
+     },
+     {
+      "abbr": "mcum",
+      "abbreviation": "mcum",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 41,
+      "lf": 1000000,
+      "name": "million cubic metre"
+     },
+     {
+      "abbr": "mm^3",
+      "abbreviation": "mm^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 42,
+      "lf": 1e-09,
+      "name": "cubic millimetre"
+     },
+     {
+      "abbr": "yd^3",
+      "abbreviation": "yd^3",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 43,
+      "lf": 0.764554857984,
+      "name": "cubic yard"
+     },
+     {
+      "abbr": "dl",
+      "abbreviation": "dl",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 44,
+      "lf": 0.0001,
+      "name": "decilitre"
+     },
+     {
+      "abbr": "fl oz",
+      "abbreviation": "fl oz",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 45,
+      "lf": 2.9574e-05,
+      "name": "fluid ounce(US)"
+     },
+     {
+      "abbr": "gal",
+      "abbreviation": "gal",
+      "cf": 0,
+      "description": "US liquid gallon is 231 in^3 or 128 fl oz or 3.785411784 L.",
+      "dimension_id": 4,
+      "id": 46,
+      "info": "US liquid gallon is 231 in^3 or 128 fl oz or 3.785411784 L.",
+      "lf": 0.003785411784,
+      "name": "gallon, liquid(US)"
+     },
+     {
+      "abbr": "Ml",
+      "abbreviation": "Ml",
+      "cf": 0,
+      "description": "A megalitre is a unit used in water management (1 Ml = 10^3 m^3).",
+      "dimension_id": 4,
+      "id": 47,
+      "info": "A megalitre is a unit used in water management (1 Ml = 10^3 m^3).",
+      "lf": 1000,
+      "name": "megalitre"
+     },
+     {
+      "abbr": "l",
+      "abbreviation": "l",
+      "cf": 0,
+      "description": "A litre is defined as a special name for a cubic decimetre (1 L = 1 dm^3).",
+      "dimension_id": 4,
+      "id": 48,
+      "info": "A litre is defined as a special name for a cubic decimetre (1 L = 1 dm^3).",
+      "lf": 0.001,
+      "name": "litre"
+     },
+     {
+      "abbr": "ml",
+      "abbreviation": "ml",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 49,
+      "lf": 1e-06,
+      "name": "millilitre"
+     },
+     {
+      "abbr": "pt",
+      "abbreviation": "pt",
+      "cf": 0,
+      "dimension_id": 4,
+      "id": 50,
+      "lf": 0.000473176475,
+      "name": "pint, liquid(US)"
+     },
+     {
+      "abbr": "ac-ft",
+      "abbreviation": "ac-ft",
+      "cf": 0,
+      "description": "An acre foot is the volume of water that covers one acre in one foot. This unit is popular among irrigation people in the US.",
+      "dimension_id": 4,
+      "id": 51,
+      "info": "An acre foot is the volume of water that covers one acre in one foot. This unit is popular among irrigation people in the US.",
+      "lf": 1.23348184,
+      "name": "acre-foot"
+     },
+     {
+      "abbr": "ac-in",
+      "abbreviation": "ac-in",
+      "cf": 0,
+      "description": "See acre-foot.",
+      "dimension_id": 4,
+      "id": 52,
+      "info": "See acre-foot.",
+      "lf": 0.102790153,
+      "name": "acre-inch"
+     }
+    ]
+   },
+   {
+    "id": 5,
+    "name": "Angle",
+    "units": [
+     {
+      "abbr": "\u00b0",
+      "abbreviation": "\u00b0",
+      "cf": 0,
+      "description": "Is a measurement of plane angle, representing 1/360 of a full rotation",
+      "dimension_id": 5,
+      "id": 53,
+      "info": "Is a measurement of plane angle, representing 1/360 of a full rotation",
+      "lf": 1,
+      "name": "degree"
+     },
+     {
+      "abbr": "grd",
+      "abbreviation": "grd",
+      "cf": 0,
+      "description": "One grad equals 9/10 of a degree or PI/200 of a radian",
+      "dimension_id": 5,
+      "id": 54,
+      "info": "One grad equals 9/10 of a degree or PI/200 of a radian",
+      "lf": 0.9,
+      "name": "grad or gon"
+     },
+     {
+      "abbr": "rad",
+      "abbreviation": "rad",
+      "cf": 0,
+      "description": "1 rad=180/PI ",
+      "dimension_id": 5,
+      "id": 55,
+      "info": "1 rad=180/PI ",
+      "lf": 57.29577951,
+      "name": "radian"
+     },
+     {
+      "abbr": "'",
+      "abbreviation": "'",
+      "cf": 0,
+      "description": "1\u00b0=1/60     ",
+      "dimension_id": 5,
+      "id": 56,
+      "info": "1\u00b0=1/60     ",
+      "lf": 0.0166666666,
+      "name": "minutes"
+     },
+     {
+      "abbr": "''",
+      "abbreviation": "''",
+      "cf": 0,
+      "description": "1\u00b0=1/3600   ",
+      "dimension_id": 5,
+      "id": 57,
+      "info": "1\u00b0=1/3600   ",
+      "lf": 0.00027777777778,
+      "name": "seconds"
+     }
+    ]
+   },
+   {
+    "id": 6,
+    "name": "Speed",
+    "units": [
+     {
+      "abbr": "m s^-1",
+      "abbreviation": "m s^-1",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 58,
+      "lf": 1,
+      "name": "metre/second"
+     },
+     {
+      "abbr": "fph",
+      "abbreviation": "fph",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 59,
+      "lf": 8.4666666666e-05,
+      "name": "foot/hour"
+     },
+     {
+      "abbr": "ipm",
+      "abbreviation": "ipm",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 60,
+      "lf": 0.00042333333333,
+      "name": "inch/minute"
+     },
+     {
+      "abbr": "fpm",
+      "abbreviation": "fpm",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 61,
+      "lf": 0.00508,
+      "name": "foot/minute"
+     },
+     {
+      "abbr": "ips",
+      "abbreviation": "ips",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 62,
+      "lf": 0.0254,
+      "name": "inch/second"
+     },
+     {
+      "abbr": "km h^-1",
+      "abbreviation": "km h^-1",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 63,
+      "lf": 0.27777777777778,
+      "name": "kilometre/hour"
+     },
+     {
+      "abbr": "fps",
+      "abbreviation": "fps",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 64,
+      "lf": 0.3048,
+      "name": "foot/second"
+     },
+     {
+      "abbr": "mph",
+      "abbreviation": "mph",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 65,
+      "lf": 0.44704,
+      "name": "mile/hour"
+     },
+     {
+      "abbr": "mm mon^-1",
+      "abbreviation": "mm mon^-1",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 66,
+      "lf": 2592000000,
+      "name": "millimetre/month"
+     },
+     {
+      "abbr": "kn",
+      "abbreviation": "kn",
+      "cf": 0,
+      "description": "Knot is a unit of speed, equal to one nautical mile per hour.",
+      "dimension_id": 6,
+      "id": 67,
+      "info": "Knot is a unit of speed, equal to one nautical mile per hour.",
+      "lf": 0.514444,
+      "name": "knot"
+     },
+     {
+      "abbr": "mpm",
+      "abbreviation": "mpm",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 68,
+      "lf": 26.8224,
+      "name": "mile/minute"
+     },
+     {
+      "abbr": "mps",
+      "abbreviation": "mps",
+      "cf": 0,
+      "dimension_id": 6,
+      "id": 69,
+      "lf": 1609.344,
+      "name": "mile/second"
+     },
+     {
+      "abbr": "c",
+      "abbreviation": "c",
+      "cf": 0,
+      "description": "The speed of light in a vacuum is an important physical constant denoted by the letter c for constant or the Latin word celeritas meaning 'swiftness'. It is the speed of all electromagnetic radiation, including visible light, in a vacuum. More generally, it is the speed of anything having zero rest mass.",
+      "dimension_id": 6,
+      "id": 70,
+      "info": "The speed of light in a vacuum is an important physical constant denoted by the letter c for constant or the Latin word celeritas meaning 'swiftness'. It is the speed of all electromagnetic radiation, including visible light, in a vacuum. More generally, it is the speed of anything having zero rest mass.",
+      "lf": 299792458.0,
+      "name": "speed of light in vacuum"
+     }
+    ]
+   },
+   {
+    "id": 7,
+    "name": "Time",
+    "units": [
+     {
+      "abbr": "day",
+      "abbreviation": "day",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 71,
+      "lf": 86400,
+      "name": "day"
+     },
+     {
+      "abbr": "h",
+      "abbreviation": "h",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 72,
+      "lf": 3600,
+      "name": "hour"
+     },
+     {
+      "abbr": "min",
+      "abbreviation": "min",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 73,
+      "lf": 60,
+      "name": "minute"
+     },
+     {
+      "abbr": "mon",
+      "abbreviation": "mon",
+      "cf": 0,
+      "description": "Here: 1 month =  1/12 year.              January = 31 days              February, 28 days, 29 in leap years, or 30 on certain occasions in related calendars             March, 31 days             April, 30 days             May, 31 days             June, 30 days             July, 31 days             August, 31 days             September, 30 days             October, 31 days             November, 30 days             December, 31 days",
+      "dimension_id": 7,
+      "id": 74,
+      "info": "Here: 1 month =  1/12 year.              January = 31 days              February, 28 days, 29 in leap years, or 30 on certain occasions in related calendars             March, 31 days             April, 30 days             May, 31 days             June, 30 days             July, 31 days             August, 31 days             September, 30 days             October, 31 days             November, 30 days             December, 31 days",
+      "lf": 2629743.8328,
+      "name": "month"
+     },
+     {
+      "abbr": "s",
+      "abbreviation": "s",
+      "cf": 0,
+      "description": "The second is the SI base unit of time and is defined as the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium-133 atom. This definition refers to a caesium atom at rest at a temperature of 0 K",
+      "dimension_id": 7,
+      "id": 75,
+      "info": "The second is the SI base unit of time and is defined as the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium-133 atom. This definition refers to a caesium atom at rest at a temperature of 0 K",
+      "lf": 1,
+      "name": "second"
+     },
+     {
+      "abbr": "ms",
+      "abbreviation": "ms",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 76,
+      "lf": 0.001,
+      "name": "millisecond"
+     },
+     {
+      "abbr": "\u00b5s",
+      "abbreviation": "\u00b5s",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 77,
+      "lf": 1e-06,
+      "name": "microsecond"
+     },
+     {
+      "abbr": "ns",
+      "abbreviation": "ns",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 78,
+      "lf": 1e-09,
+      "name": "nanosecond"
+     },
+     {
+      "abbr": "ps",
+      "abbreviation": "ps",
+      "cf": 0,
+      "dimension_id": 7,
+      "id": 79,
+      "lf": 1e-12,
+      "name": "picosecond"
+     },
+     {
+      "abbr": "yr",
+      "abbreviation": "yr",
+      "cf": 0,
+      "description": "Here: 1 year = 365.242199 days.",
+      "dimension_id": 7,
+      "id": 80,
+      "info": "Here: 1 year = 365.242199 days.",
+      "lf": 31556925.9936,
+      "name": "year"
+     }
+    ]
+   },
+   {
+    "id": 8,
+    "name": "Energy",
+    "units": [
+     {
+      "abbr": "BTU",
+      "abbreviation": "BTU",
+      "cf": 0,
+      "description": "The British thermal unit (BTU or Btu) is a unit of energy used in the United States. In most other areas, it has been replaced by the SI unit of energy, the joule (J). A Btu is defined as the amount of heat required to raise the temperature of one pound avoirdupois of water by one degree Fahrenheit. 143 Btu is required to melt a pound of ice. As is the case with the calorie, several different definitions of the Btu exist, here ISO BTU is used  1 ISO BTU = 1055.056 J",
+      "dimension_id": 8,
+      "id": 81,
+      "info": "The British thermal unit (BTU or Btu) is a unit of energy used in the United States. In most other areas, it has been replaced by the SI unit of energy, the joule (J). A Btu is defined as the amount of heat required to raise the temperature of one pound avoirdupois of water by one degree Fahrenheit. 143 Btu is required to melt a pound of ice. As is the case with the calorie, several different definitions of the Btu exist, here ISO BTU is used  1 ISO BTU = 1055.056 J",
+      "lf": 1055.056,
+      "name": "BTU(IT)"
+     },
+     {
+      "abbr": "cal",
+      "abbreviation": "cal",
+      "cf": 0,
+      "description": "The small calorie or gram calorie approximates the energy needed to increase the temperature of 1 g of water by 1C. Here the definition adopted by the Fifth International Conference on Properties of Steam (London, July 1956) is used. 1 cal = 4.1868 J exactly.",
+      "dimension_id": 8,
+      "id": 82,
+      "info": "The small calorie or gram calorie approximates the energy needed to increase the temperature of 1 g of water by 1C. Here the definition adopted by the Fifth International Conference on Properties of Steam (London, July 1956) is used. 1 cal = 4.1868 J exactly.",
+      "lf": 4.1868,
+      "name": "calorie(IT)"
+     },
+     {
+      "abbr": "eV",
+      "abbreviation": "eV",
+      "cf": 0,
+      "description": "The electronvolt is the amount of kinetic energy gained by a single unbound electron when it passes through an electrostatic potential difference of one volt, in vacuum",
+      "dimension_id": 8,
+      "id": 83,
+      "info": "The electronvolt is the amount of kinetic energy gained by a single unbound electron when it passes through an electrostatic potential difference of one volt, in vacuum",
+      "lf": 1.60217733e-19,
+      "name": "electronvolt"
+     },
+     {
+      "abbr": "erg",
+      "abbreviation": "erg",
+      "cf": 0,
+      "description": "An erg is the unit of energy and mechanical work in the centimetre-gram-second (CGS) system of units. Its name is derived from the Greek word meaning 'work'. The erg is a quite small unit, equal to a force of one dyne exerted for a distance of one centimetre",
+      "dimension_id": 8,
+      "id": 84,
+      "info": "An erg is the unit of energy and mechanical work in the centimetre-gram-second (CGS) system of units. Its name is derived from the Greek word meaning 'work'. The erg is a quite small unit, equal to a force of one dyne exerted for a distance of one centimetre",
+      "lf": 1e-07,
+      "name": "erg"
+     },
+     {
+      "abbr": "GJ",
+      "abbreviation": "GJ",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 85,
+      "lf": 1000000000.0,
+      "name": "gigajoule"
+     },
+     {
+      "abbr": "hph",
+      "abbreviation": "hph",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 86,
+      "lf": 2684520,
+      "name": "horsepower-hours"
+     },
+     {
+      "abbr": "J",
+      "abbreviation": "J",
+      "cf": 0,
+      "description": "The joule is a derived unit defined as the work done or energy required, to exert a force of one newton for a distance of one metre, so the same quantity may be referred to as a newton metre or newton-metre with the symbol N\u00b7m. However, the newton metre is usually used as a measure of torque, not energy",
+      "dimension_id": 8,
+      "id": 87,
+      "info": "The joule is a derived unit defined as the work done or energy required, to exert a force of one newton for a distance of one metre, so the same quantity may be referred to as a newton metre or newton-metre with the symbol N\u00b7m. However, the newton metre is usually used as a measure of torque, not energy",
+      "lf": 1,
+      "name": "joule"
+     },
+     {
+      "abbr": "kJ",
+      "abbreviation": "kJ",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 88,
+      "lf": 1000,
+      "name": "kilojoule"
+     },
+     {
+      "abbr": "kcal",
+      "abbreviation": "kcal",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 89,
+      "lf": 4184.0,
+      "name": "kilocalorie"
+     },
+     {
+      "abbr": "Wh",
+      "abbreviation": "Wh",
+      "cf": 0,
+      "description": "One watt-hour is equivalent to one watt of power used for one hour. This is equivalent to 3,600 joules. For example, a sixty watt light bulb uses 60 watt-hours of energy every hour",
+      "dimension_id": 8,
+      "id": 90,
+      "info": "One watt-hour is equivalent to one watt of power used for one hour. This is equivalent to 3,600 joules. For example, a sixty watt light bulb uses 60 watt-hours of energy every hour",
+      "lf": 3600,
+      "name": "watt-hour"
+     },
+     {
+      "abbr": "kWh",
+      "abbreviation": "kWh",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 91,
+      "lf": 3600000,
+      "name": "kilowatt-hour"
+     },
+     {
+      "abbr": "MWh",
+      "abbreviation": "MWh",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 92,
+      "lf": 3600000000,
+      "name": "Megawatt-hour"
+     },
+     {
+      "abbr": "GWh",
+      "abbreviation": "GWh",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 93,
+      "lf": 3600000000000,
+      "name": "Gigawatt-hour"
+     },
+     {
+      "abbr": "MJ",
+      "abbreviation": "MJ",
+      "cf": 0,
+      "dimension_id": 8,
+      "id": 94,
+      "lf": 1000000.0,
+      "name": "megajoule"
+     }
+    ]
+   },
+   {
+    "id": 9,
+    "name": "Force",
+    "units": [
+     {
+      "abbr": "dyn",
+      "abbreviation": "dyn",
+      "cf": 0,
+      "description": "The dyne is a unit of force specified in the centimetre-gram-second (cgs) system of units. One dyne is equal to exactly 10-5 newtons. The dyne can be defined as 'the force required to accelerate a mass of one gram at a rate of one centimetre per second squared'",
+      "dimension_id": 9,
+      "id": 95,
+      "info": "The dyne is a unit of force specified in the centimetre-gram-second (cgs) system of units. One dyne is equal to exactly 10-5 newtons. The dyne can be defined as 'the force required to accelerate a mass of one gram at a rate of one centimetre per second squared'",
+      "lf": 1e-05,
+      "name": "dyne"
+     },
+     {
+      "abbr": "gf",
+      "abbreviation": "gf",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 96,
+      "lf": 0.00980665,
+      "name": "gram-force"
+     },
+     {
+      "abbr": "J m^-1",
+      "abbreviation": "J m^-1",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 97,
+      "lf": 1,
+      "name": "joule/metre"
+     },
+     {
+      "abbr": "kg m s^-2",
+      "abbreviation": "kg m s^-2",
+      "cf": 0,
+      "description": "Same as 1 newton",
+      "dimension_id": 9,
+      "id": 98,
+      "info": "Same as 1 newton",
+      "lf": 1,
+      "name": "kg\u00b7m/s^2"
+     },
+     {
+      "abbr": "kgf",
+      "abbreviation": "kgf",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 99,
+      "lf": 9.80665,
+      "name": "kilogram-force"
+     },
+     {
+      "abbr": "kp",
+      "abbreviation": "kp",
+      "cf": 0,
+      "description": "The deprecated unit kilogram-force (kgf) or kilopond (kp) is defined as the force exerted by one kilogram of mass in standard Earth gravity. Although the gravitational pull of the Earth varies as a function of position on earth, it is here defined as exactly 9.80665 m/s^2. So one kilogram-force is by definition equal to 9.80665 newtons",
+      "dimension_id": 9,
+      "id": 100,
+      "info": "The deprecated unit kilogram-force (kgf) or kilopond (kp) is defined as the force exerted by one kilogram of mass in standard Earth gravity. Although the gravitational pull of the Earth varies as a function of position on earth, it is here defined as exactly 9.80665 m/s^2. So one kilogram-force is by definition equal to 9.80665 newtons",
+      "lf": 9.80665,
+      "name": "kilopond"
+     },
+     {
+      "abbr": "kipf",
+      "abbreviation": "kipf",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 101,
+      "lf": 4448.2216152548,
+      "name": "kilopound-force"
+     },
+     {
+      "abbr": "lb ft s^-2",
+      "abbreviation": "lb ft s^-2",
+      "cf": 0,
+      "description": "Same as 1 poundal",
+      "dimension_id": 9,
+      "id": 102,
+      "info": "Same as 1 poundal",
+      "lf": 0.138254954376,
+      "name": "lb\u00b7ft/s^2"
+     },
+     {
+      "abbr": "N",
+      "abbreviation": "N",
+      "cf": 0,
+      "description": "A newton is the amount of force required to accelerate a mass of one kilogram at a rate of one metre per second squared. In addition, 1N is the force of gravity on a small apple on Earth",
+      "dimension_id": 9,
+      "id": 103,
+      "info": "A newton is the amount of force required to accelerate a mass of one kilogram at a rate of one metre per second squared. In addition, 1N is the force of gravity on a small apple on Earth",
+      "lf": 1,
+      "name": "newton"
+     },
+     {
+      "abbr": "ozf",
+      "abbreviation": "ozf",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 104,
+      "lf": 0.27801385095342,
+      "name": "ounce-force"
+     },
+     {
+      "abbr": "p",
+      "abbreviation": "p",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 105,
+      "lf": 0.00980665,
+      "name": "pond"
+     },
+     {
+      "abbr": "lbf",
+      "abbreviation": "lbf",
+      "cf": 0,
+      "description": "The pound-force is a non-SI unit of force or weight. The pound-force is equal to a mass of one avoirdupois pound (which is currently defined as exactly 0.45359237 kilogram) multiplied by the standard acceleration due to gravity on Earth. (The pound-force is thus roughly the force exerted due to gravity by a mass of one pound at the surface of the Earth)",
+      "dimension_id": 9,
+      "id": 106,
+      "info": "The pound-force is a non-SI unit of force or weight. The pound-force is equal to a mass of one avoirdupois pound (which is currently defined as exactly 0.45359237 kilogram) multiplied by the standard acceleration due to gravity on Earth. (The pound-force is thus roughly the force exerted due to gravity by a mass of one pound at the surface of the Earth)",
+      "lf": 4.448222,
+      "name": "pound-force"
+     },
+     {
+      "abbr": "pdl",
+      "abbreviation": "pdl",
+      "cf": 0,
+      "description": "The poundal is a non-SI unit of force. It is a part of the absolute foot-pound-second system of units, a coherent subsystem of English units introduced in 1879, and one of several specialized subsystems of mechanical units used as aids in calculations. It is defined as 1 lb\u00b7ft/s^2",
+      "dimension_id": 9,
+      "id": 107,
+      "info": "The poundal is a non-SI unit of force. It is a part of the absolute foot-pound-second system of units, a coherent subsystem of English units introduced in 1879, and one of several specialized subsystems of mechanical units used as aids in calculations. It is defined as 1 lb\u00b7ft/s^2",
+      "lf": 0.138254954376,
+      "name": "poundal"
+     },
+     {
+      "abbr": "tf",
+      "abbreviation": "tf",
+      "cf": 0,
+      "dimension_id": 9,
+      "id": 108,
+      "lf": 9806.65,
+      "name": "tonne-force(metric)"
+     }
+    ]
+   },
+   {
+    "id": 10,
+    "name": "Mass",
+    "units": [
+     {
+      "abbr": "carat",
+      "abbreviation": "carat",
+      "cf": 0,
+      "description": "The carat is a unit of mass used for gems, and equals 200 milligrams. The word derives from the Greek keration (fruit of the carob), via Arabic and Italian. Carob seeds were used as weights on precision scales because of their uniform weight. In the distant past, different countries each had their own carat, roughly equivalent to a carob seed",
+      "dimension_id": 10,
+      "id": 109,
+      "info": "The carat is a unit of mass used for gems, and equals 200 milligrams. The word derives from the Greek keration (fruit of the carob), via Arabic and Italian. Carob seeds were used as weights on precision scales because of their uniform weight. In the distant past, different countries each had their own carat, roughly equivalent to a carob seed",
+      "lf": 0.0002,
+      "name": "carat"
+     },
+     {
+      "abbr": "g",
+      "abbreviation": "g",
+      "cf": 0,
+      "dimension_id": 10,
+      "id": 110,
+      "lf": 0.001,
+      "name": "gram"
+     },
+     {
+      "abbr": "kg",
+      "abbreviation": "kg",
+      "cf": 0,
+      "description": "The kilogram is the unit of mass equal to the mass of the international prototype of kilogram. [1st CGPM (1889), 3rd CGPM (1901)]. It is the only SI unit that is still defined in relation to an artifact rather than to a fundamental physical property that can be reproduced in different laboratories.",
+      "dimension_id": 10,
+      "id": 111,
+      "info": "The kilogram is the unit of mass equal to the mass of the international prototype of kilogram. [1st CGPM (1889), 3rd CGPM (1901)]. It is the only SI unit that is still defined in relation to an artifact rather than to a fundamental physical property that can be reproduced in different laboratories.",
+      "lf": 1,
+      "name": "kilogram"
+     },
+     {
+      "abbr": "\u00b5g",
+      "abbreviation": "\u00b5g",
+      "cf": 0,
+      "dimension_id": 10,
+      "id": 112,
+      "lf": 1e-09,
+      "name": "microgram"
+     },
+     {
+      "abbr": "mg",
+      "abbreviation": "mg",
+      "cf": 0,
+      "dimension_id": 10,
+      "id": 113,
+      "lf": 1e-06,
+      "name": "milligram"
+     },
+     {
+      "abbr": "oz",
+      "abbreviation": "oz",
+      "cf": 0,
+      "description": "International avoirdupois ounce (most common). The abbreviation ''oz'' comes from the old Italian word ''onza'' (now spelled oncia), meaning ounce.",
+      "dimension_id": 10,
+      "id": 114,
+      "info": "International avoirdupois ounce (most common). The abbreviation ''oz'' comes from the old Italian word ''onza'' (now spelled oncia), meaning ounce.",
+      "lf": 0.02835,
+      "name": "ounce"
+     },
+     {
+      "abbr": "lbm",
+      "abbreviation": "lbm",
+      "cf": 0,
+      "description": "The pound is the name of a number of units of mass, all in the range of 300 to 600 grams. Most commonly, it refers to the avoirdupois pound (454 g), divided into 16 avoirdupois ounces.",
+      "dimension_id": 10,
+      "id": 115,
+      "info": "The pound is the name of a number of units of mass, all in the range of 300 to 600 grams. Most commonly, it refers to the avoirdupois pound (454 g), divided into 16 avoirdupois ounces.",
+      "lf": 0.45359237,
+      "name": "pound"
+     },
+     {
+      "abbr": "t",
+      "abbreviation": "t",
+      "cf": 0,
+      "dimension_id": 10,
+      "id": 116,
+      "lf": 1000,
+      "name": "tonne"
+     }
+    ]
+   },
+   {
+    "id": 11,
+    "name": "Power",
+    "units": [
+     {
+      "abbr": "BTU h^-1",
+      "abbreviation": "BTU h^-1",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 117,
+      "lf": 0.29301067,
+      "name": "BTU/hour"
+     },
+     {
+      "abbr": "BTU min^-1",
+      "abbreviation": "BTU min^-1",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 118,
+      "lf": 17.56863,
+      "name": "BTU/minutes"
+     },
+     {
+      "abbr": "BTU s^-1",
+      "abbreviation": "BTU s^-1",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 119,
+      "lf": 1055.056,
+      "name": "BTU/seconds"
+     },
+     {
+      "abbr": "cal s^-1",
+      "abbreviation": "cal s^-1",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 120,
+      "lf": 4.183076,
+      "name": "calorie/seconds"
+     },
+     {
+      "abbr": "GW",
+      "abbreviation": "GW",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 121,
+      "lf": 1000000000.0,
+      "name": "gigawatt"
+     },
+     {
+      "abbr": "hp",
+      "abbreviation": "hp",
+      "cf": 0,
+      "description": "The mechanical horsepower is originally proposed by James Watt in 1782.",
+      "dimension_id": 11,
+      "id": 122,
+      "info": "The mechanical horsepower is originally proposed by James Watt in 1782.",
+      "lf": 745.6998715822702,
+      "name": "horsepower"
+     },
+     {
+      "abbr": "W",
+      "abbreviation": "W",
+      "cf": 0,
+      "description": "One watt is one joule of energy per second",
+      "dimension_id": 11,
+      "id": 123,
+      "info": "One watt is one joule of energy per second",
+      "lf": 1,
+      "name": "watt"
+     },
+     {
+      "abbr": "kW",
+      "abbreviation": "kW",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 124,
+      "lf": 1000,
+      "name": "kilowatt"
+     },
+     {
+      "abbr": "MW",
+      "abbreviation": "MW",
+      "cf": 0,
+      "dimension_id": 11,
+      "id": 125,
+      "lf": 1000000.0,
+      "name": "megawatt"
+     },
+     {
+      "abbr": "VA",
+      "abbreviation": "VA",
+      "cf": 0,
+      "description": "A volt-ampere in electrical terms, means the amount of apparent power in an alternating current circuit equal to a current of one ampere at an emf of one volt. It is dimensionally equivalent to watts",
+      "dimension_id": 11,
+      "id": 126,
+      "info": "A volt-ampere in electrical terms, means the amount of apparent power in an alternating current circuit equal to a current of one ampere at an emf of one volt. It is dimensionally equivalent to watts",
+      "lf": 1,
+      "name": "volt-ampere"
+     }
+    ]
+   },
+   {
+    "id": 12,
+    "name": "Pressure",
+    "units": [
+     {
+      "abbr": "atm",
+      "abbreviation": "atm",
+      "cf": 0,
+      "description": "an atmosphere (symbol: atm) or standard atmosphere is a unit of pressure roughly equal to the average atmospheric pressure at sea level on Earth. It is defined as 101.325 kPa and equal to the pressure under 760 mm of mercury",
+      "dimension_id": 12,
+      "id": 127,
+      "info": "an atmosphere (symbol: atm) or standard atmosphere is a unit of pressure roughly equal to the average atmospheric pressure at sea level on Earth. It is defined as 101.325 kPa and equal to the pressure under 760 mm of mercury",
+      "lf": 101325,
+      "name": "atmosphere"
+     },
+     {
+      "abbr": "Pa",
+      "abbreviation": "Pa",
+      "cf": 0,
+      "description": "The pascal is equivalent to one newton per square metre, and was used in SI under that name before the name pascal was adopted by the 14th CGPM in 1971. The same unit is also used for stress, Young's modulus, and tensile strength",
+      "dimension_id": 12,
+      "id": 128,
+      "info": "The pascal is equivalent to one newton per square metre, and was used in SI under that name before the name pascal was adopted by the 14th CGPM in 1971. The same unit is also used for stress, Young's modulus, and tensile strength",
+      "lf": 1,
+      "name": "pascal"
+     },
+     {
+      "abbr": "bar",
+      "abbreviation": "bar",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 129,
+      "lf": 100000,
+      "name": "bar"
+     },
+     {
+      "abbr": "hPa",
+      "abbreviation": "hPa",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 130,
+      "lf": 100,
+      "name": "hectopascal"
+     },
+     {
+      "abbr": "inH2O",
+      "abbreviation": "inH2O",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 131,
+      "lf": 249.08891,
+      "name": "iches of water"
+     },
+     {
+      "abbr": "inHg",
+      "abbreviation": "inHg",
+      "cf": 0,
+      "description": "Inches of mercury is a non-SI unit for pressure. It is defined as the pressure exerted by a column of mercury of 1 inch in height at 0 \u00b0C at the standard acceleration of gravity. 1 inHg = 3386.389 pascals at 0 \u00b0C.",
+      "dimension_id": 12,
+      "id": 132,
+      "info": "Inches of mercury is a non-SI unit for pressure. It is defined as the pressure exerted by a column of mercury of 1 inch in height at 0 \u00b0C at the standard acceleration of gravity. 1 inHg = 3386.389 pascals at 0 \u00b0C.",
+      "lf": 3386.388,
+      "name": "inches of mercury"
+     },
+     {
+      "abbr": "kPa",
+      "abbreviation": "kPa",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 133,
+      "lf": 1000,
+      "name": "kilopascal"
+     },
+     {
+      "abbr": "mH2O",
+      "abbreviation": "mH2O",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 134,
+      "lf": 9806.65,
+      "name": "metre of water"
+     },
+     {
+      "abbr": "\u00b5bar",
+      "abbreviation": "\u00b5bar",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 135,
+      "lf": 0.1,
+      "name": "microbar"
+     },
+     {
+      "abbr": "mbar",
+      "abbreviation": "mbar",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 136,
+      "lf": 100,
+      "name": "milibar"
+     },
+     {
+      "abbr": "mmHg",
+      "abbreviation": "mmHg",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 137,
+      "lf": 133.322,
+      "name": "millimetre of mercury"
+     },
+     {
+      "abbr": "mmH2O",
+      "abbreviation": "mmH2O",
+      "cf": 0,
+      "dimension_id": 12,
+      "id": 138,
+      "lf": 9.80665,
+      "name": "millimetre of water"
+     },
+     {
+      "abbr": "psi",
+      "abbreviation": "psi",
+      "cf": 0,
+      "description": "The pound-force per square inch (symbol: lbf/in^2) is a non-SI unit of pressure based on avoirdupois units. In casual English language use it is rendered as 'pounds per square inch', abbreviated to psi with little distinction between 'mass' and 'force'",
+      "dimension_id": 12,
+      "id": 139,
+      "info": "The pound-force per square inch (symbol: lbf/in^2) is a non-SI unit of pressure based on avoirdupois units. In casual English language use it is rendered as 'pounds per square inch', abbreviated to psi with little distinction between 'mass' and 'force'",
+      "lf": 6894.76,
+      "name": "lbf/in^2"
+     },
+     {
+      "abbr": "at",
+      "abbreviation": "at",
+      "cf": 0,
+      "description": "A technical atmosphere is a non-SI unit of pressure equal to 1 kilogram-force per square centimetre, i.e. 98.066 5 kilopascals (kPa) or about 0.96784 standard atmospheres",
+      "dimension_id": 12,
+      "id": 140,
+      "info": "A technical atmosphere is a non-SI unit of pressure equal to 1 kilogram-force per square centimetre, i.e. 98.066 5 kilopascals (kPa) or about 0.96784 standard atmospheres",
+      "lf": 98066.5,
+      "name": "technical atmosphere"
+     },
+     {
+      "abbr": "torr",
+      "abbreviation": "torr",
+      "cf": 0,
+      "description": "The torr (symbol: Torr) or millimetre of mercury (mmHg) is a non-SI unit of pressure. It is the atmospheric pressure that supports a column of mercury 1 millimetre high",
+      "dimension_id": 12,
+      "id": 141,
+      "info": "The torr (symbol: Torr) or millimetre of mercury (mmHg) is a non-SI unit of pressure. It is the atmospheric pressure that supports a column of mercury 1 millimetre high",
+      "lf": 133.322,
+      "name": "torr"
+     }
+    ]
+   },
+   {
+    "id": 13,
+    "name": "Temperature",
+    "units": [
+     {
+      "abbr": "\u00b0C",
+      "abbreviation": "\u00b0C",
+      "cf": 273.15,
+      "description": "The Celsius scale sets 0.01 \u00b0C to be at the triple point of water and a degree Celsius to be 1/273.16 of the difference in temperature between the triple point of water and absolute zero. Until 1954 the scale was defined with the freezing point of water at 0 \u00b0C and the boiling point at 100 \u00b0C at standard atmospheric pressure",
+      "dimension_id": 13,
+      "id": 142,
+      "info": "The Celsius scale sets 0.01 \u00b0C to be at the triple point of water and a degree Celsius to be 1/273.16 of the difference in temperature between the triple point of water and absolute zero. Until 1954 the scale was defined with the freezing point of water at 0 \u00b0C and the boiling point at 100 \u00b0C at standard atmospheric pressure",
+      "lf": 1,
+      "name": "Celsius"
+     },
+     {
+      "abbr": "\u00b0De",
+      "abbreviation": "\u00b0De",
+      "cf": 373.15,
+      "description": "The Delisle scale is a temperature scale invented in 1732 by the French astronomer Joseph-Nicolas Delisle (16881768). It is similar to that of Reaumur",
+      "dimension_id": 13,
+      "id": 143,
+      "info": "The Delisle scale is a temperature scale invented in 1732 by the French astronomer Joseph-Nicolas Delisle (16881768). It is similar to that of Reaumur",
+      "lf": -0.6666666666666666,
+      "name": "Delisle"
+     },
+     {
+      "abbr": "\u00b0F",
+      "abbreviation": "\u00b0F",
+      "cf": 255.37222222222223,
+      "description": "In this scale, the freezing point of water is 32 degrees Fahrenheit (written as 32 \u00b0F), and the boiling point is 212 degrees, placing the boiling and melting points of water 180 degrees apart. Thus the unit of this scale, a degree Fahrenheit, is 5/9ths of a kelvin (which is a degree Celsius), and negative 40 degrees Fahrenheit is equal to negative 40 degrees Celsius",
+      "dimension_id": 13,
+      "id": 144,
+      "info": "In this scale, the freezing point of water is 32 degrees Fahrenheit (written as 32 \u00b0F), and the boiling point is 212 degrees, placing the boiling and melting points of water 180 degrees apart. Thus the unit of this scale, a degree Fahrenheit, is 5/9ths of a kelvin (which is a degree Celsius), and negative 40 degrees Fahrenheit is equal to negative 40 degrees Celsius",
+      "lf": 0.5555555555555556,
+      "name": "Fahrenheit"
+     },
+     {
+      "abbr": "K",
+      "abbreviation": "K",
+      "cf": 0,
+      "description": "The kelvin, unit of thermodynamic temperature is the fraction 1/273.16 of the thermodynamic temperature of the triple point of water. [13th CGPM (1967), Resolution 4]",
+      "dimension_id": 13,
+      "id": 145,
+      "info": "The kelvin, unit of thermodynamic temperature is the fraction 1/273.16 of the thermodynamic temperature of the triple point of water. [13th CGPM (1967), Resolution 4]",
+      "lf": 1,
+      "name": "Kelvin"
+     },
+     {
+      "abbr": "\u00b0Ra",
+      "abbreviation": "\u00b0Ra",
+      "cf": 0,
+      "description": "Like Kelvin, Rankine zero is absolute zero, but Fahrenheit degrees are used. As a result, a difference of 1\u00b0R is equal to a difference of 1\u00b0F, but 0\u00b0R is 459.67\u00b0F",
+      "dimension_id": 13,
+      "id": 146,
+      "info": "Like Kelvin, Rankine zero is absolute zero, but Fahrenheit degrees are used. As a result, a difference of 1\u00b0R is equal to a difference of 1\u00b0F, but 0\u00b0R is 459.67\u00b0F",
+      "lf": 0.5555555555555556,
+      "name": "Rankine"
+     },
+     {
+      "abbr": "\u00b0R\u00e9",
+      "abbreviation": "\u00b0R\u00e9",
+      "cf": 273.15,
+      "description": "The freezing point of water is 0 degrees R\u00e9aumur, the boiling point 80 degrees R\u00e9aumur. Hence a degree Reaumur is 1.25 degrees Celsius or kelvins. The R\u00e9aumur temperature scale is also known as the octogesimal division (division octogesimale)",
+      "dimension_id": 13,
+      "id": 147,
+      "info": "The freezing point of water is 0 degrees R\u00e9aumur, the boiling point 80 degrees R\u00e9aumur. Hence a degree Reaumur is 1.25 degrees Celsius or kelvins. The R\u00e9aumur temperature scale is also known as the octogesimal division (division octogesimale)",
+      "lf": 1.25,
+      "name": "R\u00e9aumur"
+     },
+     {
+      "abbr": "\u00b0R\u00f8",
+      "abbreviation": "\u00b0R\u00f8",
+      "cf": 258.8642857142857,
+      "description": "R\u00f8mer is a disused temperature scale named after the Danish astronomer Ole Christensen R\u00f8mer, who proposed it in 1701",
+      "dimension_id": 13,
+      "id": 148,
+      "info": "R\u00f8mer is a disused temperature scale named after the Danish astronomer Ole Christensen R\u00f8mer, who proposed it in 1701",
+      "lf": 1.9047619047619047,
+      "name": "R\u00f8mer"
+     }
+    ]
+   },
+   {
+    "id": 14,
+    "name": "Volumetric flow rate",
+    "units": [
+     {
+      "abbr": "m^3 s^-1",
+      "abbreviation": "m^3 s^-1",
+      "cf": 0,
+      "description": "SI unit for volumetric flow rate.",
+      "dimension_id": 14,
+      "id": 149,
+      "info": "SI unit for volumetric flow rate.",
+      "lf": 1,
+      "name": "cubic metres per second"
+     },
+     {
+      "abbr": "m^3 min^-1",
+      "abbreviation": "m^3 min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 150,
+      "lf": 0.0166666667,
+      "name": "cubic metres per minute"
+     },
+     {
+      "abbr": "m^3 h^-1",
+      "abbreviation": "m^3 h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 151,
+      "lf": 0.000277777778,
+      "name": "cubic metres per hour"
+     },
+     {
+      "abbr": "m^3 day^-1",
+      "abbreviation": "m^3 day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 152,
+      "lf": 1.15740741e-05,
+      "name": "cubic metres per day"
+     },
+     {
+      "abbr": "m^3 mon^-1",
+      "abbreviation": "m^3 mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 153,
+      "lf": 3.80265176e-07,
+      "name": "cubic metres per month"
+     },
+     {
+      "abbr": "hm^3 s^-1",
+      "abbreviation": "hm^3 s^-1",
+      "cf": 0,
+      "description": "SI unit for volumetric flow rate.",
+      "dimension_id": 14,
+      "id": 154,
+      "info": "SI unit for volumetric flow rate.",
+      "lf": 1000000.0,
+      "name": "cubic hectometres per second"
+     },
+     {
+      "abbr": "hm^3 min^-1",
+      "abbreviation": "hm^3 min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 155,
+      "lf": 16666.6667,
+      "name": "cubic hectometres per minute"
+     },
+     {
+      "abbr": "hm^3 h^-1",
+      "abbreviation": "hm^3 h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 156,
+      "lf": 277.777778,
+      "name": "cubic hectometres per hour"
+     },
+     {
+      "abbr": "hm^3 day^-1",
+      "abbreviation": "hm^3 day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 157,
+      "lf": 11.5740741,
+      "name": "cubic hectometres per day"
+     },
+     {
+      "abbr": "hm^3 mon^-1",
+      "abbreviation": "hm^3 mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 158,
+      "lf": 0.380265176,
+      "name": "cubic hectometres per month"
+     },
+     {
+      "abbr": "ft^3 s^-1",
+      "abbreviation": "ft^3 s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 159,
+      "lf": 0.0283168466,
+      "name": "cubic foot per second"
+     },
+     {
+      "abbr": "ft^3 min^-1",
+      "abbreviation": "ft^3 min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 160,
+      "lf": 0.000471947443,
+      "name": "cubic foot per minute"
+     },
+     {
+      "abbr": "ft^3 h^-1",
+      "abbreviation": "ft^3 h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 161,
+      "lf": 7.86579072e-06,
+      "name": "cubic foot per hour"
+     },
+     {
+      "abbr": "ft^3 day^-1",
+      "abbreviation": "ft^3 day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 162,
+      "lf": 3.2774128e-07,
+      "name": "cubic foot per day"
+     },
+     {
+      "abbr": "ft^3 mon^-1",
+      "abbreviation": "ft^3 mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 163,
+      "lf": 1.07679106e-08,
+      "name": "cubic foot per month"
+     },
+     {
+      "abbr": "gal s^-1",
+      "abbreviation": "gal s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 164,
+      "lf": 0.00378541178,
+      "name": "gallons per second"
+     },
+     {
+      "abbr": "gal min^-1",
+      "abbreviation": "gal min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 165,
+      "lf": 6.30901964e-05,
+      "name": "gallons per minute"
+     },
+     {
+      "abbr": "gal h^-1",
+      "abbreviation": "gal h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 166,
+      "lf": 1.05150327e-06,
+      "name": "gallons per hour"
+     },
+     {
+      "abbr": "gal day^-1",
+      "abbreviation": "gal day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 167,
+      "lf": 4.38126364e-08,
+      "name": "gallons per day"
+     },
+     {
+      "abbr": "gal mon^-1",
+      "abbreviation": "gal mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 168,
+      "lf": 1.43946028e-09,
+      "name": "gallons per month"
+     },
+     {
+      "abbr": "ac-ft s^-1",
+      "abbreviation": "ac-ft s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 169,
+      "lf": 1233.48184,
+      "name": "acre-foot per second"
+     },
+     {
+      "abbr": "ac-ft min^-1",
+      "abbreviation": "ac-ft min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 170,
+      "lf": 20.5580306,
+      "name": "acre-foot per minute"
+     },
+     {
+      "abbr": "ac-ft h^-1",
+      "abbreviation": "ac-ft h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 171,
+      "lf": 0.342633844,
+      "name": "acre-foot per hour"
+     },
+     {
+      "abbr": "ac-ft day^-1",
+      "abbreviation": "ac-ft day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 172,
+      "lf": 0.0142764102,
+      "name": "acre-foot per day"
+     },
+     {
+      "abbr": "ac-ft mon^-1",
+      "abbreviation": "ac-ft mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 173,
+      "lf": 0.000469050188,
+      "name": "acre-foot per month"
+     },
+     {
+      "abbr": "ac-in s^-1",
+      "abbreviation": "ac-in s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 174,
+      "lf": 102.790153,
+      "name": "acre-inch per second"
+     },
+     {
+      "abbr": "ac-in min^-1",
+      "abbreviation": "ac-in min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 175,
+      "lf": 1.71316922,
+      "name": "acre-inch per minute"
+     },
+     {
+      "abbr": "ac-in h^-1",
+      "abbreviation": "ac-in h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 176,
+      "lf": 0.0285528203,
+      "name": "acre-inch per hour"
+     },
+     {
+      "abbr": "ac-in day^-1",
+      "abbreviation": "ac-in day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 177,
+      "lf": 0.00118970085,
+      "name": "acre-inch per day"
+     },
+     {
+      "abbr": "ac-in mon^-1",
+      "abbreviation": "ac-in mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 178,
+      "lf": 3.90875157e-05,
+      "name": "acre-inch per month"
+     },
+     {
+      "abbr": "l s^-1",
+      "abbreviation": "l s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 179,
+      "lf": 0.001,
+      "name": "litre per second"
+     },
+     {
+      "abbr": "l min^-1",
+      "abbreviation": "l min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 180,
+      "lf": 1.66666667e-05,
+      "name": "litre per minute"
+     },
+     {
+      "abbr": "l h^-1",
+      "abbreviation": "l h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 181,
+      "lf": 2.77777778e-07,
+      "name": "litre per hour"
+     },
+     {
+      "abbr": "l day^-1",
+      "abbreviation": "l day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 182,
+      "lf": 1.15740741e-08,
+      "name": "litre per day"
+     },
+     {
+      "abbr": "l mon^-1",
+      "abbreviation": "l mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 183,
+      "lf": 3.80265176e-10,
+      "name": "litre per month"
+     },
+     {
+      "abbr": "Ml s^-1",
+      "abbreviation": "Ml s^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 184,
+      "lf": 1000,
+      "name": "megalitre per second"
+     },
+     {
+      "abbr": "Ml min^-1",
+      "abbreviation": "Ml min^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 185,
+      "lf": 1.66666667,
+      "name": "megalitre per minute"
+     },
+     {
+      "abbr": "Ml h^-1",
+      "abbreviation": "Ml h^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 186,
+      "lf": 0.277777778,
+      "name": "megalitre per hour"
+     },
+     {
+      "abbr": "Ml day^-1",
+      "abbreviation": "Ml day^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 187,
+      "lf": 0.0115740741,
+      "name": "megalitre per day"
+     },
+     {
+      "abbr": "Ml mon^-1",
+      "abbreviation": "Ml mon^-1",
+      "cf": 0,
+      "dimension_id": 14,
+      "id": 188,
+      "lf": 0.000380265176,
+      "name": "megalitre per month"
+     },
+     {
+      "abbr": "bbl day^-1",
+      "abbreviation": "bbl day^-1",
+      "cf": 0,
+      "description": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+      "dimension_id": 14,
+      "id": 189,
+      "info": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+      "lf": 0.158987295,
+      "name": "barrel(oil) per day"
+     }
+    ]
+   },
+   {
+    "id": 15,
+    "name": "Mass flow rate",
+    "units": [
+     {
+      "abbr": "kg s^-1",
+      "abbreviation": "kg s^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 190,
+      "lf": 1.0,
+      "name": "kilograms per second"
+     },
+     {
+      "abbr": "kg min^-1",
+      "abbreviation": "kg min^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 191,
+      "lf": 0.0166666667,
+      "name": "kilograms per minute"
+     },
+     {
+      "abbr": "kg h^-1",
+      "abbreviation": "kg h^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 192,
+      "lf": 0.000277777778,
+      "name": "kilograms per hour"
+     },
+     {
+      "abbr": "kg day^-1",
+      "abbreviation": "kg day^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 193,
+      "lf": 1.15740741e-05,
+      "name": "kilograms per day"
+     },
+     {
+      "abbr": "kg mon^-1",
+      "abbreviation": "kg mon^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 194,
+      "lf": 3.80265176e-07,
+      "name": "kilograms per month"
+     },
+     {
+      "abbr": "kg yr^-1",
+      "abbreviation": "kg yr^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 195,
+      "lf": 3.16887646e-08,
+      "name": "kilograms per year"
+     },
+     {
+      "abbr": "g s^-1",
+      "abbreviation": "g s^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 196,
+      "lf": 0.001,
+      "name": "grams per second"
+     },
+     {
+      "abbr": "t s^-1",
+      "abbreviation": "t s^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 197,
+      "lf": 1000.0,
+      "name": "tonnes per second"
+     },
+     {
+      "abbr": "t min^-1",
+      "abbreviation": "t min^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 198,
+      "lf": 16.66666666667,
+      "name": "tonnes per minute"
+     },
+     {
+      "abbr": "t h^-1",
+      "abbreviation": "t h^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 199,
+      "lf": 0.277777777778,
+      "name": "tonnes per hour"
+     },
+     {
+      "abbr": "t day^-1",
+      "abbreviation": "t day^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 200,
+      "lf": 0.0115740741,
+      "name": "tonnes per day"
+     },
+     {
+      "abbr": "t mon^-1",
+      "abbreviation": "t mon^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 201,
+      "lf": 0.000380265176,
+      "name": "tonnes per month"
+     },
+     {
+      "abbr": "t yr^-1",
+      "abbreviation": "t yr^-1",
+      "cf": 0.0,
+      "dimension_id": 15,
+      "id": 202,
+      "lf": 3.16887646e-05,
+      "name": "tonnes per year"
+     }
+    ]
+   },
+   {
+    "id": 16,
+    "name": "Density",
+    "units": [
+     {
+      "abbr": "kg m^-3",
+      "abbreviation": "kg m^-3",
+      "cf": 0.0,
+      "dimension_id": 16,
+      "id": 203,
+      "lf": 1.0,
+      "name": "kilograms per cubic-metre"
+     },
+     {
+      "abbr": "kg Ml^-1",
+      "abbreviation": "kg Ml^-1",
+      "cf": 0.0,
+      "dimension_id": 16,
+      "id": 204,
+      "lf": 0.0001,
+      "name": "kilograms per megalitre"
+     },
+     {
+      "abbr": "ppb",
+      "abbreviation": "ppb",
+      "cf": 0.0,
+      "dimension_id": 16,
+      "id": 205,
+      "lf": 1e-06,
+      "name": "parts per billion"
+     }
+    ]
+   },
+   {
+    "id": 17,
+    "name": "Monetary value",
+    "units": [
+     {
+      "abbr": "USD",
+      "abbreviation": "USD",
+      "cf": 0,
+      "dimension_id": 17,
+      "id": 206,
+      "lf": 1.0,
+      "name": "US Dollar"
+     },
+     {
+      "abbr": "GBP",
+      "abbreviation": "GBP",
+      "cf": 0,
+      "dimension_id": 17,
+      "id": 207,
+      "lf": 0.66,
+      "name": "Pound Sterling"
+     }
+    ]
+   },
+   {
+    "id": 18,
+    "name": "Energy price",
+    "units": [
+     {
+      "abbr": "USD kWh^-1",
+      "abbreviation": "USD kWh^-1",
+      "cf": 0,
+      "description": "Cost in US Dollars per energy unit (kilowatt-hour).",
+      "dimension_id": 18,
+      "id": 208,
+      "info": "Cost in US Dollars per energy unit (kilowatt-hour).",
+      "lf": 2.77777777e-07,
+      "name": "USDollars per kilowatt-hour"
+     },
+     {
+      "abbr": "USD kJ^-1",
+      "abbreviation": "USD kJ^-1",
+      "cf": 0,
+      "description": "Cost in US Dollars per energy unit (kilojoule).",
+      "dimension_id": 18,
+      "id": 209,
+      "info": "Cost in US Dollars per energy unit (kilojoule).",
+      "lf": 0.001,
+      "name": "USDollars per kilojoule"
+     },
+     {
+      "abbr": "USD J^-1",
+      "abbreviation": "USD J^-1",
+      "cf": 0,
+      "description": "Cost in US Dollars per energy unit (joule).",
+      "dimension_id": 18,
+      "id": 210,
+      "info": "Cost in US Dollars per energy unit (joule).",
+      "lf": 1,
+      "name": "USDollars per joule"
+     },
+     {
+      "abbr": "GBP kWh^-1",
+      "abbreviation": "GBP kWh^-1",
+      "cf": 0,
+      "description": "Cost in Pound Sterling per energy unit (kilowatt-hour).",
+      "dimension_id": 18,
+      "id": 211,
+      "info": "Cost in Pound Sterling per energy unit (kilowatt-hour).",
+      "lf": 1.8333333282e-07,
+      "name": "Pound Sterling per kilowatt-hour"
+     },
+     {
+      "abbr": "GBP kJ^-1",
+      "abbreviation": "GBP kJ^-1",
+      "cf": 0,
+      "description": "Cost in Pound Sterling per energy unit (kilojoule).",
+      "dimension_id": 18,
+      "id": 212,
+      "info": "Cost in Pound Sterling per energy unit (kilojoule).",
+      "lf": 0.0066,
+      "name": "Pound Sterling per kilojoule"
+     },
+     {
+      "abbr": "GBP J^-1",
+      "abbreviation": "GBP J^-1",
+      "cf": 0,
+      "description": "Cost in Pound Sterling per energy unit (joule).",
+      "dimension_id": 18,
+      "id": 213,
+      "info": "Cost in Pound Sterling per energy unit (joule).",
+      "lf": 0.66,
+      "name": "Pound Sterling per joule"
+     }
+    ]
+   },
+   {
+    "id": 19,
+    "name": "Unit price (volume)",
+    "units": [
+     {
+      "abbr": "USD m^-3",
+      "abbreviation": "USD m^-3",
+      "cf": 0.0,
+      "dimension_id": 19,
+      "id": 214,
+      "lf": 1.0,
+      "name": "US Dollar per cubic metre"
+     },
+     {
+      "abbr": "USD Mm^-3",
+      "abbreviation": "USD Mm^-3",
+      "cf": 0.66,
+      "dimension_id": 19,
+      "id": 215,
+      "lf": 1e-07,
+      "name": "US Dollar per million cubic metre"
+     },
+     {
+      "abbr": "USD Ml^-1",
+      "abbreviation": "USD Ml^-1",
+      "cf": 0.0,
+      "dimension_id": 19,
+      "id": 216,
+      "lf": 0.0001,
+      "name": "US Dollar per megalitre"
+     },
+     {
+      "abbr": "USD ac-ft^-1",
+      "abbreviation": "USD ac-ft^-1",
+      "cf": 0.0,
+      "dimension_id": 19,
+      "id": 217,
+      "lf": 0.000810713194,
+      "name": "US Dollar per acre-foot"
+     },
+     {
+      "abbr": "GBP m^-3",
+      "abbreviation": "GBP m^-3",
+      "cf": 0.66,
+      "dimension_id": 19,
+      "id": 218,
+      "lf": 0,
+      "name": "Pound Sterling per cubic metre"
+     },
+     {
+      "abbr": "GBP Mm^-3",
+      "abbreviation": "GBP Mm^-3",
+      "cf": 0.66,
+      "dimension_id": 19,
+      "id": 219,
+      "lf": 6.6e-07,
+      "name": "Pound Sterling per million cubic metre"
+     },
+     {
+      "abbr": "GBP Ml^-1",
+      "abbreviation": "GBP Ml^-1",
+      "cf": 6.6e-05,
+      "dimension_id": 19,
+      "id": 220,
+      "lf": 0,
+      "name": "Pound Sterling per megalitre"
+     }
+    ]
+   },
+   {
+    "id": 20,
+    "name": "Unit price (mass)",
+    "units": [
+     {
+      "abbr": "USD kg^-1",
+      "abbreviation": "USD kg^-1",
+      "cf": 0.0,
+      "dimension_id": 20,
+      "id": 221,
+      "lf": 1.0,
+      "name": "US Dollar per kilogram"
+     },
+     {
+      "abbr": "GBP kg^-1",
+      "abbreviation": "GBP kg^-1",
+      "cf": 0.66,
+      "dimension_id": 20,
+      "id": 222,
+      "lf": 0.66,
+      "name": "Pounds Sterling per kilogram"
+     },
+     {
+      "abbr": "USD t^-1",
+      "abbreviation": "USD t^-1",
+      "cf": 0.0,
+      "dimension_id": 20,
+      "id": 223,
+      "lf": 0.001,
+      "name": "US Dollar per tonne"
+     },
+     {
+      "abbr": "GBP t^-1",
+      "abbreviation": "GBP t^-1",
+      "cf": 0.66,
+      "dimension_id": 20,
+      "id": 224,
+      "lf": 0.00066,
+      "name": "Pounds Sterling per tonne"
+     }
+    ]
+   },
+   {
+    "id": 21,
+    "name": "Unit price (Area)",
+    "units": [
+     {
+      "abbr": "USD m^-2",
+      "abbreviation": "USD m^-2",
+      "cf": 0.0,
+      "dimension_id": 21,
+      "id": 225,
+      "lf": 1.0,
+      "name": "US Dollar per metre squared"
+     },
+     {
+      "abbr": "USD ac^-1",
+      "abbreviation": "USD ac^-1",
+      "cf": 0.0,
+      "dimension_id": 21,
+      "id": 226,
+      "lf": 0.0002,
+      "name": "US Dollar per acre"
+     },
+     {
+      "abbr": "USD ha^-1",
+      "abbreviation": "USD ha^-1",
+      "cf": 0.0,
+      "dimension_id": 21,
+      "id": 227,
+      "lf": 0.0001,
+      "name": "US Dollar per hectare"
+     }
+    ]
+   },
+   {
+    "id": 22,
+    "name": "Specific cost (time)",
+    "units": [
+     {
+      "abbr": "USD s^-1",
+      "abbreviation": "USD s^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 228,
+      "lf": 1.0,
+      "name": "US Dollar per second"
+     },
+     {
+      "abbr": "USD min^-1",
+      "abbreviation": "USD min^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 229,
+      "lf": 0.0166666667,
+      "name": "US Dollar per minute"
+     },
+     {
+      "abbr": "USD h^-1",
+      "abbreviation": "USD h^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 230,
+      "lf": 0.000277777778,
+      "name": "US Dollar per hour"
+     },
+     {
+      "abbr": "USD day^-1",
+      "abbreviation": "USD day^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 231,
+      "lf": 1.15740741e-05,
+      "name": "US Dollar per day"
+     },
+     {
+      "abbr": "USD mon^-1",
+      "abbreviation": "USD mon^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 232,
+      "lf": 3.80265176e-07,
+      "name": "US Dollar per month"
+     },
+     {
+      "abbr": "USD yr^-1",
+      "abbreviation": "USD yr^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 233,
+      "lf": 3.16887646e-08,
+      "name": "US Dollar per year"
+     },
+     {
+      "abbr": "GBP s^-1",
+      "abbreviation": "GBP s^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 234,
+      "lf": 0.66,
+      "name": "Pound Sterling per second"
+     },
+     {
+      "abbr": "GBP min^-1",
+      "abbreviation": "GBP min^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 235,
+      "lf": 0.011,
+      "name": "Pound Sterling per minute"
+     },
+     {
+      "abbr": "GBP h^-1",
+      "abbreviation": "GBP h^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 236,
+      "lf": 0.000183333,
+      "name": "Pound Sterling per hour"
+     },
+     {
+      "abbr": "GBP day^-1",
+      "abbreviation": "GBP day^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 237,
+      "lf": 7.639e-06,
+      "name": "Pound Sterling per day"
+     },
+     {
+      "abbr": "GBP mon^-1",
+      "abbreviation": "GBP mon^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 238,
+      "lf": 2.50975e-07,
+      "name": "Pound Sterling per month"
+     },
+     {
+      "abbr": "GBP yr^-1",
+      "abbreviation": "GBP yr^-1",
+      "cf": 0.0,
+      "dimension_id": 22,
+      "id": 239,
+      "lf": 2.091458464e-08,
+      "name": "Pound Sterling per year"
+     }
+    ]
+   },
+   {
+    "id": 23,
+    "name": "dimensionless",
+    "units": [
+     {
+      "abbr": "date",
+      "abbreviation": "date",
+      "cf": 0,
+      "dimension_id": 23,
+      "id": 240,
+      "lf": 1,
+      "name": "No unit"
+     },
+     {
+      "abbr": "-",
+      "abbreviation": "-",
+      "cf": 0,
+      "dimension_id": 23,
+      "id": 241,
+      "lf": 1,
+      "name": "No unit"
+     },
+     {
+      "abbr": "%",
+      "abbreviation": "%",
+      "cf": 0,
+      "dimension_id": 23,
+      "id": 242,
+      "lf": 0.01,
+      "name": "Percent"
+     }
+    ]
+   }
+  ],
+  "function": "get_dimensions",
+  "label": "get_dimensions",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "abbr": "\u00c5",
+    "abbreviation": "\u00c5",
+    "cf": 0,
+    "description": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+    "dimension_id": 1,
+    "id": 1,
+    "info": "Angstrom sometimes used expressing the size of atoms, and lengths of chemical bonds and visible-light spectra.",
+    "lf": 1e-10,
+    "name": "angstr\u00f6m"
+   },
+   {
+    "abbr": "AU",
+    "abbreviation": "AU",
+    "cf": 0,
+    "description": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+    "dimension_id": 1,
+    "id": 2,
+    "info": "Is a unit of length approximately equal to the distance from the Earth to the Sun.",
+    "lf": 149598550000,
+    "name": "astronomical unit"
+   },
+   {
+    "abbr": "cm",
+    "abbreviation": "cm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 3,
+    "lf": 0.01,
+    "name": "centimetre"
+   },
+   {
+    "abbr": "dm",
+    "abbreviation": "dm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 4,
+    "lf": 0.1,
+    "name": "decimetre"
+   },
+   {
+    "abbr": "fm",
+    "abbreviation": "fm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 5,
+    "lf": 1e-15,
+    "name": "femtometre"
+   },
+   {
+    "abbr": "ft",
+    "abbreviation": "ft",
+    "cf": 0,
+    "description": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+    "dimension_id": 1,
+    "id": 6,
+    "info": "International foot. Foot is a unit of length, in a number of different systems, including English units, Imperial units, and United States customary units. Its size can vary from system to system, but in each is around a quarter to a third of a metre. The most commonly used foot today is the international foot.",
+    "lf": 0.3048,
+    "name": "foot"
+   },
+   {
+    "abbr": "hm",
+    "abbreviation": "hm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 7,
+    "lf": 100,
+    "name": "hectometre"
+   },
+   {
+    "abbr": "in",
+    "abbreviation": "in",
+    "cf": 0,
+    "description": "The international inch is defined to be precisely 25.4 mm",
+    "dimension_id": 1,
+    "id": 8,
+    "info": "The international inch is defined to be precisely 25.4 mm",
+    "lf": 0.0254,
+    "name": "inch"
+   },
+   {
+    "abbr": "km",
+    "abbreviation": "km",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 9,
+    "lf": 1000,
+    "name": "kilometre"
+   },
+   {
+    "abbr": "ly",
+    "abbreviation": "ly",
+    "cf": 0,
+    "description": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+    "dimension_id": 1,
+    "id": 10,
+    "info": "A light-year is the distance that light travels in a vacuum in one year. While there is no authoritative decision on which year is used, the International Astronomical Union (IAU) recommends the Julian year.",
+    "lf": 9460528405000000,
+    "name": "light-year"
+   },
+   {
+    "abbr": "m",
+    "abbreviation": "m",
+    "cf": 0,
+    "description": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+    "dimension_id": 1,
+    "id": 11,
+    "info": "Is the fundamental unit of length in the International System of Units (SI). The metre is defined as the length of the path traveled by light in vacuum during a time interval of 1/299,792,458 second.",
+    "lf": 1,
+    "name": "metre"
+   },
+   {
+    "abbr": "\u00b5m",
+    "abbreviation": "\u00b5m",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 12,
+    "lf": 1e-06,
+    "name": "micrometre"
+   },
+   {
+    "abbr": "mi",
+    "abbreviation": "mi",
+    "cf": 0,
+    "description": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+    "dimension_id": 1,
+    "id": 13,
+    "info": "The international mile is defined to be precisely 1760 international yards (by definition, 0.9144 m each) and is therefore exactly 1609.344 metres.",
+    "lf": 1609.344,
+    "name": "mile"
+   },
+   {
+    "abbr": "nmi",
+    "abbreviation": "nmi",
+    "cf": 0,
+    "description": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+    "dimension_id": 1,
+    "id": 14,
+    "info": "Corresponds approximately to one minute of latitude along any meridian. It is a non-SI unit used by special interest groups such as navigators in the shipping and aviation industries. It is commonly used in international law and treaties, especially regarding the limits of territorial waters. It developed from the geographical mile.",
+    "lf": 1852,
+    "name": "mile(nautical)"
+   },
+   {
+    "abbr": "mm",
+    "abbreviation": "mm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 15,
+    "lf": 0.001,
+    "name": "millimetre"
+   },
+   {
+    "abbr": "nm",
+    "abbreviation": "nm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 16,
+    "lf": 1e-09,
+    "name": "nanometre"
+   },
+   {
+    "abbr": "pc",
+    "abbreviation": "pc",
+    "cf": 0,
+    "description": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+    "dimension_id": 1,
+    "id": 17,
+    "info": "The name parsec stands for ''parallax of one second of arc'', and one parsec is defined to be the distance from the Earth to a star that has a parallax of 1 arcsecond.",
+    "lf": 30856776000000000,
+    "name": "parsec"
+   },
+   {
+    "abbr": "pm",
+    "abbreviation": "pm",
+    "cf": 0,
+    "dimension_id": 1,
+    "id": 18,
+    "lf": 1e-12,
+    "name": "picometre"
+   },
+   {
+    "abbr": "yd",
+    "abbreviation": "yd",
+    "cf": 0,
+    "description": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+    "dimension_id": 1,
+    "id": 19,
+    "info": "The international yard is defined as 3 feet, 36 inches, or 1/1760 of a mile, which is exactly 0.9144 metres.",
+    "lf": 0.9144,
+    "name": "yard"
+   },
+   {
+    "abbr": "m^2",
+    "abbreviation": "m^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 20,
+    "lf": 1,
+    "name": "square metre"
+   },
+   {
+    "abbr": "km^2",
+    "abbreviation": "km^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 21,
+    "lf": 1000000,
+    "name": "square kilometre"
+   },
+   {
+    "abbr": "a",
+    "abbreviation": "a",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 22,
+    "lf": 100,
+    "name": "are"
+   },
+   {
+    "abbr": "ac",
+    "abbreviation": "ac",
+    "cf": 0,
+    "description": "International acre.",
+    "dimension_id": 2,
+    "id": 23,
+    "info": "International acre.",
+    "lf": 4046.8564224,
+    "name": "acre"
+   },
+   {
+    "abbr": "ac (US)",
+    "abbreviation": "ac (US)",
+    "cf": 0,
+    "description": "United States survey acre.",
+    "dimension_id": 2,
+    "id": 24,
+    "info": "United States survey acre.",
+    "lf": 4046.87261,
+    "name": "acre(US)"
+   },
+   {
+    "abbr": "ha",
+    "abbreviation": "ha",
+    "cf": 0,
+    "description": "Commonly used for measuring land area.",
+    "dimension_id": 2,
+    "id": 25,
+    "info": "Commonly used for measuring land area.",
+    "lf": 10000,
+    "name": "hectare"
+   },
+   {
+    "abbr": "yd^2",
+    "abbreviation": "yd^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 26,
+    "lf": 0.83612736,
+    "name": "square yard"
+   },
+   {
+    "abbr": "ft^2",
+    "abbreviation": "ft^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 27,
+    "lf": 0.09290304,
+    "name": "square foot"
+   },
+   {
+    "abbr": "in^2",
+    "abbreviation": "in^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 28,
+    "lf": 0.00064516,
+    "name": "square inch"
+   },
+   {
+    "abbr": "mi^2",
+    "abbreviation": "mi^2",
+    "cf": 0,
+    "dimension_id": 2,
+    "id": 29,
+    "lf": 2589988.110336,
+    "name": "square mile"
+   },
+   {
+    "abbr": "kg m^-2",
+    "abbreviation": "kg m^-2",
+    "cf": 0,
+    "dimension_id": 3,
+    "id": 30,
+    "lf": 1,
+    "name": "kilograms per square metre"
+   },
+   {
+    "abbr": "t ac^-1",
+    "abbreviation": "t ac^-1",
+    "cf": 0.0,
+    "dimension_id": 3,
+    "id": 31,
+    "lf": 4.0469,
+    "name": "tonnes per acre"
+   },
+   {
+    "abbr": "t ha^-1",
+    "abbreviation": "t ha^-1",
+    "cf": 0.0,
+    "dimension_id": 3,
+    "id": 32,
+    "lf": 10.0,
+    "name": "tonnes per hectare"
+   },
+   {
+    "abbr": "bbl",
+    "abbreviation": "bbl",
+    "cf": 0,
+    "description": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+    "dimension_id": 4,
+    "id": 33,
+    "info": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+    "lf": 0.158987295,
+    "name": "barrel(oil)"
+   },
+   {
+    "abbr": "cl",
+    "abbreviation": "cl",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 34,
+    "lf": 1e-05,
+    "name": "centilitre"
+   },
+   {
+    "abbr": "cm^3",
+    "abbreviation": "cm^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 35,
+    "lf": 1e-06,
+    "name": "cubic centimetre"
+   },
+   {
+    "abbr": "dm^3",
+    "abbreviation": "dm^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 36,
+    "lf": 0.001,
+    "name": "cubic decimetre"
+   },
+   {
+    "abbr": "hm^3",
+    "abbreviation": "hm^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 37,
+    "lf": 1000000.0,
+    "name": "cubic hectometre"
+   },
+   {
+    "abbr": "ft^3",
+    "abbreviation": "ft^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 38,
+    "lf": 0.028316846592,
+    "name": "cubic foot"
+   },
+   {
+    "abbr": "in^3",
+    "abbreviation": "in^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 39,
+    "lf": 1.6387064e-05,
+    "name": "cubic inch"
+   },
+   {
+    "abbr": "m^3",
+    "abbreviation": "m^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 40,
+    "lf": 1,
+    "name": "cubic metre"
+   },
+   {
+    "abbr": "mcum",
+    "abbreviation": "mcum",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 41,
+    "lf": 1000000,
+    "name": "million cubic metre"
+   },
+   {
+    "abbr": "mm^3",
+    "abbreviation": "mm^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 42,
+    "lf": 1e-09,
+    "name": "cubic millimetre"
+   },
+   {
+    "abbr": "yd^3",
+    "abbreviation": "yd^3",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 43,
+    "lf": 0.764554857984,
+    "name": "cubic yard"
+   },
+   {
+    "abbr": "dl",
+    "abbreviation": "dl",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 44,
+    "lf": 0.0001,
+    "name": "decilitre"
+   },
+   {
+    "abbr": "fl oz",
+    "abbreviation": "fl oz",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 45,
+    "lf": 2.9574e-05,
+    "name": "fluid ounce(US)"
+   },
+   {
+    "abbr": "gal",
+    "abbreviation": "gal",
+    "cf": 0,
+    "description": "US liquid gallon is 231 in^3 or 128 fl oz or 3.785411784 L.",
+    "dimension_id": 4,
+    "id": 46,
+    "info": "US liquid gallon is 231 in^3 or 128 fl oz or 3.785411784 L.",
+    "lf": 0.003785411784,
+    "name": "gallon, liquid(US)"
+   },
+   {
+    "abbr": "Ml",
+    "abbreviation": "Ml",
+    "cf": 0,
+    "description": "A megalitre is a unit used in water management (1 Ml = 10^3 m^3).",
+    "dimension_id": 4,
+    "id": 47,
+    "info": "A megalitre is a unit used in water management (1 Ml = 10^3 m^3).",
+    "lf": 1000,
+    "name": "megalitre"
+   },
+   {
+    "abbr": "l",
+    "abbreviation": "l",
+    "cf": 0,
+    "description": "A litre is defined as a special name for a cubic decimetre (1 L = 1 dm^3).",
+    "dimension_id": 4,
+    "id": 48,
+    "info": "A litre is defined as a special name for a cubic decimetre (1 L = 1 dm^3).",
+    "lf": 0.001,
+    "name": "litre"
+   },
+   {
+    "abbr": "ml",
+    "abbreviation": "ml",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 49,
+    "lf": 1e-06,
+    "name": "millilitre"
+   },
+   {
+    "abbr": "pt",
+    "abbreviation": "pt",
+    "cf": 0,
+    "dimension_id": 4,
+    "id": 50,
+    "lf": 0.000473176475,
+    "name": "pint, liquid(US)"
+   },
+   {
+    "abbr": "ac-ft",
+    "abbreviation": "ac-ft",
+    "cf": 0,
+    "description": "An acre foot is the volume of water that covers one acre in one foot. This unit is popular among irrigation people in the US.",
+    "dimension_id": 4,
+    "id": 51,
+    "info": "An acre foot is the volume of water that covers one acre in one foot. This unit is popular among irrigation people in the US.",
+    "lf": 1.23348184,
+    "name": "acre-foot"
+   },
+   {
+    "abbr": "ac-in",
+    "abbreviation": "ac-in",
+    "cf": 0,
+    "description": "See acre-foot.",
+    "dimension_id": 4,
+    "id": 52,
+    "info": "See acre-foot.",
+    "lf": 0.102790153,
+    "name": "acre-inch"
+   },
+   {
+    "abbr": "\u00b0",
+    "abbreviation": "\u00b0",
+    "cf": 0,
+    "description": "Is a measurement of plane angle, representing 1/360 of a full rotation",
+    "dimension_id": 5,
+    "id": 53,
+    "info": "Is a measurement of plane angle, representing 1/360 of a full rotation",
+    "lf": 1,
+    "name": "degree"
+   },
+   {
+    "abbr": "grd",
+    "abbreviation": "grd",
+    "cf": 0,
+    "description": "One grad equals 9/10 of a degree or PI/200 of a radian",
+    "dimension_id": 5,
+    "id": 54,
+    "info": "One grad equals 9/10 of a degree or PI/200 of a radian",
+    "lf": 0.9,
+    "name": "grad or gon"
+   },
+   {
+    "abbr": "rad",
+    "abbreviation": "rad",
+    "cf": 0,
+    "description": "1 rad=180/PI ",
+    "dimension_id": 5,
+    "id": 55,
+    "info": "1 rad=180/PI ",
+    "lf": 57.29577951,
+    "name": "radian"
+   },
+   {
+    "abbr": "'",
+    "abbreviation": "'",
+    "cf": 0,
+    "description": "1\u00b0=1/60     ",
+    "dimension_id": 5,
+    "id": 56,
+    "info": "1\u00b0=1/60     ",
+    "lf": 0.0166666666,
+    "name": "minutes"
+   },
+   {
+    "abbr": "''",
+    "abbreviation": "''",
+    "cf": 0,
+    "description": "1\u00b0=1/3600   ",
+    "dimension_id": 5,
+    "id": 57,
+    "info": "1\u00b0=1/3600   ",
+    "lf": 0.00027777777778,
+    "name": "seconds"
+   },
+   {
+    "abbr": "m s^-1",
+    "abbreviation": "m s^-1",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 58,
+    "lf": 1,
+    "name": "metre/second"
+   },
+   {
+    "abbr": "fph",
+    "abbreviation": "fph",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 59,
+    "lf": 8.4666666666e-05,
+    "name": "foot/hour"
+   },
+   {
+    "abbr": "ipm",
+    "abbreviation": "ipm",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 60,
+    "lf": 0.00042333333333,
+    "name": "inch/minute"
+   },
+   {
+    "abbr": "fpm",
+    "abbreviation": "fpm",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 61,
+    "lf": 0.00508,
+    "name": "foot/minute"
+   },
+   {
+    "abbr": "ips",
+    "abbreviation": "ips",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 62,
+    "lf": 0.0254,
+    "name": "inch/second"
+   },
+   {
+    "abbr": "km h^-1",
+    "abbreviation": "km h^-1",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 63,
+    "lf": 0.27777777777778,
+    "name": "kilometre/hour"
+   },
+   {
+    "abbr": "fps",
+    "abbreviation": "fps",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 64,
+    "lf": 0.3048,
+    "name": "foot/second"
+   },
+   {
+    "abbr": "mph",
+    "abbreviation": "mph",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 65,
+    "lf": 0.44704,
+    "name": "mile/hour"
+   },
+   {
+    "abbr": "mm mon^-1",
+    "abbreviation": "mm mon^-1",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 66,
+    "lf": 2592000000,
+    "name": "millimetre/month"
+   },
+   {
+    "abbr": "kn",
+    "abbreviation": "kn",
+    "cf": 0,
+    "description": "Knot is a unit of speed, equal to one nautical mile per hour.",
+    "dimension_id": 6,
+    "id": 67,
+    "info": "Knot is a unit of speed, equal to one nautical mile per hour.",
+    "lf": 0.514444,
+    "name": "knot"
+   },
+   {
+    "abbr": "mpm",
+    "abbreviation": "mpm",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 68,
+    "lf": 26.8224,
+    "name": "mile/minute"
+   },
+   {
+    "abbr": "mps",
+    "abbreviation": "mps",
+    "cf": 0,
+    "dimension_id": 6,
+    "id": 69,
+    "lf": 1609.344,
+    "name": "mile/second"
+   },
+   {
+    "abbr": "c",
+    "abbreviation": "c",
+    "cf": 0,
+    "description": "The speed of light in a vacuum is an important physical constant denoted by the letter c for constant or the Latin word celeritas meaning 'swiftness'. It is the speed of all electromagnetic radiation, including visible light, in a vacuum. More generally, it is the speed of anything having zero rest mass.",
+    "dimension_id": 6,
+    "id": 70,
+    "info": "The speed of light in a vacuum is an important physical constant denoted by the letter c for constant or the Latin word celeritas meaning 'swiftness'. It is the speed of all electromagnetic radiation, including visible light, in a vacuum. More generally, it is the speed of anything having zero rest mass.",
+    "lf": 299792458.0,
+    "name": "speed of light in vacuum"
+   },
+   {
+    "abbr": "day",
+    "abbreviation": "day",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 71,
+    "lf": 86400,
+    "name": "day"
+   },
+   {
+    "abbr": "h",
+    "abbreviation": "h",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 72,
+    "lf": 3600,
+    "name": "hour"
+   },
+   {
+    "abbr": "min",
+    "abbreviation": "min",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 73,
+    "lf": 60,
+    "name": "minute"
+   },
+   {
+    "abbr": "mon",
+    "abbreviation": "mon",
+    "cf": 0,
+    "description": "Here: 1 month =  1/12 year.              January = 31 days              February, 28 days, 29 in leap years, or 30 on certain occasions in related calendars             March, 31 days             April, 30 days             May, 31 days             June, 30 days             July, 31 days             August, 31 days             September, 30 days             October, 31 days             November, 30 days             December, 31 days",
+    "dimension_id": 7,
+    "id": 74,
+    "info": "Here: 1 month =  1/12 year.              January = 31 days              February, 28 days, 29 in leap years, or 30 on certain occasions in related calendars             March, 31 days             April, 30 days             May, 31 days             June, 30 days             July, 31 days             August, 31 days             September, 30 days             October, 31 days             November, 30 days             December, 31 days",
+    "lf": 2629743.8328,
+    "name": "month"
+   },
+   {
+    "abbr": "s",
+    "abbreviation": "s",
+    "cf": 0,
+    "description": "The second is the SI base unit of time and is defined as the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium-133 atom. This definition refers to a caesium atom at rest at a temperature of 0 K",
+    "dimension_id": 7,
+    "id": 75,
+    "info": "The second is the SI base unit of time and is defined as the duration of 9 192 631 770 periods of the radiation corresponding to the transition between the two hyperfine levels of the ground state of the caesium-133 atom. This definition refers to a caesium atom at rest at a temperature of 0 K",
+    "lf": 1,
+    "name": "second"
+   },
+   {
+    "abbr": "ms",
+    "abbreviation": "ms",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 76,
+    "lf": 0.001,
+    "name": "millisecond"
+   },
+   {
+    "abbr": "\u00b5s",
+    "abbreviation": "\u00b5s",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 77,
+    "lf": 1e-06,
+    "name": "microsecond"
+   },
+   {
+    "abbr": "ns",
+    "abbreviation": "ns",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 78,
+    "lf": 1e-09,
+    "name": "nanosecond"
+   },
+   {
+    "abbr": "ps",
+    "abbreviation": "ps",
+    "cf": 0,
+    "dimension_id": 7,
+    "id": 79,
+    "lf": 1e-12,
+    "name": "picosecond"
+   },
+   {
+    "abbr": "yr",
+    "abbreviation": "yr",
+    "cf": 0,
+    "description": "Here: 1 year = 365.242199 days.",
+    "dimension_id": 7,
+    "id": 80,
+    "info": "Here: 1 year = 365.242199 days.",
+    "lf": 31556925.9936,
+    "name": "year"
+   },
+   {
+    "abbr": "BTU",
+    "abbreviation": "BTU",
+    "cf": 0,
+    "description": "The British thermal unit (BTU or Btu) is a unit of energy used in the United States. In most other areas, it has been replaced by the SI unit of energy, the joule (J). A Btu is defined as the amount of heat required to raise the temperature of one pound avoirdupois of water by one degree Fahrenheit. 143 Btu is required to melt a pound of ice. As is the case with the calorie, several different definitions of the Btu exist, here ISO BTU is used  1 ISO BTU = 1055.056 J",
+    "dimension_id": 8,
+    "id": 81,
+    "info": "The British thermal unit (BTU or Btu) is a unit of energy used in the United States. In most other areas, it has been replaced by the SI unit of energy, the joule (J). A Btu is defined as the amount of heat required to raise the temperature of one pound avoirdupois of water by one degree Fahrenheit. 143 Btu is required to melt a pound of ice. As is the case with the calorie, several different definitions of the Btu exist, here ISO BTU is used  1 ISO BTU = 1055.056 J",
+    "lf": 1055.056,
+    "name": "BTU(IT)"
+   },
+   {
+    "abbr": "cal",
+    "abbreviation": "cal",
+    "cf": 0,
+    "description": "The small calorie or gram calorie approximates the energy needed to increase the temperature of 1 g of water by 1C. Here the definition adopted by the Fifth International Conference on Properties of Steam (London, July 1956) is used. 1 cal = 4.1868 J exactly.",
+    "dimension_id": 8,
+    "id": 82,
+    "info": "The small calorie or gram calorie approximates the energy needed to increase the temperature of 1 g of water by 1C. Here the definition adopted by the Fifth International Conference on Properties of Steam (London, July 1956) is used. 1 cal = 4.1868 J exactly.",
+    "lf": 4.1868,
+    "name": "calorie(IT)"
+   },
+   {
+    "abbr": "eV",
+    "abbreviation": "eV",
+    "cf": 0,
+    "description": "The electronvolt is the amount of kinetic energy gained by a single unbound electron when it passes through an electrostatic potential difference of one volt, in vacuum",
+    "dimension_id": 8,
+    "id": 83,
+    "info": "The electronvolt is the amount of kinetic energy gained by a single unbound electron when it passes through an electrostatic potential difference of one volt, in vacuum",
+    "lf": 1.60217733e-19,
+    "name": "electronvolt"
+   },
+   {
+    "abbr": "erg",
+    "abbreviation": "erg",
+    "cf": 0,
+    "description": "An erg is the unit of energy and mechanical work in the centimetre-gram-second (CGS) system of units. Its name is derived from the Greek word meaning 'work'. The erg is a quite small unit, equal to a force of one dyne exerted for a distance of one centimetre",
+    "dimension_id": 8,
+    "id": 84,
+    "info": "An erg is the unit of energy and mechanical work in the centimetre-gram-second (CGS) system of units. Its name is derived from the Greek word meaning 'work'. The erg is a quite small unit, equal to a force of one dyne exerted for a distance of one centimetre",
+    "lf": 1e-07,
+    "name": "erg"
+   },
+   {
+    "abbr": "GJ",
+    "abbreviation": "GJ",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 85,
+    "lf": 1000000000.0,
+    "name": "gigajoule"
+   },
+   {
+    "abbr": "hph",
+    "abbreviation": "hph",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 86,
+    "lf": 2684520,
+    "name": "horsepower-hours"
+   },
+   {
+    "abbr": "J",
+    "abbreviation": "J",
+    "cf": 0,
+    "description": "The joule is a derived unit defined as the work done or energy required, to exert a force of one newton for a distance of one metre, so the same quantity may be referred to as a newton metre or newton-metre with the symbol N\u00b7m. However, the newton metre is usually used as a measure of torque, not energy",
+    "dimension_id": 8,
+    "id": 87,
+    "info": "The joule is a derived unit defined as the work done or energy required, to exert a force of one newton for a distance of one metre, so the same quantity may be referred to as a newton metre or newton-metre with the symbol N\u00b7m. However, the newton metre is usually used as a measure of torque, not energy",
+    "lf": 1,
+    "name": "joule"
+   },
+   {
+    "abbr": "kJ",
+    "abbreviation": "kJ",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 88,
+    "lf": 1000,
+    "name": "kilojoule"
+   },
+   {
+    "abbr": "kcal",
+    "abbreviation": "kcal",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 89,
+    "lf": 4184.0,
+    "name": "kilocalorie"
+   },
+   {
+    "abbr": "Wh",
+    "abbreviation": "Wh",
+    "cf": 0,
+    "description": "One watt-hour is equivalent to one watt of power used for one hour. This is equivalent to 3,600 joules. For example, a sixty watt light bulb uses 60 watt-hours of energy every hour",
+    "dimension_id": 8,
+    "id": 90,
+    "info": "One watt-hour is equivalent to one watt of power used for one hour. This is equivalent to 3,600 joules. For example, a sixty watt light bulb uses 60 watt-hours of energy every hour",
+    "lf": 3600,
+    "name": "watt-hour"
+   },
+   {
+    "abbr": "kWh",
+    "abbreviation": "kWh",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 91,
+    "lf": 3600000,
+    "name": "kilowatt-hour"
+   },
+   {
+    "abbr": "MWh",
+    "abbreviation": "MWh",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 92,
+    "lf": 3600000000,
+    "name": "Megawatt-hour"
+   },
+   {
+    "abbr": "GWh",
+    "abbreviation": "GWh",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 93,
+    "lf": 3600000000000,
+    "name": "Gigawatt-hour"
+   },
+   {
+    "abbr": "MJ",
+    "abbreviation": "MJ",
+    "cf": 0,
+    "dimension_id": 8,
+    "id": 94,
+    "lf": 1000000.0,
+    "name": "megajoule"
+   },
+   {
+    "abbr": "dyn",
+    "abbreviation": "dyn",
+    "cf": 0,
+    "description": "The dyne is a unit of force specified in the centimetre-gram-second (cgs) system of units. One dyne is equal to exactly 10-5 newtons. The dyne can be defined as 'the force required to accelerate a mass of one gram at a rate of one centimetre per second squared'",
+    "dimension_id": 9,
+    "id": 95,
+    "info": "The dyne is a unit of force specified in the centimetre-gram-second (cgs) system of units. One dyne is equal to exactly 10-5 newtons. The dyne can be defined as 'the force required to accelerate a mass of one gram at a rate of one centimetre per second squared'",
+    "lf": 1e-05,
+    "name": "dyne"
+   },
+   {
+    "abbr": "gf",
+    "abbreviation": "gf",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 96,
+    "lf": 0.00980665,
+    "name": "gram-force"
+   },
+   {
+    "abbr": "J m^-1",
+    "abbreviation": "J m^-1",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 97,
+    "lf": 1,
+    "name": "joule/metre"
+   },
+   {
+    "abbr": "kg m s^-2",
+    "abbreviation": "kg m s^-2",
+    "cf": 0,
+    "description": "Same as 1 newton",
+    "dimension_id": 9,
+    "id": 98,
+    "info": "Same as 1 newton",
+    "lf": 1,
+    "name": "kg\u00b7m/s^2"
+   },
+   {
+    "abbr": "kgf",
+    "abbreviation": "kgf",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 99,
+    "lf": 9.80665,
+    "name": "kilogram-force"
+   },
+   {
+    "abbr": "kp",
+    "abbreviation": "kp",
+    "cf": 0,
+    "description": "The deprecated unit kilogram-force (kgf) or kilopond (kp) is defined as the force exerted by one kilogram of mass in standard Earth gravity. Although the gravitational pull of the Earth varies as a function of position on earth, it is here defined as exactly 9.80665 m/s^2. So one kilogram-force is by definition equal to 9.80665 newtons",
+    "dimension_id": 9,
+    "id": 100,
+    "info": "The deprecated unit kilogram-force (kgf) or kilopond (kp) is defined as the force exerted by one kilogram of mass in standard Earth gravity. Although the gravitational pull of the Earth varies as a function of position on earth, it is here defined as exactly 9.80665 m/s^2. So one kilogram-force is by definition equal to 9.80665 newtons",
+    "lf": 9.80665,
+    "name": "kilopond"
+   },
+   {
+    "abbr": "kipf",
+    "abbreviation": "kipf",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 101,
+    "lf": 4448.2216152548,
+    "name": "kilopound-force"
+   },
+   {
+    "abbr": "lb ft s^-2",
+    "abbreviation": "lb ft s^-2",
+    "cf": 0,
+    "description": "Same as 1 poundal",
+    "dimension_id": 9,
+    "id": 102,
+    "info": "Same as 1 poundal",
+    "lf": 0.138254954376,
+    "name": "lb\u00b7ft/s^2"
+   },
+   {
+    "abbr": "N",
+    "abbreviation": "N",
+    "cf": 0,
+    "description": "A newton is the amount of force required to accelerate a mass of one kilogram at a rate of one metre per second squared. In addition, 1N is the force of gravity on a small apple on Earth",
+    "dimension_id": 9,
+    "id": 103,
+    "info": "A newton is the amount of force required to accelerate a mass of one kilogram at a rate of one metre per second squared. In addition, 1N is the force of gravity on a small apple on Earth",
+    "lf": 1,
+    "name": "newton"
+   },
+   {
+    "abbr": "ozf",
+    "abbreviation": "ozf",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 104,
+    "lf": 0.27801385095342,
+    "name": "ounce-force"
+   },
+   {
+    "abbr": "p",
+    "abbreviation": "p",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 105,
+    "lf": 0.00980665,
+    "name": "pond"
+   },
+   {
+    "abbr": "lbf",
+    "abbreviation": "lbf",
+    "cf": 0,
+    "description": "The pound-force is a non-SI unit of force or weight. The pound-force is equal to a mass of one avoirdupois pound (which is currently defined as exactly 0.45359237 kilogram) multiplied by the standard acceleration due to gravity on Earth. (The pound-force is thus roughly the force exerted due to gravity by a mass of one pound at the surface of the Earth)",
+    "dimension_id": 9,
+    "id": 106,
+    "info": "The pound-force is a non-SI unit of force or weight. The pound-force is equal to a mass of one avoirdupois pound (which is currently defined as exactly 0.45359237 kilogram) multiplied by the standard acceleration due to gravity on Earth. (The pound-force is thus roughly the force exerted due to gravity by a mass of one pound at the surface of the Earth)",
+    "lf": 4.448222,
+    "name": "pound-force"
+   },
+   {
+    "abbr": "pdl",
+    "abbreviation": "pdl",
+    "cf": 0,
+    "description": "The poundal is a non-SI unit of force. It is a part of the absolute foot-pound-second system of units, a coherent subsystem of English units introduced in 1879, and one of several specialized subsystems of mechanical units used as aids in calculations. It is defined as 1 lb\u00b7ft/s^2",
+    "dimension_id": 9,
+    "id": 107,
+    "info": "The poundal is a non-SI unit of force. It is a part of the absolute foot-pound-second system of units, a coherent subsystem of English units introduced in 1879, and one of several specialized subsystems of mechanical units used as aids in calculations. It is defined as 1 lb\u00b7ft/s^2",
+    "lf": 0.138254954376,
+    "name": "poundal"
+   },
+   {
+    "abbr": "tf",
+    "abbreviation": "tf",
+    "cf": 0,
+    "dimension_id": 9,
+    "id": 108,
+    "lf": 9806.65,
+    "name": "tonne-force(metric)"
+   },
+   {
+    "abbr": "carat",
+    "abbreviation": "carat",
+    "cf": 0,
+    "description": "The carat is a unit of mass used for gems, and equals 200 milligrams. The word derives from the Greek keration (fruit of the carob), via Arabic and Italian. Carob seeds were used as weights on precision scales because of their uniform weight. In the distant past, different countries each had their own carat, roughly equivalent to a carob seed",
+    "dimension_id": 10,
+    "id": 109,
+    "info": "The carat is a unit of mass used for gems, and equals 200 milligrams. The word derives from the Greek keration (fruit of the carob), via Arabic and Italian. Carob seeds were used as weights on precision scales because of their uniform weight. In the distant past, different countries each had their own carat, roughly equivalent to a carob seed",
+    "lf": 0.0002,
+    "name": "carat"
+   },
+   {
+    "abbr": "g",
+    "abbreviation": "g",
+    "cf": 0,
+    "dimension_id": 10,
+    "id": 110,
+    "lf": 0.001,
+    "name": "gram"
+   },
+   {
+    "abbr": "kg",
+    "abbreviation": "kg",
+    "cf": 0,
+    "description": "The kilogram is the unit of mass equal to the mass of the international prototype of kilogram. [1st CGPM (1889), 3rd CGPM (1901)]. It is the only SI unit that is still defined in relation to an artifact rather than to a fundamental physical property that can be reproduced in different laboratories.",
+    "dimension_id": 10,
+    "id": 111,
+    "info": "The kilogram is the unit of mass equal to the mass of the international prototype of kilogram. [1st CGPM (1889), 3rd CGPM (1901)]. It is the only SI unit that is still defined in relation to an artifact rather than to a fundamental physical property that can be reproduced in different laboratories.",
+    "lf": 1,
+    "name": "kilogram"
+   },
+   {
+    "abbr": "\u00b5g",
+    "abbreviation": "\u00b5g",
+    "cf": 0,
+    "dimension_id": 10,
+    "id": 112,
+    "lf": 1e-09,
+    "name": "microgram"
+   },
+   {
+    "abbr": "mg",
+    "abbreviation": "mg",
+    "cf": 0,
+    "dimension_id": 10,
+    "id": 113,
+    "lf": 1e-06,
+    "name": "milligram"
+   },
+   {
+    "abbr": "oz",
+    "abbreviation": "oz",
+    "cf": 0,
+    "description": "International avoirdupois ounce (most common). The abbreviation ''oz'' comes from the old Italian word ''onza'' (now spelled oncia), meaning ounce.",
+    "dimension_id": 10,
+    "id": 114,
+    "info": "International avoirdupois ounce (most common). The abbreviation ''oz'' comes from the old Italian word ''onza'' (now spelled oncia), meaning ounce.",
+    "lf": 0.02835,
+    "name": "ounce"
+   },
+   {
+    "abbr": "lbm",
+    "abbreviation": "lbm",
+    "cf": 0,
+    "description": "The pound is the name of a number of units of mass, all in the range of 300 to 600 grams. Most commonly, it refers to the avoirdupois pound (454 g), divided into 16 avoirdupois ounces.",
+    "dimension_id": 10,
+    "id": 115,
+    "info": "The pound is the name of a number of units of mass, all in the range of 300 to 600 grams. Most commonly, it refers to the avoirdupois pound (454 g), divided into 16 avoirdupois ounces.",
+    "lf": 0.45359237,
+    "name": "pound"
+   },
+   {
+    "abbr": "t",
+    "abbreviation": "t",
+    "cf": 0,
+    "dimension_id": 10,
+    "id": 116,
+    "lf": 1000,
+    "name": "tonne"
+   },
+   {
+    "abbr": "BTU h^-1",
+    "abbreviation": "BTU h^-1",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 117,
+    "lf": 0.29301067,
+    "name": "BTU/hour"
+   },
+   {
+    "abbr": "BTU min^-1",
+    "abbreviation": "BTU min^-1",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 118,
+    "lf": 17.56863,
+    "name": "BTU/minutes"
+   },
+   {
+    "abbr": "BTU s^-1",
+    "abbreviation": "BTU s^-1",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 119,
+    "lf": 1055.056,
+    "name": "BTU/seconds"
+   },
+   {
+    "abbr": "cal s^-1",
+    "abbreviation": "cal s^-1",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 120,
+    "lf": 4.183076,
+    "name": "calorie/seconds"
+   },
+   {
+    "abbr": "GW",
+    "abbreviation": "GW",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 121,
+    "lf": 1000000000.0,
+    "name": "gigawatt"
+   },
+   {
+    "abbr": "hp",
+    "abbreviation": "hp",
+    "cf": 0,
+    "description": "The mechanical horsepower is originally proposed by James Watt in 1782.",
+    "dimension_id": 11,
+    "id": 122,
+    "info": "The mechanical horsepower is originally proposed by James Watt in 1782.",
+    "lf": 745.6998715822702,
+    "name": "horsepower"
+   },
+   {
+    "abbr": "W",
+    "abbreviation": "W",
+    "cf": 0,
+    "description": "One watt is one joule of energy per second",
+    "dimension_id": 11,
+    "id": 123,
+    "info": "One watt is one joule of energy per second",
+    "lf": 1,
+    "name": "watt"
+   },
+   {
+    "abbr": "kW",
+    "abbreviation": "kW",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 124,
+    "lf": 1000,
+    "name": "kilowatt"
+   },
+   {
+    "abbr": "MW",
+    "abbreviation": "MW",
+    "cf": 0,
+    "dimension_id": 11,
+    "id": 125,
+    "lf": 1000000.0,
+    "name": "megawatt"
+   },
+   {
+    "abbr": "VA",
+    "abbreviation": "VA",
+    "cf": 0,
+    "description": "A volt-ampere in electrical terms, means the amount of apparent power in an alternating current circuit equal to a current of one ampere at an emf of one volt. It is dimensionally equivalent to watts",
+    "dimension_id": 11,
+    "id": 126,
+    "info": "A volt-ampere in electrical terms, means the amount of apparent power in an alternating current circuit equal to a current of one ampere at an emf of one volt. It is dimensionally equivalent to watts",
+    "lf": 1,
+    "name": "volt-ampere"
+   },
+   {
+    "abbr": "atm",
+    "abbreviation": "atm",
+    "cf": 0,
+    "description": "an atmosphere (symbol: atm) or standard atmosphere is a unit of pressure roughly equal to the average atmospheric pressure at sea level on Earth. It is defined as 101.325 kPa and equal to the pressure under 760 mm of mercury",
+    "dimension_id": 12,
+    "id": 127,
+    "info": "an atmosphere (symbol: atm) or standard atmosphere is a unit of pressure roughly equal to the average atmospheric pressure at sea level on Earth. It is defined as 101.325 kPa and equal to the pressure under 760 mm of mercury",
+    "lf": 101325,
+    "name": "atmosphere"
+   },
+   {
+    "abbr": "Pa",
+    "abbreviation": "Pa",
+    "cf": 0,
+    "description": "The pascal is equivalent to one newton per square metre, and was used in SI under that name before the name pascal was adopted by the 14th CGPM in 1971. The same unit is also used for stress, Young's modulus, and tensile strength",
+    "dimension_id": 12,
+    "id": 128,
+    "info": "The pascal is equivalent to one newton per square metre, and was used in SI under that name before the name pascal was adopted by the 14th CGPM in 1971. The same unit is also used for stress, Young's modulus, and tensile strength",
+    "lf": 1,
+    "name": "pascal"
+   },
+   {
+    "abbr": "bar",
+    "abbreviation": "bar",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 129,
+    "lf": 100000,
+    "name": "bar"
+   },
+   {
+    "abbr": "hPa",
+    "abbreviation": "hPa",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 130,
+    "lf": 100,
+    "name": "hectopascal"
+   },
+   {
+    "abbr": "inH2O",
+    "abbreviation": "inH2O",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 131,
+    "lf": 249.08891,
+    "name": "iches of water"
+   },
+   {
+    "abbr": "inHg",
+    "abbreviation": "inHg",
+    "cf": 0,
+    "description": "Inches of mercury is a non-SI unit for pressure. It is defined as the pressure exerted by a column of mercury of 1 inch in height at 0 \u00b0C at the standard acceleration of gravity. 1 inHg = 3386.389 pascals at 0 \u00b0C.",
+    "dimension_id": 12,
+    "id": 132,
+    "info": "Inches of mercury is a non-SI unit for pressure. It is defined as the pressure exerted by a column of mercury of 1 inch in height at 0 \u00b0C at the standard acceleration of gravity. 1 inHg = 3386.389 pascals at 0 \u00b0C.",
+    "lf": 3386.388,
+    "name": "inches of mercury"
+   },
+   {
+    "abbr": "kPa",
+    "abbreviation": "kPa",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 133,
+    "lf": 1000,
+    "name": "kilopascal"
+   },
+   {
+    "abbr": "mH2O",
+    "abbreviation": "mH2O",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 134,
+    "lf": 9806.65,
+    "name": "metre of water"
+   },
+   {
+    "abbr": "\u00b5bar",
+    "abbreviation": "\u00b5bar",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 135,
+    "lf": 0.1,
+    "name": "microbar"
+   },
+   {
+    "abbr": "mbar",
+    "abbreviation": "mbar",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 136,
+    "lf": 100,
+    "name": "milibar"
+   },
+   {
+    "abbr": "mmHg",
+    "abbreviation": "mmHg",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 137,
+    "lf": 133.322,
+    "name": "millimetre of mercury"
+   },
+   {
+    "abbr": "mmH2O",
+    "abbreviation": "mmH2O",
+    "cf": 0,
+    "dimension_id": 12,
+    "id": 138,
+    "lf": 9.80665,
+    "name": "millimetre of water"
+   },
+   {
+    "abbr": "psi",
+    "abbreviation": "psi",
+    "cf": 0,
+    "description": "The pound-force per square inch (symbol: lbf/in^2) is a non-SI unit of pressure based on avoirdupois units. In casual English language use it is rendered as 'pounds per square inch', abbreviated to psi with little distinction between 'mass' and 'force'",
+    "dimension_id": 12,
+    "id": 139,
+    "info": "The pound-force per square inch (symbol: lbf/in^2) is a non-SI unit of pressure based on avoirdupois units. In casual English language use it is rendered as 'pounds per square inch', abbreviated to psi with little distinction between 'mass' and 'force'",
+    "lf": 6894.76,
+    "name": "lbf/in^2"
+   },
+   {
+    "abbr": "at",
+    "abbreviation": "at",
+    "cf": 0,
+    "description": "A technical atmosphere is a non-SI unit of pressure equal to 1 kilogram-force per square centimetre, i.e. 98.066 5 kilopascals (kPa) or about 0.96784 standard atmospheres",
+    "dimension_id": 12,
+    "id": 140,
+    "info": "A technical atmosphere is a non-SI unit of pressure equal to 1 kilogram-force per square centimetre, i.e. 98.066 5 kilopascals (kPa) or about 0.96784 standard atmospheres",
+    "lf": 98066.5,
+    "name": "technical atmosphere"
+   },
+   {
+    "abbr": "torr",
+    "abbreviation": "torr",
+    "cf": 0,
+    "description": "The torr (symbol: Torr) or millimetre of mercury (mmHg) is a non-SI unit of pressure. It is the atmospheric pressure that supports a column of mercury 1 millimetre high",
+    "dimension_id": 12,
+    "id": 141,
+    "info": "The torr (symbol: Torr) or millimetre of mercury (mmHg) is a non-SI unit of pressure. It is the atmospheric pressure that supports a column of mercury 1 millimetre high",
+    "lf": 133.322,
+    "name": "torr"
+   },
+   {
+    "abbr": "\u00b0C",
+    "abbreviation": "\u00b0C",
+    "cf": 273.15,
+    "description": "The Celsius scale sets 0.01 \u00b0C to be at the triple point of water and a degree Celsius to be 1/273.16 of the difference in temperature between the triple point of water and absolute zero. Until 1954 the scale was defined with the freezing point of water at 0 \u00b0C and the boiling point at 100 \u00b0C at standard atmospheric pressure",
+    "dimension_id": 13,
+    "id": 142,
+    "info": "The Celsius scale sets 0.01 \u00b0C to be at the triple point of water and a degree Celsius to be 1/273.16 of the difference in temperature between the triple point of water and absolute zero. Until 1954 the scale was defined with the freezing point of water at 0 \u00b0C and the boiling point at 100 \u00b0C at standard atmospheric pressure",
+    "lf": 1,
+    "name": "Celsius"
+   },
+   {
+    "abbr": "\u00b0De",
+    "abbreviation": "\u00b0De",
+    "cf": 373.15,
+    "description": "The Delisle scale is a temperature scale invented in 1732 by the French astronomer Joseph-Nicolas Delisle (16881768). It is similar to that of Reaumur",
+    "dimension_id": 13,
+    "id": 143,
+    "info": "The Delisle scale is a temperature scale invented in 1732 by the French astronomer Joseph-Nicolas Delisle (16881768). It is similar to that of Reaumur",
+    "lf": -0.6666666666666666,
+    "name": "Delisle"
+   },
+   {
+    "abbr": "\u00b0F",
+    "abbreviation": "\u00b0F",
+    "cf": 255.37222222222223,
+    "description": "In this scale, the freezing point of water is 32 degrees Fahrenheit (written as 32 \u00b0F), and the boiling point is 212 degrees, placing the boiling and melting points of water 180 degrees apart. Thus the unit of this scale, a degree Fahrenheit, is 5/9ths of a kelvin (which is a degree Celsius), and negative 40 degrees Fahrenheit is equal to negative 40 degrees Celsius",
+    "dimension_id": 13,
+    "id": 144,
+    "info": "In this scale, the freezing point of water is 32 degrees Fahrenheit (written as 32 \u00b0F), and the boiling point is 212 degrees, placing the boiling and melting points of water 180 degrees apart. Thus the unit of this scale, a degree Fahrenheit, is 5/9ths of a kelvin (which is a degree Celsius), and negative 40 degrees Fahrenheit is equal to negative 40 degrees Celsius",
+    "lf": 0.5555555555555556,
+    "name": "Fahrenheit"
+   },
+   {
+    "abbr": "K",
+    "abbreviation": "K",
+    "cf": 0,
+    "description": "The kelvin, unit of thermodynamic temperature is the fraction 1/273.16 of the thermodynamic temperature of the triple point of water. [13th CGPM (1967), Resolution 4]",
+    "dimension_id": 13,
+    "id": 145,
+    "info": "The kelvin, unit of thermodynamic temperature is the fraction 1/273.16 of the thermodynamic temperature of the triple point of water. [13th CGPM (1967), Resolution 4]",
+    "lf": 1,
+    "name": "Kelvin"
+   },
+   {
+    "abbr": "\u00b0Ra",
+    "abbreviation": "\u00b0Ra",
+    "cf": 0,
+    "description": "Like Kelvin, Rankine zero is absolute zero, but Fahrenheit degrees are used. As a result, a difference of 1\u00b0R is equal to a difference of 1\u00b0F, but 0\u00b0R is 459.67\u00b0F",
+    "dimension_id": 13,
+    "id": 146,
+    "info": "Like Kelvin, Rankine zero is absolute zero, but Fahrenheit degrees are used. As a result, a difference of 1\u00b0R is equal to a difference of 1\u00b0F, but 0\u00b0R is 459.67\u00b0F",
+    "lf": 0.5555555555555556,
+    "name": "Rankine"
+   },
+   {
+    "abbr": "\u00b0R\u00e9",
+    "abbreviation": "\u00b0R\u00e9",
+    "cf": 273.15,
+    "description": "The freezing point of water is 0 degrees R\u00e9aumur, the boiling point 80 degrees R\u00e9aumur. Hence a degree Reaumur is 1.25 degrees Celsius or kelvins. The R\u00e9aumur temperature scale is also known as the octogesimal division (division octogesimale)",
+    "dimension_id": 13,
+    "id": 147,
+    "info": "The freezing point of water is 0 degrees R\u00e9aumur, the boiling point 80 degrees R\u00e9aumur. Hence a degree Reaumur is 1.25 degrees Celsius or kelvins. The R\u00e9aumur temperature scale is also known as the octogesimal division (division octogesimale)",
+    "lf": 1.25,
+    "name": "R\u00e9aumur"
+   },
+   {
+    "abbr": "\u00b0R\u00f8",
+    "abbreviation": "\u00b0R\u00f8",
+    "cf": 258.8642857142857,
+    "description": "R\u00f8mer is a disused temperature scale named after the Danish astronomer Ole Christensen R\u00f8mer, who proposed it in 1701",
+    "dimension_id": 13,
+    "id": 148,
+    "info": "R\u00f8mer is a disused temperature scale named after the Danish astronomer Ole Christensen R\u00f8mer, who proposed it in 1701",
+    "lf": 1.9047619047619047,
+    "name": "R\u00f8mer"
+   },
+   {
+    "abbr": "m^3 s^-1",
+    "abbreviation": "m^3 s^-1",
+    "cf": 0,
+    "description": "SI unit for volumetric flow rate.",
+    "dimension_id": 14,
+    "id": 149,
+    "info": "SI unit for volumetric flow rate.",
+    "lf": 1,
+    "name": "cubic metres per second"
+   },
+   {
+    "abbr": "m^3 min^-1",
+    "abbreviation": "m^3 min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 150,
+    "lf": 0.0166666667,
+    "name": "cubic metres per minute"
+   },
+   {
+    "abbr": "m^3 h^-1",
+    "abbreviation": "m^3 h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 151,
+    "lf": 0.000277777778,
+    "name": "cubic metres per hour"
+   },
+   {
+    "abbr": "m^3 day^-1",
+    "abbreviation": "m^3 day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 152,
+    "lf": 1.15740741e-05,
+    "name": "cubic metres per day"
+   },
+   {
+    "abbr": "m^3 mon^-1",
+    "abbreviation": "m^3 mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 153,
+    "lf": 3.80265176e-07,
+    "name": "cubic metres per month"
+   },
+   {
+    "abbr": "hm^3 s^-1",
+    "abbreviation": "hm^3 s^-1",
+    "cf": 0,
+    "description": "SI unit for volumetric flow rate.",
+    "dimension_id": 14,
+    "id": 154,
+    "info": "SI unit for volumetric flow rate.",
+    "lf": 1000000.0,
+    "name": "cubic hectometres per second"
+   },
+   {
+    "abbr": "hm^3 min^-1",
+    "abbreviation": "hm^3 min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 155,
+    "lf": 16666.6667,
+    "name": "cubic hectometres per minute"
+   },
+   {
+    "abbr": "hm^3 h^-1",
+    "abbreviation": "hm^3 h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 156,
+    "lf": 277.777778,
+    "name": "cubic hectometres per hour"
+   },
+   {
+    "abbr": "hm^3 day^-1",
+    "abbreviation": "hm^3 day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 157,
+    "lf": 11.5740741,
+    "name": "cubic hectometres per day"
+   },
+   {
+    "abbr": "hm^3 mon^-1",
+    "abbreviation": "hm^3 mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 158,
+    "lf": 0.380265176,
+    "name": "cubic hectometres per month"
+   },
+   {
+    "abbr": "ft^3 s^-1",
+    "abbreviation": "ft^3 s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 159,
+    "lf": 0.0283168466,
+    "name": "cubic foot per second"
+   },
+   {
+    "abbr": "ft^3 min^-1",
+    "abbreviation": "ft^3 min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 160,
+    "lf": 0.000471947443,
+    "name": "cubic foot per minute"
+   },
+   {
+    "abbr": "ft^3 h^-1",
+    "abbreviation": "ft^3 h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 161,
+    "lf": 7.86579072e-06,
+    "name": "cubic foot per hour"
+   },
+   {
+    "abbr": "ft^3 day^-1",
+    "abbreviation": "ft^3 day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 162,
+    "lf": 3.2774128e-07,
+    "name": "cubic foot per day"
+   },
+   {
+    "abbr": "ft^3 mon^-1",
+    "abbreviation": "ft^3 mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 163,
+    "lf": 1.07679106e-08,
+    "name": "cubic foot per month"
+   },
+   {
+    "abbr": "gal s^-1",
+    "abbreviation": "gal s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 164,
+    "lf": 0.00378541178,
+    "name": "gallons per second"
+   },
+   {
+    "abbr": "gal min^-1",
+    "abbreviation": "gal min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 165,
+    "lf": 6.30901964e-05,
+    "name": "gallons per minute"
+   },
+   {
+    "abbr": "gal h^-1",
+    "abbreviation": "gal h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 166,
+    "lf": 1.05150327e-06,
+    "name": "gallons per hour"
+   },
+   {
+    "abbr": "gal day^-1",
+    "abbreviation": "gal day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 167,
+    "lf": 4.38126364e-08,
+    "name": "gallons per day"
+   },
+   {
+    "abbr": "gal mon^-1",
+    "abbreviation": "gal mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 168,
+    "lf": 1.43946028e-09,
+    "name": "gallons per month"
+   },
+   {
+    "abbr": "ac-ft s^-1",
+    "abbreviation": "ac-ft s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 169,
+    "lf": 1233.48184,
+    "name": "acre-foot per second"
+   },
+   {
+    "abbr": "ac-ft min^-1",
+    "abbreviation": "ac-ft min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 170,
+    "lf": 20.5580306,
+    "name": "acre-foot per minute"
+   },
+   {
+    "abbr": "ac-ft h^-1",
+    "abbreviation": "ac-ft h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 171,
+    "lf": 0.342633844,
+    "name": "acre-foot per hour"
+   },
+   {
+    "abbr": "ac-ft day^-1",
+    "abbreviation": "ac-ft day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 172,
+    "lf": 0.0142764102,
+    "name": "acre-foot per day"
+   },
+   {
+    "abbr": "ac-ft mon^-1",
+    "abbreviation": "ac-ft mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 173,
+    "lf": 0.000469050188,
+    "name": "acre-foot per month"
+   },
+   {
+    "abbr": "ac-in s^-1",
+    "abbreviation": "ac-in s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 174,
+    "lf": 102.790153,
+    "name": "acre-inch per second"
+   },
+   {
+    "abbr": "ac-in min^-1",
+    "abbreviation": "ac-in min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 175,
+    "lf": 1.71316922,
+    "name": "acre-inch per minute"
+   },
+   {
+    "abbr": "ac-in h^-1",
+    "abbreviation": "ac-in h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 176,
+    "lf": 0.0285528203,
+    "name": "acre-inch per hour"
+   },
+   {
+    "abbr": "ac-in day^-1",
+    "abbreviation": "ac-in day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 177,
+    "lf": 0.00118970085,
+    "name": "acre-inch per day"
+   },
+   {
+    "abbr": "ac-in mon^-1",
+    "abbreviation": "ac-in mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 178,
+    "lf": 3.90875157e-05,
+    "name": "acre-inch per month"
+   },
+   {
+    "abbr": "l s^-1",
+    "abbreviation": "l s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 179,
+    "lf": 0.001,
+    "name": "litre per second"
+   },
+   {
+    "abbr": "l min^-1",
+    "abbreviation": "l min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 180,
+    "lf": 1.66666667e-05,
+    "name": "litre per minute"
+   },
+   {
+    "abbr": "l h^-1",
+    "abbreviation": "l h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 181,
+    "lf": 2.77777778e-07,
+    "name": "litre per hour"
+   },
+   {
+    "abbr": "l day^-1",
+    "abbreviation": "l day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 182,
+    "lf": 1.15740741e-08,
+    "name": "litre per day"
+   },
+   {
+    "abbr": "l mon^-1",
+    "abbreviation": "l mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 183,
+    "lf": 3.80265176e-10,
+    "name": "litre per month"
+   },
+   {
+    "abbr": "Ml s^-1",
+    "abbreviation": "Ml s^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 184,
+    "lf": 1000,
+    "name": "megalitre per second"
+   },
+   {
+    "abbr": "Ml min^-1",
+    "abbreviation": "Ml min^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 185,
+    "lf": 1.66666667,
+    "name": "megalitre per minute"
+   },
+   {
+    "abbr": "Ml h^-1",
+    "abbreviation": "Ml h^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 186,
+    "lf": 0.277777778,
+    "name": "megalitre per hour"
+   },
+   {
+    "abbr": "Ml day^-1",
+    "abbreviation": "Ml day^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 187,
+    "lf": 0.0115740741,
+    "name": "megalitre per day"
+   },
+   {
+    "abbr": "Ml mon^-1",
+    "abbreviation": "Ml mon^-1",
+    "cf": 0,
+    "dimension_id": 14,
+    "id": 188,
+    "lf": 0.000380265176,
+    "name": "megalitre per month"
+   },
+   {
+    "abbr": "bbl day^-1",
+    "abbreviation": "bbl day^-1",
+    "cf": 0,
+    "description": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+    "dimension_id": 14,
+    "id": 189,
+    "info": "The standard oil barrel is used in the United States for crude oil or other petroleum products. 1 Oil barrel = 42 US gallons",
+    "lf": 0.158987295,
+    "name": "barrel(oil) per day"
+   },
+   {
+    "abbr": "kg s^-1",
+    "abbreviation": "kg s^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 190,
+    "lf": 1.0,
+    "name": "kilograms per second"
+   },
+   {
+    "abbr": "kg min^-1",
+    "abbreviation": "kg min^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 191,
+    "lf": 0.0166666667,
+    "name": "kilograms per minute"
+   },
+   {
+    "abbr": "kg h^-1",
+    "abbreviation": "kg h^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 192,
+    "lf": 0.000277777778,
+    "name": "kilograms per hour"
+   },
+   {
+    "abbr": "kg day^-1",
+    "abbreviation": "kg day^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 193,
+    "lf": 1.15740741e-05,
+    "name": "kilograms per day"
+   },
+   {
+    "abbr": "kg mon^-1",
+    "abbreviation": "kg mon^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 194,
+    "lf": 3.80265176e-07,
+    "name": "kilograms per month"
+   },
+   {
+    "abbr": "kg yr^-1",
+    "abbreviation": "kg yr^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 195,
+    "lf": 3.16887646e-08,
+    "name": "kilograms per year"
+   },
+   {
+    "abbr": "g s^-1",
+    "abbreviation": "g s^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 196,
+    "lf": 0.001,
+    "name": "grams per second"
+   },
+   {
+    "abbr": "t s^-1",
+    "abbreviation": "t s^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 197,
+    "lf": 1000.0,
+    "name": "tonnes per second"
+   },
+   {
+    "abbr": "t min^-1",
+    "abbreviation": "t min^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 198,
+    "lf": 16.66666666667,
+    "name": "tonnes per minute"
+   },
+   {
+    "abbr": "t h^-1",
+    "abbreviation": "t h^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 199,
+    "lf": 0.277777777778,
+    "name": "tonnes per hour"
+   },
+   {
+    "abbr": "t day^-1",
+    "abbreviation": "t day^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 200,
+    "lf": 0.0115740741,
+    "name": "tonnes per day"
+   },
+   {
+    "abbr": "t mon^-1",
+    "abbreviation": "t mon^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 201,
+    "lf": 0.000380265176,
+    "name": "tonnes per month"
+   },
+   {
+    "abbr": "t yr^-1",
+    "abbreviation": "t yr^-1",
+    "cf": 0.0,
+    "dimension_id": 15,
+    "id": 202,
+    "lf": 3.16887646e-05,
+    "name": "tonnes per year"
+   },
+   {
+    "abbr": "kg m^-3",
+    "abbreviation": "kg m^-3",
+    "cf": 0.0,
+    "dimension_id": 16,
+    "id": 203,
+    "lf": 1.0,
+    "name": "kilograms per cubic-metre"
+   },
+   {
+    "abbr": "kg Ml^-1",
+    "abbreviation": "kg Ml^-1",
+    "cf": 0.0,
+    "dimension_id": 16,
+    "id": 204,
+    "lf": 0.0001,
+    "name": "kilograms per megalitre"
+   },
+   {
+    "abbr": "ppb",
+    "abbreviation": "ppb",
+    "cf": 0.0,
+    "dimension_id": 16,
+    "id": 205,
+    "lf": 1e-06,
+    "name": "parts per billion"
+   },
+   {
+    "abbr": "USD",
+    "abbreviation": "USD",
+    "cf": 0,
+    "dimension_id": 17,
+    "id": 206,
+    "lf": 1.0,
+    "name": "US Dollar"
+   },
+   {
+    "abbr": "GBP",
+    "abbreviation": "GBP",
+    "cf": 0,
+    "dimension_id": 17,
+    "id": 207,
+    "lf": 0.66,
+    "name": "Pound Sterling"
+   },
+   {
+    "abbr": "USD kWh^-1",
+    "abbreviation": "USD kWh^-1",
+    "cf": 0,
+    "description": "Cost in US Dollars per energy unit (kilowatt-hour).",
+    "dimension_id": 18,
+    "id": 208,
+    "info": "Cost in US Dollars per energy unit (kilowatt-hour).",
+    "lf": 2.77777777e-07,
+    "name": "USDollars per kilowatt-hour"
+   },
+   {
+    "abbr": "USD kJ^-1",
+    "abbreviation": "USD kJ^-1",
+    "cf": 0,
+    "description": "Cost in US Dollars per energy unit (kilojoule).",
+    "dimension_id": 18,
+    "id": 209,
+    "info": "Cost in US Dollars per energy unit (kilojoule).",
+    "lf": 0.001,
+    "name": "USDollars per kilojoule"
+   },
+   {
+    "abbr": "USD J^-1",
+    "abbreviation": "USD J^-1",
+    "cf": 0,
+    "description": "Cost in US Dollars per energy unit (joule).",
+    "dimension_id": 18,
+    "id": 210,
+    "info": "Cost in US Dollars per energy unit (joule).",
+    "lf": 1,
+    "name": "USDollars per joule"
+   },
+   {
+    "abbr": "GBP kWh^-1",
+    "abbreviation": "GBP kWh^-1",
+    "cf": 0,
+    "description": "Cost in Pound Sterling per energy unit (kilowatt-hour).",
+    "dimension_id": 18,
+    "id": 211,
+    "info": "Cost in Pound Sterling per energy unit (kilowatt-hour).",
+    "lf": 1.8333333282e-07,
+    "name": "Pound Sterling per kilowatt-hour"
+   },
+   {
+    "abbr": "GBP kJ^-1",
+    "abbreviation": "GBP kJ^-1",
+    "cf": 0,
+    "description": "Cost in Pound Sterling per energy unit (kilojoule).",
+    "dimension_id": 18,
+    "id": 212,
+    "info": "Cost in Pound Sterling per energy unit (kilojoule).",
+    "lf": 0.0066,
+    "name": "Pound Sterling per kilojoule"
+   },
+   {
+    "abbr": "GBP J^-1",
+    "abbreviation": "GBP J^-1",
+    "cf": 0,
+    "description": "Cost in Pound Sterling per energy unit (joule).",
+    "dimension_id": 18,
+    "id": 213,
+    "info": "Cost in Pound Sterling per energy unit (joule).",
+    "lf": 0.66,
+    "name": "Pound Sterling per joule"
+   },
+   {
+    "abbr": "USD m^-3",
+    "abbreviation": "USD m^-3",
+    "cf": 0.0,
+    "dimension_id": 19,
+    "id": 214,
+    "lf": 1.0,
+    "name": "US Dollar per cubic metre"
+   },
+   {
+    "abbr": "USD Mm^-3",
+    "abbreviation": "USD Mm^-3",
+    "cf": 0.66,
+    "dimension_id": 19,
+    "id": 215,
+    "lf": 1e-07,
+    "name": "US Dollar per million cubic metre"
+   },
+   {
+    "abbr": "USD Ml^-1",
+    "abbreviation": "USD Ml^-1",
+    "cf": 0.0,
+    "dimension_id": 19,
+    "id": 216,
+    "lf": 0.0001,
+    "name": "US Dollar per megalitre"
+   },
+   {
+    "abbr": "USD ac-ft^-1",
+    "abbreviation": "USD ac-ft^-1",
+    "cf": 0.0,
+    "dimension_id": 19,
+    "id": 217,
+    "lf": 0.000810713194,
+    "name": "US Dollar per acre-foot"
+   },
+   {
+    "abbr": "GBP m^-3",
+    "abbreviation": "GBP m^-3",
+    "cf": 0.66,
+    "dimension_id": 19,
+    "id": 218,
+    "lf": 0,
+    "name": "Pound Sterling per cubic metre"
+   },
+   {
+    "abbr": "GBP Mm^-3",
+    "abbreviation": "GBP Mm^-3",
+    "cf": 0.66,
+    "dimension_id": 19,
+    "id": 219,
+    "lf": 6.6e-07,
+    "name": "Pound Sterling per million cubic metre"
+   },
+   {
+    "abbr": "GBP Ml^-1",
+    "abbreviation": "GBP Ml^-1",
+    "cf": 6.6e-05,
+    "dimension_id": 19,
+    "id": 220,
+    "lf": 0,
+    "name": "Pound Sterling per megalitre"
+   },
+   {
+    "abbr": "USD kg^-1",
+    "abbreviation": "USD kg^-1",
+    "cf": 0.0,
+    "dimension_id": 20,
+    "id": 221,
+    "lf": 1.0,
+    "name": "US Dollar per kilogram"
+   },
+   {
+    "abbr": "GBP kg^-1",
+    "abbreviation": "GBP kg^-1",
+    "cf": 0.66,
+    "dimension_id": 20,
+    "id": 222,
+    "lf": 0.66,
+    "name": "Pounds Sterling per kilogram"
+   },
+   {
+    "abbr": "USD t^-1",
+    "abbreviation": "USD t^-1",
+    "cf": 0.0,
+    "dimension_id": 20,
+    "id": 223,
+    "lf": 0.001,
+    "name": "US Dollar per tonne"
+   },
+   {
+    "abbr": "GBP t^-1",
+    "abbreviation": "GBP t^-1",
+    "cf": 0.66,
+    "dimension_id": 20,
+    "id": 224,
+    "lf": 0.00066,
+    "name": "Pounds Sterling per tonne"
+   },
+   {
+    "abbr": "USD m^-2",
+    "abbreviation": "USD m^-2",
+    "cf": 0.0,
+    "dimension_id": 21,
+    "id": 225,
+    "lf": 1.0,
+    "name": "US Dollar per metre squared"
+   },
+   {
+    "abbr": "USD ac^-1",
+    "abbreviation": "USD ac^-1",
+    "cf": 0.0,
+    "dimension_id": 21,
+    "id": 226,
+    "lf": 0.0002,
+    "name": "US Dollar per acre"
+   },
+   {
+    "abbr": "USD ha^-1",
+    "abbreviation": "USD ha^-1",
+    "cf": 0.0,
+    "dimension_id": 21,
+    "id": 227,
+    "lf": 0.0001,
+    "name": "US Dollar per hectare"
+   },
+   {
+    "abbr": "USD s^-1",
+    "abbreviation": "USD s^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 228,
+    "lf": 1.0,
+    "name": "US Dollar per second"
+   },
+   {
+    "abbr": "USD min^-1",
+    "abbreviation": "USD min^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 229,
+    "lf": 0.0166666667,
+    "name": "US Dollar per minute"
+   },
+   {
+    "abbr": "USD h^-1",
+    "abbreviation": "USD h^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 230,
+    "lf": 0.000277777778,
+    "name": "US Dollar per hour"
+   },
+   {
+    "abbr": "USD day^-1",
+    "abbreviation": "USD day^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 231,
+    "lf": 1.15740741e-05,
+    "name": "US Dollar per day"
+   },
+   {
+    "abbr": "USD mon^-1",
+    "abbreviation": "USD mon^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 232,
+    "lf": 3.80265176e-07,
+    "name": "US Dollar per month"
+   },
+   {
+    "abbr": "USD yr^-1",
+    "abbreviation": "USD yr^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 233,
+    "lf": 3.16887646e-08,
+    "name": "US Dollar per year"
+   },
+   {
+    "abbr": "GBP s^-1",
+    "abbreviation": "GBP s^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 234,
+    "lf": 0.66,
+    "name": "Pound Sterling per second"
+   },
+   {
+    "abbr": "GBP min^-1",
+    "abbreviation": "GBP min^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 235,
+    "lf": 0.011,
+    "name": "Pound Sterling per minute"
+   },
+   {
+    "abbr": "GBP h^-1",
+    "abbreviation": "GBP h^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 236,
+    "lf": 0.000183333,
+    "name": "Pound Sterling per hour"
+   },
+   {
+    "abbr": "GBP day^-1",
+    "abbreviation": "GBP day^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 237,
+    "lf": 7.639e-06,
+    "name": "Pound Sterling per day"
+   },
+   {
+    "abbr": "GBP mon^-1",
+    "abbreviation": "GBP mon^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 238,
+    "lf": 2.50975e-07,
+    "name": "Pound Sterling per month"
+   },
+   {
+    "abbr": "GBP yr^-1",
+    "abbreviation": "GBP yr^-1",
+    "cf": 0.0,
+    "dimension_id": 22,
+    "id": 239,
+    "lf": 2.091458464e-08,
+    "name": "Pound Sterling per year"
+   },
+   {
+    "abbr": "date",
+    "abbreviation": "date",
+    "cf": 0,
+    "dimension_id": 23,
+    "id": 240,
+    "lf": 1,
+    "name": "No unit"
+   },
+   {
+    "abbr": "-",
+    "abbreviation": "-",
+    "cf": 0,
+    "dimension_id": 23,
+    "id": 241,
+    "lf": 1,
+    "name": "No unit"
+   },
+   {
+    "abbr": "%",
+    "abbreviation": "%",
+    "cf": 0,
+    "dimension_id": 23,
+    "id": 242,
+    "lf": 0.01,
+    "name": "Percent"
+   }
+  ],
+  "function": "get_units",
+  "label": "get_units",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "display_name": "Root User",
+    "id": 1,
+    "username": "root"
+   },
+   {
+    "display_name": "Golden",
+    "id": 2,
+    "username": "golden user"
+   }
+  ],
+  "function": "get_all_users",
+  "label": "get_all_users",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "code": "admin",
+    "id": 1,
+    "name": "Administrator",
+    "roleperms": [
+     {
+      "perm_id": 1
+     },
+     {
+      "perm_id": 2
+     },
+     {
+      "perm_id": 3
+     },
+     {
+      "perm_id": 4
+     },
+     {
+      "perm_id": 5
+     },
+     {
+      "perm_id": 6
+     },
+     {
+      "perm_id": 7
+     },
+     {
+      "perm_id": 8
+     },
+     {
+      "perm_id": 9
+     },
+     {
+      "perm_id": 10
+     },
+     {
+      "perm_id": 11
+     },
+     {
+      "perm_id": 12
+     },
+     {
+      "perm_id": 13
+     },
+     {
+      "perm_id": 14
+     },
+     {
+      "perm_id": 15
+     },
+     {
+      "perm_id": 16
+     },
+     {
+      "perm_id": 17
+     },
+     {
+      "perm_id": 18
+     },
+     {
+      "perm_id": 19
+     },
+     {
+      "perm_id": 20
+     },
+     {
+      "perm_id": 21
+     },
+     {
+      "perm_id": 22
+     },
+     {
+      "perm_id": 23
+     },
+     {
+      "perm_id": 24
+     },
+     {
+      "perm_id": 25
+     },
+     {
+      "perm_id": 26
+     },
+     {
+      "perm_id": 27
+     },
+     {
+      "perm_id": 28
+     },
+     {
+      "perm_id": 29
+     },
+     {
+      "perm_id": 30
+     },
+     {
+      "perm_id": 31
+     },
+     {
+      "perm_id": 32
+     },
+     {
+      "perm_id": 33
+     },
+     {
+      "perm_id": 34
+     },
+     {
+      "perm_id": 35
+     },
+     {
+      "perm_id": 36
+     },
+     {
+      "perm_id": 37
+     },
+     {
+      "perm_id": 38
+     },
+     {
+      "perm_id": 39
+     },
+     {
+      "perm_id": 40
+     },
+     {
+      "perm_id": 41
+     }
+    ],
+    "roleusers": [
+     {
+      "user_id": 1
+     }
+    ]
+   },
+   {
+    "code": "dev",
+    "id": 2,
+    "name": "Developer",
+    "roleperms": [],
+    "roleusers": []
+   },
+   {
+    "code": "modeller",
+    "id": 3,
+    "name": "Modeller / Analyst",
+    "roleperms": [
+     {
+      "perm_id": 14
+     },
+     {
+      "perm_id": 15
+     },
+     {
+      "perm_id": 17
+     },
+     {
+      "perm_id": 18
+     },
+     {
+      "perm_id": 19
+     },
+     {
+      "perm_id": 20
+     },
+     {
+      "perm_id": 21
+     },
+     {
+      "perm_id": 22
+     },
+     {
+      "perm_id": 23
+     },
+     {
+      "perm_id": 24
+     },
+     {
+      "perm_id": 25
+     },
+     {
+      "perm_id": 26
+     }
+    ],
+    "roleusers": []
+   },
+   {
+    "code": "manager",
+    "id": 4,
+    "name": "Manager",
+    "roleperms": [
+     {
+      "perm_id": 25
+     },
+     {
+      "perm_id": 26
+     }
+    ],
+    "roleusers": []
+   },
+   {
+    "code": "grad",
+    "id": 5,
+    "name": "Graduate",
+    "roleperms": [],
+    "roleusers": []
+   },
+   {
+    "code": "developer",
+    "id": 6,
+    "name": "Developer",
+    "roleperms": [
+     {
+      "perm_id": 10
+     },
+     {
+      "perm_id": 11
+     },
+     {
+      "perm_id": 12
+     },
+     {
+      "perm_id": 13
+     },
+     {
+      "perm_id": 14
+     },
+     {
+      "perm_id": 15
+     },
+     {
+      "perm_id": 17
+     },
+     {
+      "perm_id": 18
+     },
+     {
+      "perm_id": 19
+     },
+     {
+      "perm_id": 20
+     },
+     {
+      "perm_id": 21
+     },
+     {
+      "perm_id": 22
+     },
+     {
+      "perm_id": 23
+     },
+     {
+      "perm_id": 24
+     },
+     {
+      "perm_id": 25
+     },
+     {
+      "perm_id": 26
+     },
+     {
+      "perm_id": 27
+     },
+     {
+      "perm_id": 28
+     },
+     {
+      "perm_id": 31
+     },
+     {
+      "perm_id": 32
+     },
+     {
+      "perm_id": 33
+     },
+     {
+      "perm_id": 34
+     },
+     {
+      "perm_id": 35
+     },
+     {
+      "perm_id": 36
+     }
+    ],
+    "roleusers": []
+   },
+   {
+    "code": "decision",
+    "id": 7,
+    "name": "Decision Maker",
+    "roleperms": [],
+    "roleusers": []
+   }
+  ],
+  "function": "get_all_roles",
+  "label": "get_all_roles",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "code": "admin",
+   "id": 1,
+   "name": "Administrator",
+   "roleperms": [
+    {
+     "perm_id": 1
+    },
+    {
+     "perm_id": 2
+    },
+    {
+     "perm_id": 3
+    },
+    {
+     "perm_id": 4
+    },
+    {
+     "perm_id": 5
+    },
+    {
+     "perm_id": 6
+    },
+    {
+     "perm_id": 7
+    },
+    {
+     "perm_id": 8
+    },
+    {
+     "perm_id": 9
+    },
+    {
+     "perm_id": 10
+    },
+    {
+     "perm_id": 11
+    },
+    {
+     "perm_id": 12
+    },
+    {
+     "perm_id": 13
+    },
+    {
+     "perm_id": 14
+    },
+    {
+     "perm_id": 15
+    },
+    {
+     "perm_id": 16
+    },
+    {
+     "perm_id": 17
+    },
+    {
+     "perm_id": 18
+    },
+    {
+     "perm_id": 19
+    },
+    {
+     "perm_id": 20
+    },
+    {
+     "perm_id": 21
+    },
+    {
+     "perm_id": 22
+    },
+    {
+     "perm_id": 23
+    },
+    {
+     "perm_id": 24
+    },
+    {
+     "perm_id": 25
+    },
+    {
+     "perm_id": 26
+    },
+    {
+     "perm_id": 27
+    },
+    {
+     "perm_id": 28
+    },
+    {
+     "perm_id": 29
+    },
+    {
+     "perm_id": 30
+    },
+    {
+     "perm_id": 31
+    },
+    {
+     "perm_id": 32
+    },
+    {
+     "perm_id": 33
+    },
+    {
+     "perm_id": 34
+    },
+    {
+     "perm_id": 35
+    },
+    {
+     "perm_id": 36
+    },
+    {
+     "perm_id": 37
+    },
+    {
+     "perm_id": 38
+    },
+    {
+     "perm_id": 39
+    },
+    {
+     "perm_id": 40
+    },
+    {
+     "perm_id": 41
+    }
+   ],
+   "roleusers": [
+    {
+     "user_id": 1
+    }
+   ]
+  },
+  "function": "get_role_by_code",
+  "label": "get_role_by_code",
+  "request": {
+   "role_code": "admin"
+  },
+  "status": 200
+ },
+ {
+  "body": 7,
+  "function": "get_max_login_attempts",
+  "label": "get_max_login_attempts",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "attr_is_var": "N",
+    "cr_date": "2026-11-20 15:46:36",
+    "description": null,
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow",
+    "network": null,
+    "network_id": null,
+    "project": null,
+    "project_id": null
+   }
+  ],
+  "function": "get_all_network_attributes",
+  "label": "get_all_network_attributes",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [],
+  "function": "get_network_attributes",
+  "label": "get_network_attributes",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "attr_id": 1,
+    "attr_is_var": "N",
+    "cr_date": "2026-11-20 15:46:37",
+    "group_id": null,
+    "id": 1,
+    "link_id": null,
+    "network_id": null,
+    "node_id": 1,
+    "project_id": null,
+    "ref_key": "NODE"
+   }
+  ],
+  "function": "get_resource_attributes",
+  "label": "get_resource_attributes",
+  "request": {
+   "ref_id": 1,
+   "ref_key": "NODE"
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "None",
+    "dataset": {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "hash": 6257577930587988129,
+     "hidden": "N",
+     "id": 1,
+     "metadata": "{}",
+     "name": "ds1",
+     "type": "scalar",
+     "unit_id": 1,
+     "value": null
+    },
+    "dataset_id": 1,
+    "resource_attr_id": 1,
+    "resourceattr": {
+     "attr_id": 1
+    },
+    "scenario_id": 1
+   }
+  ],
+  "function": "get_resource_data",
+  "label": "get_resource_data",
+  "request": {
+   "resource_id": 1,
+   "resource_type": "NODE",
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [],
+  "function": "get_network_data",
+  "label": "get_network_data",
+  "request": {
+   "network_id": 1,
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "None",
+    "dataset": {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "hash": 6257577930587988129,
+     "hidden": "N",
+     "id": 1,
+     "metadata": "{\"source\": \"corpus\", \"user_id\": \"1\"}",
+     "name": "ds1",
+     "type": "scalar",
+     "unit_id": 1,
+     "value": "5"
+    },
+    "dataset_id": 1,
+    "resource_attr_id": 1,
+    "resourceattr": {
+     "attr_id": 1
+    },
+    "scenario_id": 1
+   }
+  ],
+  "function": "get_node_data",
+  "label": "get_node_data",
+  "request": {
+   "node_id": 1,
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "None",
+   "dataset": {
+    "cr_date": "2026-11-20 15:46:37",
+    "created_by": 1,
+    "hash": 6257577930587988129,
+    "hidden": "N",
+    "id": 1,
+    "metadata": "{\"source\": \"corpus\", \"user_id\": \"1\"}",
+    "name": "ds1",
+    "type": "scalar",
+    "unit_id": 1,
+    "value": "5"
+   },
+   "dataset_id": 1,
+   "resource_attr_id": 1,
+   "resourceattr": {
+    "attr_id": 1
+   },
+   "scenario_id": 1
+  },
+  "function": "get_resource_scenario",
+  "label": "get_resource_scenario",
+  "request": {
+   "resource_attr_id": 1,
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": "Y",
+  "function": "network_exists",
+  "label": "network_exists",
+  "request": {
+   "network_name": "Golden network",
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "max_x": "5.0",
+   "max_y": "6.0",
+   "min_x": "1.0",
+   "min_y": "2.0",
+   "network_id": 1
+  },
+  "function": "get_network_extents",
+  "label": "get_network_extents",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:37",
+    "edit": "Y",
+    "network_id": 1,
+    "user_id": 1,
+    "view": "Y"
+   }
+  ],
+  "function": "get_all_network_owners",
+  "label": "get_all_network_owners",
+  "request": {
+   "network_ids": [
+    1
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:37",
+    "edit": "Y",
+    "project_id": 1,
+    "user_id": 1,
+    "view": "Y"
+   }
+  ],
+  "function": "get_all_project_owners",
+  "label": "get_all_project_owners",
+  "request": {
+   "project_ids": [
+    1
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "appdata": null,
+    "children": [],
+    "cr_date": "2026-11-20 15:46:37",
+    "created_by": 1,
+    "description": "updated",
+    "id": 1,
+    "name": "Golden project",
+    "parent_id": null,
+    "status": "A"
+   }
+  ],
+  "function": "get_project_hierarchy",
+  "label": "get_project_hierarchy",
+  "request": {
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "appdata": {},
+   "attribute_data": [],
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "updated",
+   "id": 1,
+   "name": "Golden project",
+   "networks": [
+    {
+     "appdata": null,
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "description": "d",
+     "id": 1,
+     "layout": null,
+     "name": "Golden network",
+     "project_id": 1,
+     "projection": null,
+     "status": "A"
+    }
+   ],
+   "status": "A"
+  },
+  "function": "get_project_by_network_id",
+  "label": "get_project_by_network_id",
+  "request": {
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": [
+   {
+    "cr_date": "2026-11-20 15:46:37",
+    "description": "a rule",
+    "format": "text",
+    "id": 1,
+    "name": "r1",
+    "owners": [
+     {
+      "user_id": 1
+     }
+    ],
+    "project_id": 1,
+    "ref_key": "PROJECT",
+    "status": "A",
+    "types": [],
+    "value": "x = 1"
+   }
+  ],
+  "function": "get_resource_rules",
+  "label": "get_resource_rules",
+  "request": {
+   "ref_id": 1,
+   "ref_key": "PROJECT"
+  },
+  "status": 200
+ },
+ {
+  "body": [],
+  "function": "get_rule_type_definitions",
+  "label": "get_rule_type_definitions",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:38",
+   "description": "",
+   "id": 2,
+   "name": "l2",
+   "node_1_id": 1,
+   "node_2_id": 3,
+   "status": "A",
+   "types": []
+  },
+  "function": "add_link",
+  "label": "add_link",
+  "request": {
+   "link": {
+    "name": "l2",
+    "node_1_id": 1,
+    "node_2_id": 3
+   },
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "",
+   "id": 1,
+   "name": "l1 renamed",
+   "node_1_id": 1,
+   "node_2_id": 2,
+   "status": "A",
+   "types": []
+  },
+  "function": "update_link",
+  "label": "update_link",
+  "request": {
+   "link": {
+    "id": 1,
+    "name": "l1 renamed"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:38",
+   "description": "a group",
+   "id": 1,
+   "name": "g1",
+   "network_id": 1,
+   "status": "A",
+   "types": []
+  },
+  "function": "add_group",
+  "label": "add_group",
+  "request": {
+   "group": {
+    "description": "a group",
+    "name": "g1"
+   },
+   "network_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attributes": [],
+   "cr_date": "2026-11-20 15:46:38",
+   "description": "a group",
+   "id": 1,
+   "name": "g1",
+   "network_id": 1,
+   "status": "A",
+   "types": []
+  },
+  "function": "get_resourcegroup",
+  "label": "get_resourcegroup",
+  "request": {
+   "group_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "attr_id": 1,
+   "attr_is_var": "N",
+   "cr_date": "2026-11-20 15:46:38",
+   "id": 2,
+   "node_id": 2,
+   "ref_key": "NODE"
+  },
+  "function": "add_resource_attribute",
+  "label": "add_resource_attribute",
+  "request": {
+   "attr_id": 1,
+   "is_var": "N",
+   "resource_id": 2,
+   "resource_type": "NODE"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:36",
+   "description": "updated",
+   "dimension_id": 1,
+   "id": 1,
+   "name": "Flow",
+   "network": null,
+   "network_id": null,
+   "project": null,
+   "project_id": null
+  },
+  "function": "update_attribute",
+  "label": "update_attribute",
+  "request": {
+   "attr": {
+    "description": "updated",
+    "dimension_id": 1,
+    "id": 1,
+    "name": "Flow"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "id": 24,
+   "name": "Golden dimension",
+   "units": []
+  },
+  "function": "add_dimension",
+  "label": "add_dimension",
+  "request": {
+   "dimension": {
+    "name": "Golden dimension"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "abbreviation": "gu",
+   "cf": 0,
+   "description": "a unit",
+   "dimension_id": 24,
+   "id": 243,
+   "lf": 1,
+   "name": "golden unit"
+  },
+  "function": "add_unit",
+  "label": "add_unit",
+  "request": {
+   "unit": {
+    "abbreviation": "gu",
+    "cf": 0,
+    "description": "a unit",
+    "dimension_id": 24,
+    "lf": 1,
+    "name": "golden unit"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "None",
+   "created_by": 1,
+   "hash": 7279157255017681936,
+   "hidden": "N",
+   "metadata": "{}",
+   "name": "ds descriptor",
+   "type": "descriptor",
+   "unit_id": null,
+   "value": "007"
+  },
+  "function": "add_dataset",
+  "label": "add_dataset",
+  "request": {
+   "datatype": "descriptor",
+   "metadata": "{}",
+   "name": "ds descriptor",
+   "unit_id": null,
+   "value": "007"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:39",
+   "created_by": 1,
+   "description": "second",
+   "end_time": null,
+   "id": 2,
+   "layout": null,
+   "locked": "N",
+   "name": "s2",
+   "network_id": 1,
+   "resourcegroupitems": [],
+   "resourcescenarios": [],
+   "start_time": null,
+   "status": "A",
+   "time_step": null
+  },
+  "function": "add_scenario",
+  "label": "add_scenario",
+  "request": {
+   "network_id": 1,
+   "scen": {
+    "description": "second",
+    "name": "s2",
+    "resourcescenarios": []
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:39",
+   "created_by": 1,
+   "description": "second, updated",
+   "end_time": null,
+   "id": 2,
+   "layout": null,
+   "locked": "N",
+   "name": "s2",
+   "network_id": 1,
+   "parent_id": null,
+   "start_time": null,
+   "status": "A",
+   "time_step": null
+  },
+  "function": "update_scenario",
+  "label": "update_scenario",
+  "request": {
+   "scen": {
+    "description": "second, updated",
+    "id": 2,
+    "name": "s2",
+    "resourcescenarios": []
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:39",
+   "created_by": 1,
+   "description": "base scenario",
+   "id": 3,
+   "locked": "N",
+   "name": "child",
+   "network_id": 1,
+   "resourcegroupitems": [],
+   "resourcescenarios": [],
+   "status": "A"
+  },
+  "function": "create_child_scenario",
+  "label": "create_child_scenario",
+  "request": {
+   "child_name": "child",
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:39",
+   "created_by": 1,
+   "description": "base scenario",
+   "id": 4,
+   "locked": "N",
+   "name": "base (clone)",
+   "network_id": 1,
+   "resourcegroupitems": [],
+   "resourcescenarios": [],
+   "status": "A"
+  },
+  "function": "clone_scenario",
+  "label": "clone_scenario",
+  "request": {
+   "scenario_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "groups": {
+    "scenario_1_items": [],
+    "scenario_2_items": []
+   },
+   "resourcescenarios": [
+    {
+     "resource_attr_id": 1,
+     "scenario_1_dataset": {
+      "cr_date": "2026-11-20 15:46:37",
+      "created_by": 1,
+      "hash": 6257577930587988129,
+      "hidden": "N",
+      "id": 1,
+      "metadata": "{}",
+      "name": "ds1",
+      "type": "scalar",
+      "unit_id": 1,
+      "value": "5"
+     },
+     "scenario_2_dataset": {
+      "hidden": "N",
+      "metadata": "{}",
+      "name": null,
+      "unit_id": null,
+      "value": null
+     }
+    }
+   ]
+  },
+  "function": "compare_scenarios",
+  "label": "compare_scenarios",
+  "request": {
+   "scenario_id_1": 1,
+   "scenario_id_2": 3
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "lock_scenario",
+  "label": "lock_scenario",
+  "request": {
+   "scenario_id": 3
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "unlock_scenario",
+  "label": "unlock_scenario",
+  "request": {
+   "scenario_id": 3
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "set_scenario_status",
+  "label": "set_scenario_status",
+  "request": {
+   "scenario_id": 3,
+   "status": "X"
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:37",
+   "created_by": 1,
+   "description": "updated",
+   "id": 1,
+   "links": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "description": "",
+     "id": 1,
+     "name": "l1 renamed",
+     "node_1_id": 1,
+     "node_2_id": 2,
+     "status": "A",
+     "types": []
+    },
+    {
+     "cr_date": "2026-11-20 15:46:38",
+     "description": "",
+     "id": 2,
+     "name": "l2",
+     "node_1_id": 1,
+     "node_2_id": 3,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "name": "Golden network",
+   "nodes": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "description": "",
+     "id": 1,
+     "name": "n1 renamed",
+     "status": "A",
+     "types": [],
+     "x": 1.0,
+     "y": 2.0
+    },
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "description": "",
+     "id": 2,
+     "name": "n2",
+     "status": "A",
+     "types": [],
+     "x": 3.0,
+     "y": 4.0
+    },
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "description": "added",
+     "id": 3,
+     "name": "n3",
+     "status": "A",
+     "types": [],
+     "x": 5.0,
+     "y": 6.0
+    }
+   ],
+   "owners": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "edit": "Y",
+     "network_id": 1,
+     "share": "Y",
+     "user_id": 1,
+     "view": "Y"
+    }
+   ],
+   "project_id": 1,
+   "resourcegroups": [
+    {
+     "cr_date": "2026-11-20 15:46:38",
+     "description": "a group",
+     "id": 1,
+     "name": "g1",
+     "network_id": 1,
+     "status": "A",
+     "types": []
+    }
+   ],
+   "scenarios": [
+    {
+     "cr_date": "2026-11-20 15:46:37",
+     "created_by": 1,
+     "description": "base scenario",
+     "id": 1,
+     "locked": "N",
+     "name": "base",
+     "network_id": 1,
+     "resourcegroupitems": [],
+     "resourcescenarios": [],
+     "status": "A"
+    },
+    {
+     "cr_date": "2026-11-20 15:46:39",
+     "created_by": 1,
+     "description": "second, updated",
+     "id": 2,
+     "locked": "N",
+     "name": "s2",
+     "network_id": 1,
+     "resourcegroupitems": [],
+     "resourcescenarios": [],
+     "status": "A"
+    },
+    {
+     "cr_date": "2026-11-20 15:46:39",
+     "created_by": 1,
+     "description": "base scenario",
+     "id": 4,
+     "locked": "N",
+     "name": "base (clone)",
+     "network_id": 1,
+     "resourcegroupitems": [],
+     "resourcescenarios": [],
+     "status": "A"
+    }
+   ],
+   "status": "A",
+   "types": []
+  },
+  "function": "update_network",
+  "label": "update_network",
+  "request": {
+   "net": {
+    "description": "updated",
+    "id": 1,
+    "name": "Golden network",
+    "project_id": 1
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "cr_date": "2026-11-20 15:46:37",
+   "description": "updated",
+   "format": "text",
+   "id": 1,
+   "name": "r1",
+   "network_id": 1,
+   "owners": [
+    {
+     "user_id": 1
+    }
+   ],
+   "project_id": 1,
+   "ref_id": 1,
+   "ref_key": "PROJECT",
+   "status": "A",
+   "types": [],
+   "value": "x = 2"
+  },
+  "function": "update_rule",
+  "label": "update_rule",
+  "request": {
+   "rule": {
+    "description": "updated",
+    "id": 1,
+    "name": "r1",
+    "ref_id": 1,
+    "ref_key": "PROJECT",
+    "value": "x = 2"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "code": "GRT",
+   "name": "golden rule type"
+  },
+  "function": "add_rule_type_definition",
+  "label": "add_rule_type_definition",
+  "request": {
+   "ruletypedefinition": {
+    "code": "GRT",
+    "name": "golden rule type"
+   }
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "share_project",
+  "label": "share_project",
+  "request": {
+   "project_id": 1,
+   "read_only": "N",
+   "share": "N",
+   "usernames": [
+    "golden user"
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "unshare_project",
+  "label": "unshare_project",
+  "request": {
+   "project_id": 1,
+   "usernames": [
+    "golden user"
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "share_network",
+  "label": "share_network",
+  "request": {
+   "network_id": 1,
+   "read_only": "N",
+   "share": "N",
+   "usernames": [
+    "golden user"
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "unshare_network",
+  "label": "unshare_network",
+  "request": {
+   "network_id": 1,
+   "usernames": [
+    "golden user"
+   ]
+  },
+  "status": 200
+ },
+ {
+  "body": 2,
+  "function": "clone_network",
+  "label": "clone_network",
+  "request": {
+   "network_id": 1,
+   "new_network_name": "Golden clone"
+  },
+  "status": 200
+ },
+ {
+  "body": 3,
+  "function": "clone_project",
+  "label": "clone_project",
+  "request": {
+   "new_project_name": "Golden project clone",
+   "project_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "set_network_status",
+  "label": "set_network_status",
+  "request": {
+   "network_id": 2,
+   "status": "X"
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "set_project_status",
+  "label": "set_project_status",
+  "request": {
+   "project_id": 3,
+   "status": "X"
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_link",
+  "label": "delete_link",
+  "request": {
+   "link_id": 2,
+   "purge_data": "Y"
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_node",
+  "label": "delete_node",
+  "request": {
+   "node_id": 3,
+   "purge_data": "Y"
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_scenario",
+  "label": "delete_scenario",
+  "request": {
+   "scenario_id": 3
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_rule",
+  "label": "delete_rule",
+  "request": {
+   "rule_id": 1
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_network",
+  "label": "delete_network",
+  "request": {
+   "network_id": 2,
+   "purge_data": "Y"
+  },
+  "status": 200
+ },
+ {
+  "body": "OK",
+  "function": "delete_project",
+  "label": "delete_project",
+  "request": {
+   "project_id": 3
+  },
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "Client.ResourceNotFound",
+   "faultstring": "Requested resource '{hydra.base}no_such_function' not found"
+  },
+  "function": "no_such_function",
+  "label": "unknown_function",
+  "request": {},
+  "status": 404
+ },
+ {
+  "body": "OK",
+  "function": "logout",
+  "label": "logout",
+  "request": {},
+  "status": 200
+ },
+ {
+  "body": {
+   "faultcode": "No Session!",
+   "faultstring": "Fault"
+  },
+  "function": "get_projects",
+  "label": "after_logout",
+  "request": {},
+  "status": 500
+ }
+]
