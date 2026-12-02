@@ -2,9 +2,12 @@
 
 `hydra_base.server` replaces the Spyne based `hydra-server`. It speaks the same
 wire protocol on `POST /json` (`{"function": {args}}`, the `beaker.session.id`
-cookie, `Y`/`N` booleans, `{faultcode, faultstring}` errors), so HWI and
-hydra-client-python need no change. It also serves `POST /api/<function>` with
-proper HTTP statuses. See `differences.md` for every deliberate difference and
+cookie, `Y`/`N` booleans, `{faultcode, faultstring}` errors), so
+hydra-client-python needs no change. HWI needs one change, which must be
+released before or with the new server (see "Moving from hydra-server").
+It also serves `POST /api/<function>` and the same routes under `/rpc` with
+proper HTTP statuses, strict arguments and an OpenAPI document at
+`/api/openapi.json`. See `differences.md` for every deliberate difference and
 `ARCHITECTURE.md` for the design.
 
 ## Install
@@ -76,10 +79,25 @@ Other `hydra.ini` settings that matter: `[COOKIES] SESSION_IDLE_HOURS` and
    new server must not share a cache with the old one, or it will serve the old
    server's object shapes. Use a separate `TMPDIR` or memcached instance, or
    flush the cache at cutover.
-5. **Cut over.** Sessions made by the old server are not recognised: users log
+5. **Release the matching HWI change first.** HWI creates its own Hydra
+   session after the second factor and passes the id to job apps, which call
+   this server. The old code made Beaker sessions, which the new server does
+   not recognise, so every job run fails with 401. HWI commit `7cbf560cb`
+   (`hydra_connector.create_session` uses `hydra_base.lib.service.create_session`
+   when present, and the browser gets a new session after a password change) works
+   with both servers, so it can be released ahead of the cutover. HWI must also
+   run a hydra-base that has `create_session` (this branch).
+6. **Decide the login limit.** HWI makes every user's login from one address,
+   and the server limits failed logins per client address (10 in 300 s by
+   default, `HYDRA_LOGIN_MAX_FAILURES` and `HYDRA_LOGIN_WINDOW`). A few typos
+   across all HWI users would lock everyone out with 429. Raise the limit
+   substantially for the HWI host or run HWI behind a proxy and set
+   `HYDRA_TRUSTED_PROXY_HOPS`; the value for production is a deployment decision.
+7. **Cut over.** Sessions made by the old server are not recognised: users log
    in again. Stop hydra-server, start
    `hydra-api-server run` on the same address, and point nothing else.
-6. **Check** `GET /health`, a login from HWI, and the log for 4xx and 5xx.
+8. **Check** `GET /health`, a login from HWI, a job run from HWI, and the log
+   for 4xx and 5xx.
 
 Rolling back is stopping the new server and starting the old one. The new
 `tUserSession` table and the revoked developer template permissions stay; the

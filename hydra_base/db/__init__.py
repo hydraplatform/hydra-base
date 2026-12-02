@@ -18,6 +18,8 @@
 #
 
 import sqlalchemy
+import threading
+
 from sqlalchemy.orm import scoped_session
 from sqlalchemy import create_engine
 
@@ -167,6 +169,16 @@ def get_session():
     global DBSession
     return DBSession
 
+#Who is acting, for the created_by / updated_by columns. Held per thread: DBSession is a
+#scoped_session, and an attribute set on it would be shared by every concurrent request.
+_audit = threading.local()
+
+def set_audit_user(user_id):
+    _audit.user_id = user_id
+
+def get_audit_user():
+    return getattr(_audit, 'user_id', None)
+
 def commit_transaction():
     try:
         DBSession.commit()
@@ -190,6 +202,7 @@ def open_session():
 
 def close_session():
     log.debug("CLOSING SESSION")
+    _audit.user_id = None
     DBSession.remove()
 
 

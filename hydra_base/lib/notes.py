@@ -19,7 +19,7 @@
 
 from ..db.model import Note
 from .. import db
-from ..exceptions import HydraError, ResourceNotFoundError
+from ..exceptions import HydraError, ResourceNotFoundError, PermissionError
 from sqlalchemy.orm.exc import NoResultFound
 from ..api.registry import expose
 
@@ -30,11 +30,50 @@ def _get_note(note_id):
         raise ResourceNotFoundError("Note %s not found"%note_id)
     return note_i
 
+def _check_access(ref_key, ref_id, user_id, write=False):
+    """
+        A note is as private as the resource it is attached to: reading needs read access to it
+        and adding, changing or removing needs write access. Returns True, or False when the user
+        cannot read the resource or it does not exist (so a caller can answer [] without saying which).
+        Raises PermissionError for a write the user may not make.
+    """
+    from .network import get_resource_network_id, check_network_write_permission
+    from ..db.model import Project
+
+    ref_key = str(ref_key).upper()
+
+    if user_id is None:
+        raise PermissionError("A user is required to access notes")
+
+    if ref_key == 'PROJECT':
+        try:
+            project_i = db.DBSession.query(Project).filter(Project.id == int(ref_id)).first()
+        except (TypeError, ValueError):
+            project_i = None
+        if project_i is None or project_i.check_read_permission(user_id, do_raise=False, nav=False) is not True:
+            ok = False
+        elif write:
+            ok = project_i.check_write_permission(user_id, do_raise=False) is True
+        else:
+            ok = True
+    else:
+        network_id = get_resource_network_id(ref_key, ref_id, user_id=user_id)
+        ok = network_id is not None
+        if ok and write:
+            ok = check_network_write_permission(network_id, user_id=user_id)
+
+    if not ok and write:
+        raise PermissionError("User %s may not change notes on %s %s" % (user_id, ref_key, ref_id))
+    return ok
+
 def get_notes(ref_key, ref_id, **kwargs):
     """
         Get all the notes for a resource, identifed by ref_key and ref_ido.
         Returns [] if no notes are found or if the resource doesn't exist.
     """
+    if not _check_access(ref_key, ref_id, kwargs.get('user_id')):
+        return []
+
     notes = db.DBSession.query(Note).filter(Note.ref_key==ref_key)
     if ref_key == 'NETWORK':
         notes = notes.filter(Note.network_id == ref_id)
@@ -61,6 +100,8 @@ def get_note(note_id, **kwargs):
     Get a note by ID
     """
     note = _get_note(note_id)
+    if not _check_access(note.ref_key, note.get_ref_id(), kwargs.get('user_id')):
+        raise ResourceNotFoundError("Note %s not found"%note_id)
     return note
 
 @expose
@@ -77,6 +118,8 @@ def add_note(note, **kwargs):
     """
     Add a new note
     """
+    _check_access(note.ref_key, note.ref_id, kwargs.get('user_id'), write=True)
+
     note_i = Note()
     note_i.ref_key = note.ref_key
 
@@ -98,8 +141,13 @@ def update_note(note, **kwargs):
     """
     note_i = _get_note(note.id)
 
+    _check_access(note_i.ref_key, note_i.get_ref_id(), kwargs.get('user_id'), write=True)
+
     if note.ref_key != note_i.ref_key:
         raise HydraError("Cannot convert a %s note to a %s note. Please create a new note instead."%(note_i.ref_key, note.ref_key))
+
+    #moving a note onto another resource needs write access to that one too
+    _check_access(note.ref_key, note.ref_id, kwargs.get('user_id'), write=True)
 
     note_i.set_ref(note.ref_key, note.ref_id)
 
@@ -115,6 +163,8 @@ def purge_note(note_id, **kwargs):
     Remove a note from the DB permenantly
     """
     note_i = _get_note(note_id)
+
+    _check_access(note_i.ref_key, note_i.get_ref_id(), kwargs.get('user_id'), write=True)
 
     db.DBSession.delete(note_i)
 

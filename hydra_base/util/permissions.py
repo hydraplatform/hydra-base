@@ -131,7 +131,7 @@ def required_perms(*req_perms):
 
             #bind this here so that the 'updated by' columns can be updated
             #automatically in the DB, in order to ensure correct auditing
-            db.DBSession.user_id = user_id
+            db.set_audit_user(user_id)
 
             for perm in req_perms:
                 check_perm(user_id, perm)
@@ -156,7 +156,7 @@ def required_perms_unless_self(perm, target):
         @wraps(wfunc)
         def wrapped(*args, **kwargs):
             user_id = kwargs.get("user_id")
-            db.DBSession.user_id = user_id
+            db.set_audit_user(user_id)
             bound = signature.bind_partial(*args, **kwargs).arguments
             if user_id is None or str(target(bound)) != str(user_id):
                 check_perm(user_id, perm)
@@ -178,5 +178,7 @@ def required_role(req_role):
 
             return wfunc(*args, **kwargs)
 
+        #lets tools (the permissions report) see which role a function needs
+        wrapped.required_roles = tuple(getattr(wfunc, 'required_roles', ())) + (req_role,)
         return wrapped
     return dec_wrapper

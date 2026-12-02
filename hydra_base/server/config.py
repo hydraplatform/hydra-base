@@ -10,6 +10,7 @@ Environment variables:
     HYDRA_SERVER_PORT     default hydra.ini [hydra_server] port, else 8080
     HYDRA_JSON_PATH       default hydra.ini [hydra_server] json_path, else json
     HYDRA_API_PREFIX      path prefix of the /<prefix>/<function> routes (default api; empty for none)
+    HYDRA_RPC_PREFIX      path prefix of the same routes under /rpc (default rpc; empty to turn off)
     HYDRA_LOGIN_MAX_FAILURES  failed logins per client address per window before 429 (default 10; 0 = off)
     HYDRA_LOGIN_WINDOW        window in seconds (default 300)
     HYDRA_TRUSTED_PROXY_HOPS  reverse proxies in front of the server whose X-Forwarded-For is trusted (default 0)
@@ -42,6 +43,7 @@ class Settings:
     port: int = 8080
     json_path: str = 'json'
     api_prefix: str = 'api'  #POST /api/<function>
+    rpc_prefix: str = 'rpc'  #POST /rpc/<function>, the same routes as /api; empty turns it off
     login_max_failures: int = 10
     login_window: int = 300
     trusted_proxy_hops: int = 0  #0: the socket peer is the client
@@ -60,6 +62,7 @@ def load_settings() -> Settings:
         port=int(env('HYDRA_SERVER_PORT') or _config('hydra_server', 'port', 8080)),
         json_path=(env('HYDRA_JSON_PATH') or _config('hydra_server', 'json_path', 'json')).strip('/'),
         api_prefix=(env('HYDRA_API_PREFIX') if env('HYDRA_API_PREFIX') is not None else _config('hydra_server', 'api_prefix', 'api')).strip('/'),
+        rpc_prefix=(env('HYDRA_RPC_PREFIX') if env('HYDRA_RPC_PREFIX') is not None else _config('hydra_server', 'rpc_prefix', 'rpc')).strip('/'),
         login_max_failures=int(env('HYDRA_LOGIN_MAX_FAILURES') or 10),
         login_window=int(env('HYDRA_LOGIN_WINDOW') or 300),
         trusted_proxy_hops=int(env('HYDRA_TRUSTED_PROXY_HOPS') or 0),

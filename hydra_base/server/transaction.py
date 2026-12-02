@@ -24,4 +24,5 @@ def request_transaction():
         db.DBSession.rollback()
         raise
     finally:
+        db.set_audit_user(None)  #the worker thread is reused
         db.DBSession.remove()

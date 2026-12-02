@@ -46,19 +46,24 @@ def reserved_names(settings):
     names = set(SERVER_NAMES)
     if not settings.api_prefix:  #sharing the root with the server's own paths
         names |= {'health', 'admin', settings.json_path}
+        if settings.rpc_prefix:
+            names.add(settings.rpc_prefix)
     return names
 
 
 def check_names(registry, settings):
     if settings.api_prefix and settings.legacy_route and settings.api_prefix == settings.json_path:
         raise RuntimeError("api_prefix and json_path must differ")
+    if settings.rpc_prefix and settings.rpc_prefix in (settings.api_prefix, settings.json_path if settings.legacy_route else None):
+        raise RuntimeError("rpc_prefix must differ from api_prefix and json_path")
     clash = sorted(set(registry.names()) & reserved_names(settings))
     if clash:
         raise RuntimeError("API function name(s) clash with server paths: %s" % ', '.join(clash))
 
 
-def _prefix(settings):
-    return '/' + settings.api_prefix if settings.api_prefix else ''
+def _prefix(settings, name=None):
+    name = settings.api_prefix if name is None else name
+    return '/' + name if name else ''
 
 
 def session_id_from(request):
@@ -130,8 +135,8 @@ def _function_endpoint(entry, settings):
     return endpoint
 
 
-def build_openapi(registry, settings):
-    prefix = _prefix(settings)
+def build_openapi(registry, settings, prefix_name=None):
+    prefix = _prefix(settings, prefix_name)
     fault = {'description': 'Error', 'content': {'application/json': {'schema': {
         'type': 'object', 'properties': {'faultcode': {'type': 'string'}, 'faultstring': {'type': 'string'}}}}}}
     paths = {}
@@ -175,10 +180,11 @@ def build_openapi(registry, settings):
     }
 
 
-def build_routes(registry, settings):
+def build_routes(registry, settings, prefix_name=None):
+    """Routes for ``prefix_name`` (default: the configured ``api_prefix``); ``rpc`` serves the same routes under its own prefix."""
     check_names(registry, settings)
-    prefix = _prefix(settings)
-    schema = build_openapi(registry, settings)
+    prefix = _prefix(settings, prefix_name)
+    schema = build_openapi(registry, settings, prefix_name)
 
     async def login(request):
         try:

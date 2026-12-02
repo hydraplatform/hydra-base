@@ -62,6 +62,9 @@ def breaking_changes(old: dict, new: dict) -> list:
             elif pname in new_params and op['default'] != new_params[pname]['default']:
                 problems.append("%s: default of %s changed %r -> %r" %
                                 (name, pname, op['default'], new_params[pname]['default']))
+            elif pname in new_params and new_params[pname]['required'] and not op['required']:
+                #f(a=None) -> f(a) keeps the recorded default as None, but callers that omit a now fail
+                problems.append("%s: optional parameter %s became required" % (name, pname))
         for pname, np in new_params.items():
             if pname not in old_params and np['required'] and pname not in legacy.values():
                 problems.append("%s: new required parameter: %s" % (name, pname))

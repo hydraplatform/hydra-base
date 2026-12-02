@@ -146,6 +146,9 @@ def _start_server(db_url):
 @pytest.fixture(scope='module')
 def http_server(testdb_uri):
     """hydra_base.server running in this process, for the unchanged hydra_client to talk to."""
+    if not testdb_uri.startswith('sqlite:'):
+        #the server connects this process to its own throwaway sqlite database
+        pytest.skip('the in-process test server only runs on sqlite (--db-backend=sqlite)')
     server = _start_server(testdb_uri)
     yield server
     server.stop()

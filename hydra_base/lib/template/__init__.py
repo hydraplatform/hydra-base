@@ -550,6 +550,7 @@ def _get_network_type(template_id):
     return None
 
 @expose
+@required_perms("add_template")
 def add_child_template(parent_id, name, description=None, **kwargs):
     """
         Add template and a type and typeattrs.
@@ -850,6 +851,7 @@ def add_templatetype(templatetype, **kwargs):
     return type_i
 
 @expose
+@required_perms("edit_template")
 def add_child_templatetype(parent_id, child_template_id, **kwargs):
     """
         Add a child templatetype
@@ -886,6 +888,7 @@ def add_child_templatetype(parent_id, child_template_id, **kwargs):
     return child_type_i
 
 @expose
+@required_perms("edit_template")
 def add_child_typeattr(parent_id, child_template_id, **kwargs):
     """
         Add template and a type and typeattrs.
@@ -902,7 +905,7 @@ def add_child_typeattr(parent_id, child_template_id, **kwargs):
     parent_typeattr = db.DBSession.query(TypeAttr)\
             .filter(TypeAttr.id == parent_id).one()
 
-    child_type = add_child_templatetype(parent_typeattr.type_id, child_template_id)
+    child_type = add_child_templatetype(parent_typeattr.type_id, child_template_id, **kwargs)
 
     child_typeattr_i = TypeAttr()
     child_typeattr_i.attr_id = parent_typeattr.attr_id

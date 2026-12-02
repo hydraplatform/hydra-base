@@ -66,10 +66,8 @@ def get_user_id_from_engine(ctx):
     """
         The session will have a user ID bound to it when checking for the permission.
     """
-    if hasattr(get_session(), 'user_id'):
-        return get_session().user_id
-    else:
-        return None
+    from hydra_base.db import get_audit_user
+    return get_audit_user()
 
 def _is_admin(user_id):
     """

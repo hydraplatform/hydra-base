@@ -34,7 +34,7 @@ Where the new server deliberately behaves differently from the Spyne server.
 * Argument matching follows the old Spyne server: an argument object is
   matched to parameters by name and a list by position. Unknown names are
   ignored (and logged) on the legacy route; set `HYDRA_STRICT_ARGUMENTS=Y` to
-  reject them with 400. The new `/rpc` route is always strict. The remote
+  reject them with 400. The new `/api` and `/rpc` routes are always strict. The remote
   client only ever sent keyword arguments or its first positional argument
   as the whole argument object, so positional calls through it (e.g.
   `client.get_project(5)`) never worked against the old server and still do not.
@@ -53,9 +53,6 @@ Where the new server deliberately behaves differently from the Spyne server.
 
 ## Interim
 
-* Sessions are still the Beaker sessions in `hydra_base.lib.service`, so a
-  session made by HWI or by hydra_base's own `login` is understood. They are
-  replaced under the sessions issue; only `hydra_base/server/auth.py` changes.
 * A failed login is committed (the old server rolled it back, so the lockout
   counter never advanced).
 * A failed commit is reported to the client as an error. hydra_base's
@@ -73,6 +70,9 @@ Where the new server deliberately behaves differently from the Spyne server.
 * `get_session_user` returns `{'user_id', 'username'}` rather than the Beaker
   session object.
 * The `beaker` dependency and the `beaker_cache` table are no longer used.
+* HWI made Beaker sessions itself and passed the id to job apps. Those ids are
+  not recognised; HWI uses `hydra_base.lib.service.create_session` instead
+  (HWI commit `7cbf560cb`). Not on the wire.
 * Changing a password, your own or someone else's, ends all of that user's
   sessions, the current one included; the user logs in again. (Previously a
   self-service change kept them.)
@@ -111,6 +111,10 @@ limit. Now:
 * Unknown users, locked accounts and wrong passwords return the same 401 body
   and cost the same time, so usernames cannot be enumerated.
 * A non-string password or an over-long username is 401, not 500.
+* An account with `password_login_disabled` set (second-factor-only accounts,
+  set by HWI) cannot log in with a password on any route (`/json`,
+  `/api/login`, `/rpc/login`, `/admin/login`). The answer is the same 401 as a
+  wrong password.
 * Failed logins are logged (reason, username, client address; never the
   password). Passwords are never logged at any level; a test enforces it.
 * The per-account lockout is unchanged, and still lets anyone lock a known
@@ -145,6 +149,19 @@ What was done so ordinary users keep working:
   Default is `enforce`.
 * `hydra-api-server permissions` reports, per role, the functions it would
   refuse and how many users hold the role. Read-only.
+
+Also checked now:
+
+* Notes (`get_note`, `get_notes`, `add_resource_note`, `update_note`,
+  `purge_note`) follow the resource they are attached to: reading needs read
+  access to the network, scenario, node, link, group or project, and
+  adding, changing, moving or removing needs write access. `get_notes` answers
+  `[]` for a resource the user cannot read.
+* `add_child_template` needs `add_template`; `add_child_templatetype` and
+  `add_child_typeattr` need `edit_template`.
+* The `created_by` / `updated_by` columns take the acting user from a
+  per-thread value. Earlier it was an attribute on the shared session object,
+  so concurrent requests could record each other's user.
 
 Not changed: 183 functions have no permission check at all and rely on
 per-object ownership checks inside them. Those checks were not audited here.
@@ -205,6 +222,8 @@ Deliberate differences, all listed with reasons in `ACCEPTED` in that test:
   instead of 500. The fault codes and texts are the original ones (`HydraError 300`).
   Unknown functions are 404 `Client.ResourceNotFound`, as before.
 * `get_user_by_name` returns the user (without password); the original returned `{}`.
+* `/api` and `/rpc` remove the stored password hash from every result, as the
+  legacy route does.
 * `login` and `get_remote_session` return exactly `{"user_id": n}`.
 * Endpoints the original declared as opaque dicts (`get_network`, `get_project`, ...) return
   whatever hydra_base now returns, which has some additional fields (`alt_x`, `alt_y`,

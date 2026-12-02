@@ -176,8 +176,8 @@ def call(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True
     bind_arguments -> entry.func(...) -> prepare_result.
 
     Results are the full objects hydra_base returns, not the trimmed Spyne
-    types the original server serialised through. On the legacy route the
-    stored password hash is removed. ``name`` is accepted for callers that
+    types the original server serialised through. The stored password hash is
+    removed on every route. ``name`` is accepted for callers that
     pass the wire name; it only matters for the endpoints that answer 'OK'.
     """
     args, kwargs = bind_arguments(entry, payload, user_id=user_id, legacy=legacy, strict=strict)
@@ -186,5 +186,4 @@ def call(entry: ExposedFunction, payload, user_id=None, legacy=True, strict=True
         from .legacy_ok import LEGACY_OK
         if (name or entry.name) in LEGACY_OK:
             return 'OK'
-        return _scrub(prepare_result(result))
-    return prepare_result(result)
+    return _scrub(prepare_result(result))

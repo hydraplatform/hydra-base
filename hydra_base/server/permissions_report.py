@@ -15,12 +15,19 @@ from .. import db
 from ..api import load_api
 
 
+def required_roles_by_function(registry):
+    """Functions guarded by ``@required_role``: {name: (role codes, all needed)}"""
+    return {e.name: tuple(e.func.required_roles) for e in registry.entries()
+            if getattr(e.func, 'required_roles', None)}
+
+
 def required_by_function(registry):
     needs, unchecked = {}, []
     for entry in registry.entries():
         perms = getattr(entry.func, 'required_perms', None)
         if perms is None:
-            unchecked.append(entry.name)
+            if not getattr(entry.func, 'required_roles', None):  #a role check is a check
+                unchecked.append(entry.name)
             continue
         needs[entry.name] = tuple(re.sub(r' \(unless.*', '', p) for p in perms)
     return needs, sorted(unchecked)
@@ -30,6 +37,7 @@ def report(session, registry):
     from sqlalchemy import func
     from ..db.model import Perm, Role, RolePerm, RoleUser
     needs, unchecked = required_by_function(registry)
+    role_needs = required_roles_by_function(registry)
     defined = {p.code for p in session.query(Perm)}
     lines = []
     undefined = sorted({c for ps in needs.values() for c in ps} - defined)
@@ -44,6 +52,9 @@ def report(session, registry):
             missing = [p for p in ps if p not in have]
             if missing:
                 denied[fn] = missing
+        for fn, codes in role_needs.items():  #needs the named role itself
+            if any(c != role.code for c in codes):
+                denied[fn] = ['role ' + '+'.join(c for c in codes if c != role.code)]
         lines.append("\nRole %r: %d user(s), %d permission(s); %d API function(s) would be refused:" %
                      (role.code, n, len(have), len(denied)))
         by_perm = {}

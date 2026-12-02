@@ -45,7 +45,7 @@ def create_app(settings=None, connect=True):
 
     from .. import db
     from ..api import load_api
-    from . import admin, legacy, ratelimit, routes as api_routes
+    from . import admin, legacy, ratelimit, routes as api_routes, rpc
     from .config import load_settings
 
     settings = settings or load_settings()
@@ -61,6 +61,7 @@ def create_app(settings=None, connect=True):
 
     routes = [Route('/health', health, methods=['GET'])]
     routes += api_routes.build_routes(registry, settings)
+    routes += rpc.build_routes(registry, settings)
     if settings.admin_ui:
         routes += admin.build_routes(registry, settings)
     if settings.legacy_route:

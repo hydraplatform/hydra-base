@@ -33,7 +33,9 @@ if existing is not None:
     print('exists (id %s); use --remove first to change the password' % existing.id)
     sys.exit(0)
 password = secrets.token_urlsafe(18)
-fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+if os.path.lexists(path):
+    os.remove(path)  #a leftover file may be world-readable or a symlink; the mode below only applies to a new file
+fd = os.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL | getattr(os, 'O_NOFOLLOW', 0), 0o600)
 with os.fdopen(fd, 'w') as f:
     f.write(password)
 user = users.add_user(JSONObject({'username': USERNAME, 'password': password, 'display_name': 'replay'}), user_id=1)

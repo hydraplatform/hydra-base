@@ -9,8 +9,9 @@ Text for the README of the `hydra-server` repository, and for its last release.
 > It was built on Spyne, which is no longer maintained, and it is replaced by
 > `hydra_base.server`, part of
 > [hydra-base](https://github.com/hydraplatform/hydra-base). The new server
-> speaks the same `/json` protocol, so HWI and hydra-client-python work
-> unchanged.
+> speaks the same `/json` protocol, so hydra-client-python works unchanged.
+> HWI needs one small change (it created Beaker sessions itself), described in
+> `running.md`.
 >
 > Move to it with:
 >

@@ -4,7 +4,8 @@ Replaces hydra-server (Spyne). Tracking issue: #338.
 
 ## Goals
 
-1. Same wire interface, so hydra-client-python and HWI work unchanged.
+1. Same wire interface, so hydra-client-python works unchanged. HWI needs one
+   change: it made Beaker sessions itself (see `running.md`).
 2. The API is defined once, in hydra_base. Adding or changing a parameter in
    a `hydra_base.lib` function needs no change anywhere else.
 3. Secure by default: nothing is exposed unless marked, and the caller's

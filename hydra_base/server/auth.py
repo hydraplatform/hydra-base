@@ -74,6 +74,11 @@ def login(username, password, client=None):
         _failed(username, password, client, 'bad username')
     if not isinstance(password, str):
         _failed(username, '', client, 'bad password')
+    from ..lib.users import is_password_login_disabled
+    if is_password_login_disabled(username):
+        #second-factor-only accounts (flag set by HWI) may not get a session with a password; the
+        #answer is the same 401 as a wrong password
+        _failed(username, password, client, 'password login disabled')
     try:
         user_id, session_id = _service().login(username, password)
     except HydraLoginUserPasswordWrong:
