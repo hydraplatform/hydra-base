@@ -47,6 +47,7 @@ from copy import deepcopy
 from .network import get_resource
 
 from .objects import JSONObject, Dataset as JSONDataset
+from .storage import resolve_store_values_in
 
 log = logging.getLogger(__name__)
 
@@ -1544,7 +1545,9 @@ def get_scenario_attribute_data(scenario_id, attr_ids, **kwargs):
         .filter(ResourceAttr.attr_id.in_(attr_ids)).all()
     log.info("Retrieved %s resource scenarios for scenario %s and attr_ids %s",
              len(all_scenario_data), scenario_id, attr_ids)
-    return [JSONObject(d) for d in all_scenario_data]
+    # No dataset id in these rows: an error names the pointer's url (which carries it).
+    rows = resolve_store_values_in([d._asdict() for d in all_scenario_data])
+    return [JSONObject(d) for d in rows]
 
 
 @required_perms("get_data", "get_network")

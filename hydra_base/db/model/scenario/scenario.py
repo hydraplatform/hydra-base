@@ -24,6 +24,7 @@ from ..network import ResourceAttr
 from ..attributes import Attr
 from ..ownership import DatasetOwner
 from .resourcegroupitem import ResourceGroupItem
+from hydra_base.lib.storage import resolve_store_values
 
 __all__ = ['Scenario', 'ResourceScenario']
 
@@ -272,8 +273,10 @@ class Scenario(Base, Inspect):
 
         log.info(f"Ending dataset query -- {len(all_rs)} results")
         t = time.time()
+        # Values moved to the datasets store (S3) are pointers: read them back, all at once.
+        values = resolve_store_values((rs.dataset_id, getattr(rs, 'value', None)) for rs in all_rs)
         processed_rs = []
-        for rs in all_rs:
+        for rs, value in zip(all_rs, values):
             rs_obj = JSONObject({
                 'resource_attr_id': rs.resource_attr_id,
                 'scenario_id':rs.scenario_id,
@@ -302,7 +305,7 @@ class Scenario(Base, Inspect):
                     'cr_date':rs.cr_date,
                     'created_by':rs.created_by,
                     'hidden':rs.hidden,
-                    'value': getattr(rs, 'value', None),
+                    'value': value,
                     'metadata':{},
                 }
             }, normalize=False)
