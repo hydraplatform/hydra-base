@@ -44,7 +44,10 @@ from ..util.permissions import required_role
 
 from hydra_base.lib.storage import (
     MongoStorageAdapter,
-    HdfStorageAdapter
+    HdfStorageAdapter,
+    resolve_store_value,
+    resolve_store_values_in,
+    refuse_store_pointer,
 )
 
 
@@ -102,7 +105,7 @@ def get_dataset(dataset_id,**kwargs):
         #convert the value row into a string as it is returned as a binary
 
         if dataset_rs.value is not None:
-            rs_dict['value'] = str(dataset_rs.value)
+            rs_dict['value'] = resolve_store_value(str(dataset_rs.value), dataset_id=dataset_id)
 
         if dataset_rs.hidden == 'N' or can_see:
             metadata = db.DBSession.query(Metadata).filter(Metadata.dataset_id==dataset_id).all()
@@ -198,6 +201,7 @@ def get_datasets(dataset_ids,**kwargs):
                                     DatasetOwner.user_id==user_id)).all()
 
         #convert the value row into a string as it is returned as a binary
+        dataset_dicts = []
         for dataset_row in dataset_rs:
             dataset_dict = dataset_row._asdict()
             can_see = bool(dataset_dict.pop('can_see'))
@@ -211,6 +215,10 @@ def get_datasets(dataset_ids,**kwargs):
             else:
                 dataset_dict['metadata'] = []
 
+            dataset_dicts.append(dataset_dict)
+
+        resolve_store_values_in(dataset_dicts, id_key='id')
+        for dataset_dict in dataset_dicts:
             datasets.append(namedtuple('Dataset', dataset_dict.keys())(**dataset_dict))
 
 
@@ -391,7 +399,7 @@ def search_datasets(dataset_id=None,
 
     log.info("Datasets paged from result %s to %s", page_start, page_end)
 
-    datasets_to_return = []
+    dataset_dicts = []
     for dataset_row in datasets:
 
         dataset_dict = dataset_row._asdict()
@@ -411,11 +419,10 @@ def search_datasets(dataset_id=None,
         else:
             dataset_dict['metadata'] = []
 
-        dataset = namedtuple('Dataset', dataset_dict.keys())(**dataset_dict)
+        dataset_dicts.append(dataset_dict)
 
-        datasets_to_return.append(dataset)
-
-    return datasets_to_return
+    resolve_store_values_in(dataset_dicts, id_key='id')
+    return [namedtuple('Dataset', d.keys())(**d) for d in dataset_dicts]
 
 def update_dataset(dataset_id, name, data_type, val, unit_id, metadata={}, flush=True, **kwargs):
     """
@@ -709,7 +716,9 @@ def _process_incoming_data(data, user_id=None, source=None):
 
     datasets = {}
     for d in data:
+        refuse_store_pointer(d.value, what=f"The value of dataset {d.name!r}")
         val = d.parse_value()
+        refuse_store_pointer(val, what=f"The value of dataset {d.name!r}")
 
         if val is None:
             log.info("Cannot parse data (dataset_id=%s). "

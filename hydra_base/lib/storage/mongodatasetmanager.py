@@ -5,7 +5,7 @@ from hydra_base.db import get_session
 from hydra_base.exceptions import HydraError
 from .mongostorageadapter import MongoStorageAdapter
 from .datasetmanager import DatasetManager
-from .datasetstore import resolve_store_value
+from .datasetstore import resolve_store_value, refuse_store_pointer
 
 import logging
 log = logging.getLogger(__name__)
@@ -43,6 +43,7 @@ class MongoDatasetManager(DatasetManager):
 
 
     def __set__(self, dataset, value):
+        refuse_store_pointer(value)
         if not value or isinstance(value, numbers.Number):
             """ Empty or numeric value """
             size = 0

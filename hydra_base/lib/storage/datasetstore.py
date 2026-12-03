@@ -21,13 +21,19 @@ An unknown format is an error, never a guess.
 
 Only that shape is resolved (sha256 is what tells it apart from model results, which also carry
 {"data": {"url", "group"}} but are read through HdfStorageAdapter). The bucket's endpoint and key
-come from the deployment's S3 map (s3sources.S3SourceMap); without a map, pointers are returned
-as they are (previous behaviour).
+come from the deployment's S3 map (s3sources.S3SourceMap), and only buckets whose entry has
+role "datasets" are read: a pointer to any other bucket is an error. Without a map, pointers are
+returned as they are (previous behaviour).
+
+Values are resolved where they are read from the database (the Dataset.value descriptor, and the
+column queries that return values, through resolve_store_values), never in JSONObject: data a
+client sends is not resolved.
 
 Files are cached on local disk by sha256 (content never changes for a given hash), in
 hydra.ini [storage_s3] cache_dir (default: <tmp>/hydra-datasets-cache), at most cache_max_mb
 (default 2048; least recently used first out). Decoded texts are also kept in memory
-(memory_cache_items, default 128).
+(memory_cache_items, default 128). A bulk read fetches up to fetch_workers files at once
+(default 8).
 """
 import hashlib
 import json
@@ -37,6 +43,7 @@ import re
 import tempfile
 import threading
 from collections import OrderedDict
+from concurrent.futures import ThreadPoolExecutor
 
 from hydra_base import config
 from hydra_base.exceptions import HydraError
@@ -49,6 +56,10 @@ TEXT_FORMAT = "json-text+frame/1"
 _FORMATS = (None, TEXT_FORMAT)
 # A pointer is short; a real value that merely mentions these words is not parsed.
 _MAX_POINTER_LENGTH = 2048
+# The map role of the buckets the store reads.
+DATASETS_ROLE = "datasets"
+# Failed datasets named in a bulk read's error message.
+_MAX_ERRORS_SHOWN = 10
 
 
 class DatasetStoreError(HydraError):
@@ -90,14 +101,17 @@ class DatasetStore():
     _instance = None
     _lock = threading.Lock()
 
-    def __init__(self, cache_dir=None, cache_max_mb=None, memory_items=None, sources=None):
+    def __init__(self, cache_dir=None, cache_max_mb=None, memory_items=None, sources=None, fetch_workers=None):
         self.cache_dir = cache_dir or config.get("storage_s3", "cache_dir") \
             or os.path.join(tempfile.gettempdir(), "hydra-datasets-cache")
         self.cache_max_bytes = int(cache_max_mb or config.get("storage_s3", "cache_max_mb") or 2048) * 1024 * 1024
         self.memory_items = int(memory_items or config.get("storage_s3", "memory_cache_items") or 128)
+        self.fetch_workers = max(1, int(fetch_workers or config.get("storage_s3", "fetch_workers") or 8))
         self._sources = sources
         self._texts = OrderedDict()
         self._texts_lock = threading.Lock()
+        # PyTables (the frame path) isn't thread safe; h5py has its own global lock anyway.
+        self._read_lock = threading.Lock()
         self._warned_no_map = False
 
     @classmethod
@@ -133,16 +147,19 @@ class DatasetStore():
                 self._warned_no_map = True
             return value
 
+        bucket = url[len("s3://"):].split("/", 1)[0]
+        self._check_role(bucket, who)
+
         mkey = (sha256, group, fmt)
         with self._texts_lock:
             if mkey in self._texts:
                 self._texts.move_to_end(mkey)
                 return self._texts[mkey]
 
-        bucket = url[len("s3://"):].split("/", 1)[0]
         try:
             path = self._local_file(url, sha256)
-            text = self._read(path, group, fmt)
+            with self._read_lock:
+                text = self._read(path, group, fmt)
         except DatasetStoreError as err:
             raise DatasetStoreError(f"{who}: {err}") from err
         except (S3SourceError, OSError, KeyError, ValueError) as err:
@@ -155,6 +172,60 @@ class DatasetStore():
             while len(self._texts) > self.memory_items:
                 self._texts.popitem(last=False)
         return text
+
+    def resolve_many(self, items):
+        """
+          The values of (dataset_id, value) pairs, in order, pointers resolved: each object fetched
+          once, up to fetch_workers at a time. Every pointer is tried; if any fails, one
+          DatasetStoreError names all the failed datasets (never a partial answer).
+        """
+        items = list(items)
+        values = [value for _, value in items]
+        todo = OrderedDict()  # pointer text -> indexes in items
+        for i, (_, value) in enumerate(items):
+            if _pointer(value) is not None:
+                todo.setdefault(value, []).append(i)
+        if not todo:
+            return values
+
+        def one(value):
+            idx = todo[value]
+            try:
+                return value, self.resolve(value, dataset_id=items[idx[0]][0]), None
+            except DatasetStoreError as err:
+                return value, None, err
+
+        workers = min(self.fetch_workers, len(todo))
+        if workers == 1:
+            results = [one(value) for value in todo]
+        else:
+            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix="datasetstore") as pool:
+                results = list(pool.map(one, todo))
+
+        errors = []
+        for value, text, err in results:
+            if err is not None:
+                errors.append(err)
+                continue
+            for i in todo[value]:
+                values[i] = text
+        if errors:
+            shown = "; ".join(str(e) for e in errors[:_MAX_ERRORS_SHOWN])
+            more = f" (and {len(errors) - _MAX_ERRORS_SHOWN} more)" if len(errors) > _MAX_ERRORS_SHOWN else ""
+            raise DatasetStoreError(f"{len(errors)} of {len(todo)} stored values can't be read: {shown}{more}") \
+                from errors[0]
+        return values
+
+    def _check_role(self, bucket, who):
+        """ The store reads only buckets the map marks as role "datasets". """
+        try:
+            role = self.sources.entry(bucket).get("role")
+        except S3SourceError as err:
+            raise DatasetStoreError(f"{who}: unable to read the value from bucket '{bucket}' "
+                                    f"({type(err).__name__}: {err})") from err
+        if role != DATASETS_ROLE:
+            raise DatasetStoreError(f"{who}: bucket '{bucket}' has role {role!r} in the S3 map, "
+                                    f"not {DATASETS_ROLE!r}: the datasets store doesn't read it")
 
     def _local_file(self, url, sha256):
         """ The cached file for sha256, fetched and checked when it isn't there yet. """
@@ -216,8 +287,38 @@ class DatasetStore():
             log.warning("Datasets store: unable to trim the cache in %s: %s", self.cache_dir, err)
 
 
+def refuse_store_pointer(value, what="A dataset value"):
+    """
+      Raises DatasetStoreError when a value being written is a store pointer. Pointers are written
+      only by the migration, straight to the database: one coming in through hydra-base would let
+      a client read back any stored object whose url and hash it knows.
+    """
+    if is_store_pointer(value):
+        raise DatasetStoreError(f"{what} can't be a datasets store pointer")
+
+
 def resolve_store_value(value, dataset_id=None):
     """ The value, or the stored value when it is a datasets store pointer. """
     if not isinstance(value, str):
         return value
     return DatasetStore.get().resolve(value, dataset_id=dataset_id)
+
+
+def resolve_store_values(items):
+    """
+      The values of (dataset_id, value) pairs, in order, store pointers resolved (see
+      DatasetStore.resolve_many). For the column queries that return many values at once.
+    """
+    items = list(items)
+    if not any(is_store_pointer(value) for _, value in items):
+        return [value for _, value in items]
+    return DatasetStore.get().resolve_many(items)
+
+
+def resolve_store_values_in(rows, id_key="dataset_id", value_key="value"):
+    """ resolve_store_values on a list of dicts, in place: <value_key> of each, named by <id_key>. """
+    values = resolve_store_values((row.get(id_key), row.get(value_key)) for row in rows)
+    for row, value in zip(rows, values):
+        if value_key in row:
+            row[value_key] = value
+    return rows

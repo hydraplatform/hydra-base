@@ -23,12 +23,21 @@ def pointer(url, group="dataset_1", sha256=SHA, fmt=None):
 
 
 class LocalSources():
-    """ Stands in for S3SourceMap: s3://<bucket>/<path> is read from <root>/<bucket>/<path>. """
+    """
+      Stands in for S3SourceMap: s3://<bucket>/<path> is read from <root>/<bucket>/<path>. Every
+      bucket has role "datasets" unless <roles> says otherwise.
+    """
     active = True
 
-    def __init__(self, root, buckets=("store",)):
+    def __init__(self, root, buckets=("store",), roles=None):
         self.root = root
         self.buckets = buckets
+        self.roles = roles or {}
+
+    def entry(self, bucket):
+        if bucket not in self.buckets:
+            raise S3SourceError(f"Bucket '{bucket}' is not in this deployment's S3 map")
+        return {"role": self.roles.get(bucket, "datasets")}
 
     def storage_options(self, url, required=False):
         bucket, path = url[len("s3://"):].split("/", 1)
@@ -322,3 +331,206 @@ def test_hdf_adapter_follows_the_map(tmp_path, monkeypatch):
             a._url_args("s3://pywr-results/run/simulated_volume.h5")
     finally:
         S3SourceMap.reset()
+
+
+# --- Where values are resolved (Steve's review of #343, point 1) ---------------------------------
+
+import threading
+
+from hydra_base.lib.objects import JSONObject
+from hydra_base.lib.storage.datasetstore import refuse_store_pointer, resolve_store_values_in
+
+
+def test_bucket_without_the_datasets_role_is_not_read(tmp_path):
+    _, sha256 = write_text_file(str(tmp_path))
+    sources = LocalSources(str(tmp_path), roles={"store": "results"})
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=sources)
+    ptr = pointer("s3://store/datasets-v2/1.h5", sha256=sha256, fmt=TEXT_FORMAT)
+    with pytest.raises(DatasetStoreError, match="role 'results'"):
+        store.resolve(ptr, dataset_id=1)
+    assert not os.path.exists(tmp_path / "cache" / f"{sha256}.h5")
+
+
+def text_pointers(tmp_path, n):
+    """ n store objects with different texts, and their pointers. """
+    ptrs = []
+    for i in range(1, n + 1):
+        _, sha256 = write_text_file(str(tmp_path), name=f"datasets-v2/{i}.h5", group=f"dataset_{i}",
+                                    text=json.dumps({"n": i}))
+        ptrs.append(pointer(f"s3://store/datasets-v2/{i}.h5", group=f"dataset_{i}", sha256=sha256, fmt=TEXT_FORMAT))
+    return ptrs
+
+
+class CountingStore(DatasetStore):
+    """ Counts the fetches; with a barrier, a fetch waits for <parties> of them to run at once. """
+    def __init__(self, *args, barrier=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fetched = []
+        self.barrier = barrier
+
+    def _local_file(self, url, sha256):
+        self.fetched.append(url)
+        if self.barrier is not None:
+            self.barrier.wait()
+        return super()._local_file(url, sha256)
+
+
+def test_resolve_many_keeps_order_and_other_values(tmp_path):
+    p1, p2 = text_pointers(tmp_path, 2)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    values = store.resolve_many([(1, p1), (2, "12.5"), (3, None), (4, p2)])
+    assert values == ['{"n": 1}', "12.5", None, '{"n": 2}']
+
+
+def test_resolve_many_fetches_each_object_once(tmp_path):
+    (p1,) = text_pointers(tmp_path, 1)
+    store = CountingStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    assert store.resolve_many([(1, p1), (2, p1), (3, p1)]) == ['{"n": 1}'] * 3
+    assert len(store.fetched) == 1
+
+
+def test_resolve_many_fetches_in_parallel(tmp_path):
+    ptrs = text_pointers(tmp_path, 3)
+    # Each fetch waits for the other two: this only completes if all three run at once.
+    store = CountingStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)),
+                          fetch_workers=3, barrier=threading.Barrier(3, timeout=10))
+    assert store.resolve_many(list(enumerate(ptrs, 1))) == ['{"n": 1}', '{"n": 2}', '{"n": 3}']
+
+
+def test_resolve_many_tries_every_pointer_then_names_all_failures(tmp_path):
+    (good,) = text_pointers(tmp_path, 1)
+    missing_a = pointer("s3://store/datasets-v2/71.h5", sha256="b" * 64, fmt=TEXT_FORMAT)
+    missing_b = pointer("s3://store/datasets-v2/72.h5", sha256="c" * 64, fmt=TEXT_FORMAT)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    with pytest.raises(DatasetStoreError) as err:
+        store.resolve_many([(71, missing_a), (1, good), (72, missing_b)])
+    assert "2 of 3" in str(err.value)
+    assert "Dataset 71" in str(err.value) and "Dataset 72" in str(err.value)
+    # The good one was still fetched (and is cached for next time).
+    assert store.resolve(good, dataset_id=1) == '{"n": 1}'
+
+
+def test_resolve_store_values_in_dicts(tmp_path, monkeypatch):
+    (p1,) = text_pointers(tmp_path, 1)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    monkeypatch.setattr(DatasetStore, "_instance", store)
+    rows = [{"id": 1, "value": p1}, {"id": 2, "value": "3"}, {"id": 3}]
+    resolve_store_values_in(rows, id_key="id")
+    assert rows == [{"id": 1, "value": '{"n": 1}'}, {"id": 2, "value": "3"}, {"id": 3}]
+
+
+class ExplodingStore():
+    def resolve(self, *args, **kwargs):
+        raise AssertionError("the datasets store must not be called")
+
+    resolve_many = resolve
+
+
+@pytest.mark.parametrize("make", [
+    lambda ptr: {"id": 1, "dataset_id": 1, "type": "dataframe", "value": ptr},  # the dict branch
+    lambda ptr: json.dumps({"id": 1, "type": "dataframe", "value": ptr}),       # the str branch
+])
+def test_jsonobject_never_resolves_pointers(monkeypatch, make):
+    """ What a client sends goes through JSONObject: a pointer in it must stay a pointer. """
+    monkeypatch.setattr(DatasetStore, "get", classmethod(lambda cls: ExplodingStore()))
+    ptr = pointer("s3://store/datasets-v2/1.h5", fmt=TEXT_FORMAT)
+    assert JSONObject(make(ptr)).value == ptr
+
+
+def test_writing_a_pointer_is_refused():
+    ptr = pointer("s3://store/datasets-v2/1.h5", fmt=TEXT_FORMAT)
+    with pytest.raises(DatasetStoreError, match="can't be a datasets store pointer"):
+        refuse_store_pointer(ptr)
+    refuse_store_pointer('{"data": {"url": "s3://r/x.h5", "group": "g"}}')  # a model result: fine
+    refuse_store_pointer(None)
+
+    from hydra_base.db.model import Dataset
+    with pytest.raises(DatasetStoreError, match="can't be a datasets store pointer"):
+        Dataset(name="d", type="dataframe").value = ptr
+
+
+# --- Through the API, on a database (local connection) -------------------------------------------
+
+@pytest.fixture()
+def stored(client, network_with_data, tmp_path, monkeypatch):
+    """
+      One of the network's datasets moved to a store (a local stand-in), the way the migration
+      does it: its value replaced by a pointer straight in the database.
+    """
+    import hydra_base
+    from sqlalchemy import text as sql
+    _, sha256 = write_text_file(str(tmp_path))
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    monkeypatch.setattr(DatasetStore, "_instance", store)
+
+    scenario = network_with_data.scenarios[0]
+    rs = scenario.resourcescenarios[0]
+    dataset_id = rs.dataset.id
+    ptr = pointer("s3://store/datasets-v2/1.h5", sha256=sha256, fmt=TEXT_FORMAT)
+    hydra_base.db.DBSession.execute(sql("UPDATE tDataset SET value = :v WHERE id = :id"),
+                                    {"v": ptr, "id": dataset_id})
+    hydra_base.db.DBSession.flush()
+    hydra_base.db.DBSession.expire_all()
+
+    class Stored:
+        pass
+    s = Stored()
+    s.network, s.scenario, s.rs, s.dataset_id, s.pointer = network_with_data, scenario, rs, dataset_id, ptr
+    return s
+
+
+@pytest.mark.local_only
+class TestStoredValuesThroughTheAPI:
+
+    def test_get_dataset(self, client, stored):
+        assert client.get_dataset(stored.dataset_id).value == ORIGINAL
+
+    def test_get_datasets(self, client, stored):
+        (d,) = client.get_datasets([stored.dataset_id])
+        assert d.value == ORIGINAL
+
+    def test_search_datasets(self, client, stored):
+        (d,) = client.search_datasets(dataset_id=stored.dataset_id, inc_val='Y')
+        assert d.value == ORIGINAL
+        (d,) = client.search_datasets(dataset_id=stored.dataset_id, inc_val='N')
+        assert d.value is None
+
+    def test_get_all_resource_data(self, client, stored):
+        rows = [r for r in client.get_all_resource_data(stored.scenario.id) if r.dataset_id == stored.dataset_id]
+        assert rows and all(r.value == ORIGINAL for r in rows)
+
+    def test_get_scenario_attribute_data(self, client, stored):
+        attr_id = stored.rs.resourceattr.attr_id
+        rows = client.get_scenario_attribute_data(stored.scenario.id, [attr_id])
+        ra_id = stored.rs.resource_attr_id
+        assert [r.value for r in rows if r.id == ra_id] == [ORIGINAL]
+
+    def test_get_network_with_data(self, client, stored):
+        net = client.get_network(stored.network.id, include_data=True, scenario_ids=[stored.scenario.id])
+        values = [rs.dataset.value for rs in net.scenarios[0].resourcescenarios
+                  if rs.dataset.id == stored.dataset_id]
+        assert values and all(v == ORIGINAL for v in values)
+
+    def test_get_scenario_data(self, client, stored):
+        values = [d.value for d in client.get_scenario_data(stored.scenario.id) if d.id == stored.dataset_id]
+        assert values == [ORIGINAL]
+
+    def test_a_failed_read_names_the_dataset(self, client, stored, tmp_path):
+        os.remove(tmp_path / "store" / "datasets-v2" / "1.h5")
+        with pytest.raises(Exception, match=f"Dataset {stored.dataset_id}"):
+            client.get_all_resource_data(stored.scenario.id)
+
+    def test_a_client_cant_write_a_pointer(self, client, stored):
+        with pytest.raises(Exception, match="can't be a datasets store pointer"):
+            client.add_dataset('dataframe', stored.pointer, None, {}, 'sneaky', flush=True)
+        import hydra_base
+        hydra_base.db.DBSession.rollback()
+
+    def test_a_client_cant_bulk_write_a_pointer(self, client, stored):
+        from hydra_base.lib.objects import Dataset as JSONDataset
+        d = JSONDataset({"type": "dataframe", "name": "sneaky", "value": stored.pointer, "unit_id": None,
+                         "metadata": {}})
+        with pytest.raises(Exception, match="can't be a datasets store pointer"):
+            client.bulk_insert_data([d])
+        import hydra_base
+        hydra_base.db.DBSession.rollback()
