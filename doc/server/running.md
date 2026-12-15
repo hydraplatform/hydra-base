@@ -47,6 +47,24 @@ The database URL comes from `HYDRA_DB_URL` or `[mysqld] url`.
 | `HYDRA_MAX_BODY_BYTES` | 200 MB | request body limit |
 | `HYDRA_ADMIN_UI` | `N` | `Y` serves `/admin` (administrators only) |
 
+Bearer tokens from an OAuth provider (HWI) are configured in the `[oauth]` section of
+`hydra.ini` only, and are off while `introspection_url` is unset:
+
+| `[oauth]` option | Default | |
+|---|---|---|
+| `introspection_url` | none | the provider's RFC 7662 endpoint, e.g. `https://<hwi host>/oauth/introspect` |
+| `client_id`, `client_secret` | none | credentials this server presents to it (HTTP Basic); the client needs the `introspect` scope |
+| `username_field` | `username` | member of the answer that holds the Hydra username |
+| `required_scope` | none | scope the token must carry |
+| `cache_seconds` | `30` | how long an `active` answer is trusted (capped by the token's `exp`) |
+| `timeout` | `5` | seconds to wait for the provider |
+
+A request whose `Authorization: Bearer` value is not a live session is checked with the
+provider; any failure (provider unreachable, inactive token, user not in Hydra) is the same
+401 as a missing session. Users flagged `password_login_disabled` (second factor enrolled or
+required in HWI) cannot log in with a password and must use a token
+(`hydra-client-python`: `bearer_token=`).
+
 Other `hydra.ini` settings that matter: `[COOKIES] SESSION_IDLE_HOURS` and
 `SESSION_MAX_HOURS` (default 168 each), `[security] max_login_attempts`,
 `[filesys] img_src`, `file_src`, `max_bytes`, `[permissions] mode`
@@ -87,16 +105,21 @@ Other `hydra.ini` settings that matter: `[COOKIES] SESSION_IDLE_HOURS` and
    when present, and the browser gets a new session after a password change) works
    with both servers, so it can be released ahead of the cutover. HWI must also
    run a hydra-base that has `create_session` (this branch).
-6. **Decide the login limit.** HWI makes every user's login from one address,
+6. **Configure bearer tokens, if HWI two-factor is in use.** Register an OAuth client in HWI
+   with scope `introspect`, put its id and secret and `introspection_url` in `[oauth]`, and only
+   then run `flask twofa-sync-flags` in HWI. Flagged users are refused a password login, so
+   syncing flags before this leaves their scripts with no way to authenticate. Check a flagged
+   user's token against `POST /json` and `/api`, and that their password login is refused.
+7. **Decide the login limit.** HWI makes every user's login from one address,
    and the server limits failed logins per client address (10 in 300 s by
    default, `HYDRA_LOGIN_MAX_FAILURES` and `HYDRA_LOGIN_WINDOW`). A few typos
    across all HWI users would lock everyone out with 429. Raise the limit
    substantially for the HWI host or run HWI behind a proxy and set
    `HYDRA_TRUSTED_PROXY_HOPS`; the value for production is a deployment decision.
-7. **Cut over.** Sessions made by the old server are not recognised: users log
+8. **Cut over.** Sessions made by the old server are not recognised: users log
    in again. Stop hydra-server, start
    `hydra-api-server run` on the same address, and point nothing else.
-8. **Check** `GET /health`, a login from HWI, a job run from HWI, and the log
+9. **Check** `GET /health`, a login from HWI, a job run from HWI, and the log
    for 4xx and 5xx.
 
 Rolling back is stopping the new server and starting the old one. The new

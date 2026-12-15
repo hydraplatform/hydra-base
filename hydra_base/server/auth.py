@@ -8,7 +8,8 @@ place the server touches sessions.
 
 Rules:
     * ``current_user`` is the ONLY source of user_id for API calls; nothing in
-      the request body or the ``user_id`` cookie is trusted.
+      the request body or the ``user_id`` cookie is trusted. It takes the session
+      id and, as a fallback, an OAuth bearer token (``bearer.py``).
     * a failed login attempt is committed even though the request fails, so
       the failed-login counter and lockout work.
     * every function here must run inside ``request_transaction()``: session
@@ -23,6 +24,7 @@ import bcrypt
 
 from .. import db
 from ..api.errors import AuthenticationFailed
+from . import bearer
 from .ratelimit import login_limiter
 from ..exceptions import (HydraError, HydraLoginUserPasswordWrong,
                           HydraLoginUserNotFound, HydraLoginUserMaxAttemptsExceeded)
@@ -133,9 +135,17 @@ def get_remote_session(session_id):
     return user_for_session(session_id)
 
 
-def current_user(session_id):
-    """Return ``(user_id, username)`` for the request's session or raise AuthenticationFailed."""
+def current_user(session_id, bearer_token=None):
+    """
+    Return ``(user_id, username)`` for the request or raise AuthenticationFailed.
+
+    The session is looked up first. Only if there is none, and the request carried a bearer token, is the
+    token checked with the configured OAuth provider (``bearer.py``; off unless ``[oauth] introspection_url``
+    is set). A token that is not accepted gives the same AuthenticationFailed as a missing session.
+    """
     found = user_for_session(session_id)
+    if found is None and bearer_token:
+        found = bearer.authenticate_token(bearer_token)
     if found is None:
         raise AuthenticationFailed()
     return found

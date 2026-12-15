@@ -14,7 +14,8 @@ Compared with the legacy route:
   * defaults are those of the hydra_base function (no legacy defaults or
     ignored names); the old parameter names (``legacy_params``) are still
     accepted so existing client code keeps working
-  * the session is the ``beaker.session.id`` cookie or ``Authorization: Bearer <session_id>``
+  * the session is the ``beaker.session.id`` cookie or ``Authorization: Bearer <session_id>``;
+    a Bearer value that is not a live session may be an OAuth token (see ``bearer.py``)
   * results are the bare JSON value; errors are ``{faultcode, faultstring}``
 
 Routes are generated from the registry, so a new function appears here with
@@ -31,7 +32,7 @@ from starlette.routing import Route
 
 from ..api import adapter
 from ..api.errors import BadRequest
-from . import auth, metrics
+from . import auth, bearer, metrics
 from .ratelimit import client_address
 from .legacy import JSONResult, _fault_response, _set_session_cookie, read_body
 from .transaction import request_transaction
@@ -73,6 +74,11 @@ def session_id_from(request):
     return request.cookies.get(auth.COOKIE_NAME)
 
 
+def bearer_token_from(request):
+    """The OAuth bearer token to try if the session id is not a live session (see auth.current_user)."""
+    return bearer.token_from_header(request.headers.get('authorization'))
+
+
 def parse_args(raw):
     if not raw.strip():
         return {}
@@ -87,12 +93,12 @@ def parse_args(raw):
     return args
 
 
-def _call(entry, raw, session_id):
+def _call(entry, raw, session_id, bearer_token=None):
     start = time.time()
     try:
         args = parse_args(raw)
         with request_transaction():  #the session lookup is inside: it may refresh last_seen
-            user_id = auth.current_user(session_id)[0] if entry.auth else None
+            user_id = auth.current_user(session_id, bearer_token)[0] if entry.auth else None
             result = adapter.call(entry, args, user_id=user_id, legacy=False, strict=True)
         log.info("%s took %.3fs", entry.name, time.time() - start)
         response = JSONResult(result)
@@ -131,7 +137,7 @@ def _function_endpoint(entry, settings):
             raw = await read_body(request, settings.max_body_bytes)
         except BadRequest as exc:
             return _fault_response(exc)
-        return await run_in_threadpool(_call, entry, raw, session_id_from(request))
+        return await run_in_threadpool(_call, entry, raw, session_id_from(request), bearer_token_from(request))
     return endpoint
 
 
