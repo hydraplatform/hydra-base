@@ -17,11 +17,12 @@
 # along with HydraPlatform.  If not, see <http://www.gnu.org/licenses/>
 #
 
+from sqlalchemy import func, text
 from sqlalchemy.exc import InvalidRequestError
 from sqlalchemy.orm.exc import NoResultFound
 
 from .objects import JSONObject
-from ..db.model import User, Role, Perm, RoleUser, RolePerm
+from ..db.model import User, Role, Perm, RoleUser, RolePerm, Project, Network
 from ..exceptions import ResourceNotFoundError, HydraError, HydraLoginUserNotFound
 from .. import db
 from .. import config
@@ -214,6 +215,149 @@ def delete_user(deleted_user_id,**kwargs):
 
 
     return 'OK'
+
+@required_perms("get_user")
+def get_users_activity(**kwargs):
+    """
+        Get when each user registered and when they last logged in, to find accounts that are no longer used.
+        returns:
+            list of JSONObject (id, username, display_name, cr_date, last_login). last_login is None for a user
+            who has never logged in.
+    """
+    rs = db.DBSession.query(User.id, User.username, User.display_name, User.cr_date, User.last_login).all()
+
+    return [JSONObject({'id': r.id,
+                        'username': r.username,
+                        'display_name': r.display_name,
+                        'cr_date': r.cr_date,
+                        'last_login': r.last_login}) for r in rs]
+
+@required_perms("get_user")
+def count_resources_created_by_users(user_ids, **kwargs):
+    """
+        Count the projects and networks each of the given users created, whatever their status.
+        args:
+            user_ids (list): ids of the users
+        returns:
+            list of JSONObject (user_id, projects, networks), one for every id given
+    """
+    counts = dict((uid, {'user_id': uid, 'projects': 0, 'networks': 0}) for uid in user_ids)
+
+    #Chunked so the IN list stays under sqlite's limit on variables
+    for key, model in (('projects', Project), ('networks', Network)):
+        for start in range(0, len(counts), 500):
+            chunk = list(counts)[start:start + 500]
+            rs = db.DBSession.query(model.created_by, func.count(model.id))\
+                             .filter(model.created_by.in_(chunk))\
+                             .group_by(model.created_by).all()
+            for uid, n in rs:
+                counts[uid][key] = n
+
+    return [JSONObject(c) for c in counts.values()]
+
+#Rows in these tables describe the user rather than something the user made, so they are deleted, not handed on.
+#A table with 'session' in its name is treated the same way: a session handed to another user would log in as them.
+_USER_ONLY_TABLES = ('tRoleUser',)
+
+def _references_to_user():
+    """
+        Every (table, column) in the schema with a foreign key to tUser.id, read from the model metadata so that a table
+        added later is covered rather than silently left pointing at a deleted user.
+    """
+    user_table = User.__table__
+    refs = []
+    for table in User.metadata.sorted_tables:
+        if table is user_table:
+            continue
+        for fk in table.foreign_keys:
+            if fk.column.table is user_table and fk.column.name == 'id':
+                refs.append((table, fk.parent))
+    return refs
+
+def _free_project_names(deleted_user_id, new_owner_id):
+    """
+        tProject is unique on (name, created_by, status) and every new user starts with a project of the same name, so
+        two users' projects collide once they have the same owner. Suffix the names that would.
+    """
+    max_len = Project.__table__.c.name.type.length or 200
+    taken = set((name, status) for name, status in
+                db.DBSession.query(Project.name, Project.status).filter(Project.created_by == new_owner_id))
+    for proj_i in db.DBSession.query(Project).filter(Project.created_by == deleted_user_id).all():
+        if (proj_i.name, proj_i.status) in taken:
+            suffix = " [former user %s, #%s]" % (deleted_user_id, proj_i.id)
+            proj_i.name = proj_i.name[:max_len - len(suffix)] + suffix
+        taken.add((proj_i.name, proj_i.status))
+    db.DBSession.flush()
+
+@required_perms("edit_user")
+def reassign_and_delete_user(deleted_user_id, new_owner_id, **kwargs):
+    """
+        Delete a user, handing everything they created or own to another user.
+        Rows that name the user as creator, updater or owner (projects, networks, scenarios, datasets, notes, rules and
+        the ownership rows) now name new_owner_id. Rows that only describe the user (their roles, their sessions) are
+        deleted. Where new_owner_id already owns the same thing, the deleted user's ownership row is dropped.
+        Nothing is committed: the caller commits, or rolls back to leave the user as it was.
+        args:
+            deleted_user_id (int): the user to delete
+            new_owner_id (int): the user who takes over their data
+        returns:
+            dict of '<table>.<column>' to the number of rows moved or deleted, for the columns where there were any
+        raises:
+            ResourceNotFoundError if either user does not exist
+            HydraError if both ids are the same
+    """
+    if deleted_user_id == new_owner_id:
+        raise HydraError("A user cannot hand their data to themselves (user_id=%s)" % deleted_user_id)
+
+    _get_user(deleted_user_id)
+    _get_user(new_owner_id)
+
+    prep = db.DBSession.get_bind().dialect.identifier_preparer
+    summary = {}
+
+    _free_project_names(deleted_user_id, new_owner_id)
+
+    for table, column in _references_to_user():
+        t, c = prep.quote(table.name), prep.quote(column.name)
+        params = {'old': deleted_user_id, 'new': new_owner_id}
+
+        if table.name in _USER_ONLY_TABLES or 'session' in table.name.lower():
+            n = db.DBSession.execute(text("DELETE FROM %s WHERE %s = :old" % (t, c)), params).rowcount
+
+        elif column.primary_key:
+            #An ownership row (user, thing). Moved to the new owner unless they already have one for the same thing.
+            #Row by row because the key is composite.
+            others = [pk for pk in table.primary_key.columns if pk is not column]
+            where = ' AND '.join('%s = :k%d' % (prep.quote(o.name), i) for i, o in enumerate(others))
+            n = 0
+            rows = db.DBSession.execute(text("SELECT %s FROM %s WHERE %s = :old"
+                                             % (', '.join(prep.quote(o.name) for o in others), t, c)), params).fetchall()
+            for row in rows:
+                keys = dict(('k%d' % i, v) for i, v in enumerate(row))
+                clash = db.DBSession.execute(text("SELECT 1 FROM %s WHERE %s = :new AND %s" % (t, c, where)),
+                                             dict(keys, new=new_owner_id)).first()
+                if clash:
+                    db.DBSession.execute(text("DELETE FROM %s WHERE %s = :old AND %s" % (t, c, where)),
+                                         dict(keys, old=deleted_user_id))
+                else:
+                    db.DBSession.execute(text("UPDATE %s SET %s = :new WHERE %s = :old AND %s" % (t, c, c, where)),
+                                         dict(keys, old=deleted_user_id, new=new_owner_id))
+                n += 1
+
+        else:
+            #Plain SQL rather than the ORM, so the updated_by / updated_at hooks do not record this as an edit
+            n = db.DBSession.execute(text("UPDATE %s SET %s = :new WHERE %s = :old" % (t, c, c)), params).rowcount
+
+        if n:
+            summary['%s.%s' % (table.name, column.name)] = n
+
+    db.DBSession.execute(User.__table__.delete().where(User.__table__.c.id == deleted_user_id))
+    db.DBSession.flush()
+    db.DBSession.expire_all()
+
+    log.info("Deleted user %s, data handed to user %s: %s", deleted_user_id, new_owner_id, summary)
+
+    return summary
 
 def _failed_login_count(username):
     """
