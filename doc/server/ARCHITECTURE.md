@@ -43,7 +43,8 @@ local and remote calls behave identically.
 
 ```
 client --POST /json {"get_project": {"project_id": 3}}--> legacy route
-  auth.current_user(request)        -> user_id (session cookie or Bearer)
+  auth.current_user(request)        -> user_id (session cookie or Bearer; a Bearer that is
+                                       not a session is checked with the OAuth provider)
   registry.get("get_project")       -> ExposedFunction or 404
   adapter.bind_arguments(...)       -> validates names against the signature,
                                        translates legacy_params, coerces types,
@@ -116,6 +117,14 @@ with the request transaction.
   (also on a self-service password change, the current session included)
 * the `beaker.session.id` cookie name is kept; `Authorization: Bearer <token>`
   is also accepted on `/api`
+* an OAuth bearer token (`server/bearer.py`): a request whose `Authorization: Bearer` value
+  is not a live session is authenticated by asking the OAuth provider whether the token is
+  active (RFC 7662 introspection), then matching its username to a Hydra user. The session is
+  always looked up first. Off unless `[oauth] introspection_url` is set. The legacy route
+  takes sessions from the cookie only, so a bearer value there is only ever a token. It
+  creates no session and does not open `/admin`. This is how accounts with
+  `password_login_disabled` (second factor required, flag set by HWI) authenticate: their
+  password login is refused. See `running.md`.
 * `get_remote_session` (HWI): presenting a live session id adopts it as the
   cookie. The trust model is the same as the cookie's: possession of the
   unguessable, expiring token is the proof. It cannot create or extend a session.

@@ -5,7 +5,8 @@ Compatibility route for existing clients (hydra-client-python, HWI).
 
 Reproduces the Spyne server's contract: the same envelope, the session in the
 ``beaker.session.id`` cookie (the ``user_id`` and ``appname`` cookies are
-ignored), 'Y'/'N' flags, JSON results, and errors as
+ignored; failing that, an ``Authorization: Bearer`` OAuth token, see
+``bearer.py``), 'Y'/'N' flags, JSON results, and errors as
 ``{"faultcode", "faultstring"}`` with a non-2xx status.
 
 ``login``, ``logout`` and ``get_remote_session`` are served here from
@@ -20,7 +21,7 @@ from starlette.responses import Response
 
 from ..api import adapter
 from ..api.errors import (AuthenticationFailed, BadRequest, UnknownFunction, to_fault)
-from . import auth, metrics
+from . import auth, bearer, metrics
 from .ratelimit import client_address
 from .transaction import request_transaction
 
@@ -100,17 +101,17 @@ def _handle_auth(name, args, session_id, settings, client=None):
     return response
 
 
-def _handle_api(entry, args, session_id, settings, name=None):
+def _handle_api(entry, args, session_id, settings, name=None, bearer_token=None):
     start = time.time()
     with request_transaction():  #the session lookup is inside: it may refresh last_seen
-        user_id = auth.current_user(session_id)[0] if entry.auth else None
+        user_id = auth.current_user(session_id, bearer_token)[0] if entry.auth else None
         result = adapter.call(entry, args, user_id=user_id, legacy=True,
                               strict=settings.strict_arguments, name=name)
     log.info("%s took %.3fs", entry.name, time.time() - start)
     return JSONResult(result)
 
 
-def _process(registry, settings, raw, session_id, client=None):
+def _process(registry, settings, raw, session_id, client=None, bearer_token=None):
     """Runs in a worker thread. Always returns a Response."""
     start = time.time()
     name = '(invalid)'
@@ -123,7 +124,7 @@ def _process(registry, settings, raw, session_id, client=None):
             if entry is None:
                 requested, name = name, '(unknown)'
                 raise UnknownFunction("Requested resource '{hydra.base}%s' not found" % requested)
-            response = _handle_api(entry, args, session_id, settings, name=name)
+            response = _handle_api(entry, args, session_id, settings, name=name, bearer_token=bearer_token)
     except Exception as exc:  #every failure becomes a fault response
         response = _fault_response(exc)
     metrics.record('legacy', name, response.status_code, time.time() - start)
@@ -149,9 +150,10 @@ def make_endpoint(registry, settings):
             body = await read_body(request, settings.max_body_bytes)
         except BadRequest as exc:
             return _fault_response(exc)
-        session_id = request.cookies.get(auth.COOKIE_NAME)
+        session_id = request.cookies.get(auth.COOKIE_NAME)  #the legacy route takes sessions from the cookie only
         client = client_address(request, settings.trusted_proxy_hops)
-        return await run_in_threadpool(_process, registry, settings, body, session_id, client)
+        return await run_in_threadpool(_process, registry, settings, body, session_id, client,
+                                       bearer.token_from_header(request.headers.get('authorization')))
     return endpoint
 
 
