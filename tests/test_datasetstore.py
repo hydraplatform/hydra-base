@@ -449,6 +449,44 @@ def test_writing_a_pointer_is_refused():
         Dataset(name="d", type="dataframe").value = ptr
 
 
+# --- Steve's re-review of #343 (2026-12-08), point 2 ---------------------------------------------
+
+def test_hdf_adapter_keeps_its_contracts_when_the_map_refuses(tmp_path, monkeypatch):
+    """ Point 2: open_hdf_url raises ValueError, file_exists_at_url returns False, as before the map. """
+    from hydra_base.lib.storage import HdfStorageAdapter
+    bfile, _ = write_map(tmp_path, {"results": {"auth": "default"}})
+    monkeypatch.setattr(S3SourceMap, "_instance", S3SourceMap(bfile, None, strict=True))
+    try:
+        assert issubclass(S3SourceError, ValueError)
+        a = HdfStorageAdapter()
+        with pytest.raises(ValueError, match="Unable to access url: s3://unlisted/x.h5: .*strict mode"):
+            a.open_hdf_url("s3://unlisted/x.h5")
+        assert a.file_exists_at_url("s3://unlisted/x.h5") is False
+        with pytest.raises(ValueError, match="strict mode"):
+            a.file_size("s3://unlisted/x.h5")
+    finally:
+        S3SourceMap.reset()
+
+
+def test_a_map_that_fails_to_load_is_not_read_again(tmp_path, monkeypatch):
+    """ Point 2: S3SourceMap.get() keeps the load error until reset(). """
+    bad = tmp_path / "s3-buckets.json"
+    bad.write_text("{not json")
+    monkeypatch.setenv("HYDRA_S3_BUCKETS_FILE", str(bad))
+    S3SourceMap.reset()
+    try:
+        with pytest.raises(S3SourceError, match="Unable to read the S3 buckets map") as first:
+            S3SourceMap.get()
+        bad.write_text(json.dumps({"buckets": {}}))  # fixed, but not read again
+        with pytest.raises(S3SourceError) as second:
+            S3SourceMap.get()
+        assert second.value is first.value
+        S3SourceMap.reset()
+        assert S3SourceMap.get().active
+    finally:
+        S3SourceMap.reset()
+
+
 # --- Through the API, on a database (local connection) -------------------------------------------
 
 @pytest.fixture()

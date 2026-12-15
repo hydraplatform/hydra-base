@@ -12,7 +12,7 @@ from functools import wraps
 from hydra_base import config
 from hydra_base.util import NullAdapter
 from hydra_base.lib.storage.readers import group_reader_map
-from hydra_base.lib.storage.s3sources import S3SourceMap
+from hydra_base.lib.storage.s3sources import S3SourceMap, S3SourceError
 
 log = logging.getLogger(__name__)
 
@@ -115,6 +115,9 @@ class HdfStorageAdapter():
             url, fsspec_args = self._url_args(url)
             with fsspec.open(url, **fsspec_args) as fp:
                 return h5py.File(fp.fs.open(url), mode='r')
+        except S3SourceError as e:
+            # The bucket can't be read through the S3 map: the message names it (never a key).
+            raise ValueError(f"Unable to access url: {url}: {e}") from e
         except (ClientError, FileNotFoundError, PermissionError) as e:
             raise ValueError(f"Unable to access url: {url}") from e
 
@@ -137,7 +140,7 @@ class HdfStorageAdapter():
             url, fsspec_args = self._url_args(self.url_to_filestore_path(url))
             with fsspec.open(url, **fsspec_args) as fp:
                 return fp.fs.exists(url)
-        except (ValueError, FileNotFoundError, PermissionError):
+        except (S3SourceError, ValueError, FileNotFoundError, PermissionError):
             return False
 
     @filestore_url("url")

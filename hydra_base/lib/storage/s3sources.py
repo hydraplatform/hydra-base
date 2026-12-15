@@ -57,8 +57,11 @@ def _truthy(value):
     return str(value).strip().lower() in _TRUE if value is not None else False
 
 
-class S3SourceError(Exception):
-    """ A bucket that can't be reached through the map (unknown, no key, bad file). """
+class S3SourceError(ValueError):
+    """
+      A bucket that can't be reached through the map (unknown, no key, bad file). A ValueError, so
+      callers that treat an inaccessible url as a ValueError (HdfStorageAdapter) keep doing so.
+    """
 
 
 def _first_existing(paths):
@@ -74,6 +77,7 @@ class S3SourceMap():
       Keys never leave this object except as s3fs options.
     """
     _instance = None
+    _error = None
     _lock = threading.Lock()
 
     def __init__(self, buckets_file=None, credentials_file=None, strict=None):
@@ -100,17 +104,27 @@ class S3SourceMap():
 
     @classmethod
     def get(cls):
-        """ The process-wide map (loaded on first use). """
+        """
+          The process-wide map (loaded on first use). A map that fails to load is not read again:
+          the same error is raised on every call, as a loaded map is kept until reset().
+        """
         with cls._lock:
+            if cls._error is not None:
+                raise cls._error
             if cls._instance is None:
-                cls._instance = cls()
+                try:
+                    cls._instance = cls()
+                except S3SourceError as err:
+                    cls._error = err
+                    raise
             return cls._instance
 
     @classmethod
     def reset(cls):
-        """ Forget the loaded map (tests, or after the files changed). """
+        """ Forget the loaded map, or its load error (tests, or after the files changed). """
         with cls._lock:
             cls._instance = None
+            cls._error = None
 
     def _load(self):
         try:
