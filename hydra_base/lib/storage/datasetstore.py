@@ -22,8 +22,9 @@ An unknown format is an error, never a guess.
 Only that shape is resolved (sha256 is what tells it apart from model results, which also carry
 {"data": {"url", "group"}} but are read through HdfStorageAdapter). The bucket's endpoint and key
 come from the deployment's S3 map (s3sources.S3SourceMap), and only buckets whose entry has
-role "datasets" are read: a pointer to any other bucket is an error. Without a map, pointers are
-returned as they are (previous behaviour).
+role "datasets" are read: a pointer to any other bucket is an error. So is a pointer read where
+the deployment has no map: the error names the url and the missing map (a pointer is never
+returned as if it were the value).
 
 Values are resolved where they are read from the database (the Dataset.value descriptor, and the
 column queries that return values, through resolve_store_values), never in JSONObject: data a
@@ -31,9 +32,14 @@ client sends is not resolved.
 
 Files are cached on local disk by sha256 (content never changes for a given hash), in
 hydra.ini [storage_s3] cache_dir (default: <tmp>/hydra-datasets-cache), at most cache_max_mb
-(default 2048; least recently used first out). Decoded texts are also kept in memory
-(memory_cache_items, default 128). A bulk read fetches up to fetch_workers files at once
-(default 8).
+(default 2048; least recently used first out; a file being fetched or read is never removed).
+Decoded texts are also kept in memory: at most memory_cache_items of them (default 128) and
+memory_cache_mb in all (default 256, counted in characters; a text over a quarter of it is not
+kept). A bulk read fetches up to fetch_workers files at once (default 8); concurrent reads of the
+same object download it once.
+
+Every failure to read a pointer (map, network, credentials, missing object, hash, HDF5) is a
+DatasetStoreError naming the dataset and its url.
 """
 import hashlib
 import json
@@ -101,18 +107,26 @@ class DatasetStore():
     _instance = None
     _lock = threading.Lock()
 
-    def __init__(self, cache_dir=None, cache_max_mb=None, memory_items=None, sources=None, fetch_workers=None):
+    def __init__(self, cache_dir=None, cache_max_mb=None, memory_items=None, sources=None, fetch_workers=None,
+                 memory_mb=None):
         self.cache_dir = cache_dir or config.get("storage_s3", "cache_dir") \
             or os.path.join(tempfile.gettempdir(), "hydra-datasets-cache")
         self.cache_max_bytes = int(cache_max_mb or config.get("storage_s3", "cache_max_mb") or 2048) * 1024 * 1024
         self.memory_items = int(memory_items or config.get("storage_s3", "memory_cache_items") or 128)
+        # Texts in memory: at most memory_max_chars in all, and none over a quarter of it.
+        self.memory_max_chars = int(memory_mb or config.get("storage_s3", "memory_cache_mb") or 256) * 1024 * 1024
         self.fetch_workers = max(1, int(fetch_workers or config.get("storage_s3", "fetch_workers") or 8))
         self._sources = sources
         self._texts = OrderedDict()
+        self._texts_chars = 0
         self._texts_lock = threading.Lock()
         # PyTables (the frame path) isn't thread safe; h5py has its own global lock anyway.
         self._read_lock = threading.Lock()
-        self._warned_no_map = False
+        # Cached files in use (path -> holders), which _trim never removes, and one fetch lock per
+        # sha256 (sha256 -> [lock, holders]), so concurrent reads of one object download it once.
+        self._files_lock = threading.Lock()
+        self._in_use = {}
+        self._fetching = {}
 
     @classmethod
     def get(cls):
@@ -131,47 +145,86 @@ class DatasetStore():
         return self._sources or S3SourceMap.get()
 
     def resolve(self, value, dataset_id=None):
-        """ The value itself, unless it is a store pointer: then the stored value's text. """
+        """
+          The value itself, unless it is a store pointer: then the stored value's text. Any failure
+          to read it is a DatasetStoreError naming the dataset and its url.
+        """
         ptr = _pointer(value)
         if ptr is None:
             return value
         url, group, sha256, fmt = ptr
         who = f"Dataset {dataset_id} ({url})" if dataset_id is not None else url
-        if fmt not in _FORMATS:
-            raise DatasetStoreError(f"{who}: unknown datasets store format {fmt!r}")
-        if not self.sources.active:
-            if getattr(self.sources, "strict", False):
-                raise DatasetStoreError(f"{who}: strict mode is on but this deployment has no S3 map")
-            if not self._warned_no_map:
-                log.warning("Dataset values in a datasets store (%s) can't be read: this deployment has no S3 map.", url)
-                self._warned_no_map = True
-            return value
-
         bucket = url[len("s3://"):].split("/", 1)[0]
-        self._check_role(bucket, who)
-
-        mkey = (sha256, group, fmt)
-        with self._texts_lock:
-            if mkey in self._texts:
-                self._texts.move_to_end(mkey)
-                return self._texts[mkey]
-
         try:
-            path = self._local_file(url, sha256)
-            with self._read_lock:
-                text = self._read(path, group, fmt)
-        except DatasetStoreError as err:
-            raise DatasetStoreError(f"{who}: {err}") from err
-        except (S3SourceError, OSError, KeyError, ValueError) as err:
-            # Never the key: S3SourceError and s3fs errors name the bucket and object only.
+            return self._resolve(url, bucket, group, sha256, fmt, who)
+        except DatasetStoreError:
+            raise
+        except S3SourceError as err:
+            # Never the key: S3SourceError names the bucket and the map's files only.
+            raise DatasetStoreError(f"{who}: unable to read the value from bucket "
+                                    f"'{bucket}' ({type(err).__name__}: {err})") from err
+        except Exception as err:
+            # s3fs, botocore (NoCredentialsError...), h5py and PyTables (HDF5ExtError...) errors:
+            # they name the bucket and object, never the key.
             raise DatasetStoreError(f"{who}: unable to read the value from bucket "
                                     f"'{bucket}' ({type(err).__name__}: {err})") from err
 
+    def _resolve(self, url, bucket, group, sha256, fmt, who):
+        if fmt not in _FORMATS:
+            raise DatasetStoreError(f"{who}: unknown datasets store format {fmt!r}")
+        sources = self.sources
+        if not sources.active:
+            mode = " (strict mode)" if getattr(sources, "strict", False) else ""
+            raise DatasetStoreError(f"{who}: the value is in a datasets store, but this deployment has no "
+                                    f"S3 map{mode} to read bucket '{bucket}' with")
+        self._check_role(sources, bucket, who)
+
+        mkey = (sha256, group, fmt)
         with self._texts_lock:
-            self._texts[mkey] = text
-            while len(self._texts) > self.memory_items:
-                self._texts.popitem(last=False)
+            text = self._texts.get(mkey)
+            if text is not None:
+                self._texts.move_to_end(mkey)
+        if text is not None:
+            self._touch(self._cache_path(sha256))  # the file is recently used too
+            return text
+
+        path = self._cache_path(sha256)
+        self._hold(path)
+        try:
+            text = self._fetch_and_read(url, sha256, group, fmt)
+        except DatasetStoreError as err:
+            raise DatasetStoreError(f"{who}: {err}") from err
+        finally:
+            self._release(path)
+
+        self._remember(mkey, text)
         return text
+
+    def _fetch_and_read(self, url, sha256, group, fmt):
+        path = self._local_file(url, sha256)
+        try:
+            with self._read_lock:
+                return self._read(path, group, fmt)
+        except FileNotFoundError:
+            # Removed between the fetch and the read by another process sharing the cache (this
+            # process never removes a file in use): fetch it once more.
+            path = self._local_file(url, sha256)
+            with self._read_lock:
+                return self._read(path, group, fmt)
+
+    def _remember(self, mkey, text):
+        """ Keeps a text in memory, within memory_items and memory_max_chars (least recently used out). """
+        size = len(text)
+        if size > self.memory_max_chars // 4:
+            return
+        with self._texts_lock:
+            if mkey in self._texts:
+                return
+            self._texts[mkey] = text
+            self._texts_chars += size
+            while self._texts and (len(self._texts) > self.memory_items or self._texts_chars > self.memory_max_chars):
+                _, old = self._texts.popitem(last=False)
+                self._texts_chars -= len(old)
 
     def resolve_many(self, items):
         """
@@ -216,10 +269,11 @@ class DatasetStore():
                 from errors[0]
         return values
 
-    def _check_role(self, bucket, who):
+    @staticmethod
+    def _check_role(sources, bucket, who):
         """ The store reads only buckets the map marks as role "datasets". """
         try:
-            role = self.sources.entry(bucket).get("role")
+            role = sources.entry(bucket).get("role")
         except S3SourceError as err:
             raise DatasetStoreError(f"{who}: unable to read the value from bucket '{bucket}' "
                                     f"({type(err).__name__}: {err})") from err
@@ -227,13 +281,57 @@ class DatasetStore():
             raise DatasetStoreError(f"{who}: bucket '{bucket}' has role {role!r} in the S3 map, "
                                     f"not {DATASETS_ROLE!r}: the datasets store doesn't read it")
 
+    def _cache_path(self, sha256):
+        return os.path.join(self.cache_dir, f"{sha256}.h5")
+
+    @staticmethod
+    def _touch(path):
+        """ Marks a cached file as recently used, for _trim. """
+        try:
+            os.utime(path)
+        except OSError:
+            pass
+
+    def _hold(self, path):
+        with self._files_lock:
+            self._in_use[path] = self._in_use.get(path, 0) + 1
+
+    def _release(self, path):
+        with self._files_lock:
+            n = self._in_use.get(path, 0) - 1
+            if n > 0:
+                self._in_use[path] = n
+            else:
+                self._in_use.pop(path, None)
+
+    def _fetch_lock(self, sha256, take):
+        """ The per-sha256 fetch lock: take=True to get (and count) it, False to give it back. """
+        with self._files_lock:
+            if take:
+                entry = self._fetching.setdefault(sha256, [threading.Lock(), 0])
+                entry[1] += 1
+                return entry[0]
+            entry = self._fetching[sha256]
+            entry[1] -= 1
+            if entry[1] == 0:
+                del self._fetching[sha256]
+
     def _local_file(self, url, sha256):
         """ The cached file for sha256, fetched and checked when it isn't there yet. """
-        path = os.path.join(self.cache_dir, f"{sha256}.h5")
-        if os.path.exists(path):
-            os.utime(path)  # most recently used
-            return path
+        path = self._cache_path(sha256)
+        lock = self._fetch_lock(sha256, True)
+        try:
+            with lock:
+                if os.path.exists(path):
+                    self._touch(path)  # most recently used
+                    return path
+                self._fetch(url, sha256, path)
+        finally:
+            self._fetch_lock(sha256, False)
+        self._trim(keep=path)
+        return path
 
+    def _fetch(self, url, sha256, path):
         import fsspec
         real_url, options = self.sources.storage_options(url, required=True)
         os.makedirs(self.cache_dir, exist_ok=True)
@@ -251,8 +349,6 @@ class DatasetStore():
             if os.path.exists(tmp):
                 os.remove(tmp)
         log.info("Datasets store: fetched %s (%s bytes)", url, os.path.getsize(path))
-        self._trim(keep=path)
-        return path
 
     @staticmethod
     def _read(path, group, fmt=None):
@@ -271,17 +367,32 @@ class DatasetStore():
         return pd.read_hdf(path, key=group).to_json()
 
     def _trim(self, keep=None):
-        """ Removes the least recently used files while the cache is over its size (never <keep>, in use). """
+        """
+          Removes the least recently used files while the cache is over its size; never <keep>
+          nor a file another thread of this process is fetching or reading.
+        """
         try:
             files = [os.path.join(self.cache_dir, f) for f in os.listdir(self.cache_dir) if f.endswith(".h5")]
-            stats = sorted(((os.stat(f), f) for f in files), key=lambda s: s[0].st_mtime)
+            stats = []
+            for f in files:
+                try:
+                    stats.append((os.stat(f), f))
+                except FileNotFoundError:
+                    pass  # removed meanwhile
+            stats.sort(key=lambda s: s[0].st_mtime)
             total = sum(st.st_size for st, _ in stats)
             for st, f in stats:
                 if total <= self.cache_max_bytes:
                     break
                 if f == keep:
                     continue
-                os.remove(f)
+                with self._files_lock:
+                    if f in self._in_use:
+                        continue
+                    try:
+                        os.remove(f)
+                    except FileNotFoundError:
+                        pass
                 total -= st.st_size
         except OSError as err:
             log.warning("Datasets store: unable to trim the cache in %s: %s", self.cache_dir, err)

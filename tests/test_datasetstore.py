@@ -189,10 +189,12 @@ def test_missing_object_is_an_error(tmp_path):
         store.resolve(pointer("s3://store/datasets/404.h5"))
 
 
-def test_without_a_map_pointers_stay_as_they_are(tmp_path):
+def test_without_a_map_a_pointer_is_an_error(tmp_path):
+    """ Steve's review of #343, point 6: never the pointer as if it were the value. """
     store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=NoMap())
-    ptr = pointer("s3://store/datasets/1.h5")
-    assert store.resolve(ptr) == ptr
+    with pytest.raises(DatasetStoreError, match=r"Dataset 5 \(s3://store/datasets/1.h5\): .*no S3 map"):
+        store.resolve(pointer("s3://store/datasets/1.h5"), dataset_id=5)
+    assert store.resolve("12.5") == "12.5"  # other values don't need a map
 
 
 def test_cache_keeps_to_its_size(tmp_path):
@@ -449,7 +451,7 @@ def test_writing_a_pointer_is_refused():
         Dataset(name="d", type="dataframe").value = ptr
 
 
-# --- Steve's re-review of #343 (2026-12-08), point 2 ---------------------------------------------
+# --- Steve's re-review of #343 (2026-12-08), points 2 to 5 -----------------------------------------
 
 def test_hdf_adapter_keeps_its_contracts_when_the_map_refuses(tmp_path, monkeypatch):
     """ Point 2: open_hdf_url raises ValueError, file_exists_at_url returns False, as before the map. """
@@ -487,6 +489,139 @@ def test_a_map_that_fails_to_load_is_not_read_again(tmp_path, monkeypatch):
         S3SourceMap.reset()
 
 
+def test_texts_in_memory_keep_to_a_size(tmp_path):
+    """ Point 3: a character budget, and no text over a quarter of it. """
+    big = json.dumps({"v": "x" * 400})
+    small = [json.dumps({"n": i}) for i in range(3)]
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    store.memory_max_chars = 1000
+    ptrs = []
+    for i, text in enumerate([big] + small):
+        _, sha256 = write_text_file(str(tmp_path), name=f"datasets-v2/{i}.h5", group=f"dataset_{i}", text=text)
+        ptrs.append(pointer(f"s3://store/datasets-v2/{i}.h5", group=f"dataset_{i}", sha256=sha256, fmt=TEXT_FORMAT))
+    for ptr, text in zip(ptrs, [big] + small):
+        assert store.resolve(ptr) == text
+    kept = list(store._texts.values())
+    assert big not in kept and kept == small
+    assert store._texts_chars == sum(len(t) for t in small) <= store.memory_max_chars
+    # Over the budget, the least recently used go first.
+    store = DatasetStore(cache_dir=str(tmp_path / "cache2"), sources=LocalSources(str(tmp_path)))
+    store.memory_max_chars = 4 * len(small[0])
+    for i in range(6):
+        store._remember((str(i), "g", TEXT_FORMAT), small[0])
+    assert [k[0] for k in store._texts] == ["2", "3", "4", "5"]
+    assert store._texts_chars == 4 * len(small[0])
+
+
+def test_a_memory_hit_marks_the_file_as_recently_used(tmp_path):
+    """ Point 3: otherwise _trim would remove the datasets read most often. """
+    (ptr,) = text_pointers(tmp_path, 1)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    store.resolve(ptr)
+    (path,) = [os.path.join(tmp_path / "cache", f) for f in os.listdir(tmp_path / "cache")]
+    os.utime(path, (1, 1))
+    store.resolve(ptr)  # from memory
+    assert os.stat(path).st_mtime > 1
+
+
+class BrokenSources(LocalSources):
+    @property
+    def active(self):
+        raise S3SourceError("Unable to read the S3 buckets map /x/s3-buckets.json: bad")
+
+
+def test_a_map_that_cant_be_read_is_a_store_error(tmp_path):
+    """ Point 4: S3SourceError from the map itself. """
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=BrokenSources(str(tmp_path)))
+    with pytest.raises(DatasetStoreError, match=r"Dataset 3 .*S3SourceError: Unable to read the S3 buckets map"):
+        store.resolve(pointer("s3://store/datasets/1.h5"), dataset_id=3)
+
+
+class NoCredentialsError(Exception):
+    """ Stands in for botocore's (not an OSError). """
+
+
+@pytest.mark.parametrize("fail_in", ["_fetch", "_read"])
+def test_library_errors_are_store_errors_and_bulk_reads_go_on(tmp_path, monkeypatch, fail_in):
+    """ Point 4: botocore (fetch) or PyTables/h5py (read) errors don't abort resolve_many. """
+    p1, p2 = text_pointers(tmp_path, 2)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)), fetch_workers=2)
+    real = getattr(store, fail_in)
+
+    def failing(*args):
+        if "datasets-v2/1.h5" in str(args) or "dataset_1" in args:
+            raise NoCredentialsError("Unable to locate credentials")
+        return real(*args)
+    monkeypatch.setattr(store, fail_in, failing)
+    with pytest.raises(DatasetStoreError) as err:
+        store.resolve_many([(1, p1), (2, p2)])
+    assert "1 of 2" in str(err.value) and "Dataset 1" in str(err.value) and "NoCredentialsError" in str(err.value)
+    assert store.resolve(p2, dataset_id=2) == '{"n": 2}'
+
+
+def test_trim_never_removes_a_file_in_use(tmp_path):
+    """ Point 5: a file another thread has fetched and is about to read stays. """
+    p1, p2 = text_pointers(tmp_path, 2)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    store.cache_max_bytes = 1
+    sha1 = json.loads(p1)["data"]["sha256"]
+    path1 = store._local_file("s3://store/datasets-v2/1.h5", sha1)
+    store._hold(path1)  # as resolve does, from before the fetch to after the read
+    try:
+        store.resolve(p2)  # fetches 2 and trims: 1 is over the size but in use
+        assert os.path.exists(path1)
+    finally:
+        store._release(path1)
+    store.resolve(json.dumps({"other": 1}))
+    store._trim()
+    assert not os.path.exists(path1)
+
+
+class SlowFetchStore(DatasetStore):
+    """ Counts real downloads; each takes a while, so concurrent reads overlap. """
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.downloads = 0
+
+    def _fetch(self, url, sha256, path):
+        self.downloads += 1
+        import time
+        time.sleep(0.2)
+        return super()._fetch(url, sha256, path)
+
+
+def test_concurrent_reads_of_one_object_download_it_once(tmp_path):
+    """ Point 5: concurrent calls (not only one resolve_many) share one download. """
+    (ptr,) = text_pointers(tmp_path, 1)
+    store = SlowFetchStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    results = []
+    threads = [threading.Thread(target=lambda: results.append(store.resolve(ptr))) for _ in range(4)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(10)
+    assert results == ['{"n": 1}'] * 4
+    assert store.downloads == 1
+    assert store._in_use == {} and store._fetching == {}
+
+
+def test_a_file_removed_by_another_process_is_fetched_again(tmp_path, monkeypatch):
+    """ Point 5: another process sharing the cache may trim between the fetch and the read. """
+    (ptr,) = text_pointers(tmp_path, 1)
+    store = SlowFetchStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    real = DatasetStore._read
+    calls = []
+
+    def read(path, group, fmt=None):
+        if not calls:
+            os.remove(path)
+        calls.append(path)
+        return real(path, group, fmt)
+    monkeypatch.setattr(store, "_read", read)
+    assert store.resolve(ptr) == '{"n": 1}'
+    assert store.downloads == 2
+
+
 # --- Through the API, on a database (local connection) -------------------------------------------
 
 @pytest.fixture()
@@ -505,6 +640,8 @@ def stored(client, network_with_data, tmp_path, monkeypatch):
     rs = scenario.resourcescenarios[0]
     dataset_id = rs.dataset.id
     ptr = pointer("s3://store/datasets-v2/1.h5", sha256=sha256, fmt=TEXT_FORMAT)
+    original = hydra_base.db.DBSession.execute(sql("SELECT value FROM tDataset WHERE id = :id"),
+                                               {"id": dataset_id}).scalar()
     hydra_base.db.DBSession.execute(sql("UPDATE tDataset SET value = :v WHERE id = :id"),
                                     {"v": ptr, "id": dataset_id})
     hydra_base.db.DBSession.flush()
@@ -514,7 +651,14 @@ def stored(client, network_with_data, tmp_path, monkeypatch):
         pass
     s = Stored()
     s.network, s.scenario, s.rs, s.dataset_id, s.pointer = network_with_data, scenario, rs, dataset_id, ptr
-    return s
+    yield s
+    # The database is shared by the module's tests, and the next network reuses this dataset
+    # (same value, same hash): put the value back before the real store (no map) can meet it.
+    hydra_base.db.DBSession.rollback()
+    hydra_base.db.DBSession.execute(sql("UPDATE tDataset SET value = :v WHERE id = :id"),
+                                    {"v": original, "id": dataset_id})
+    hydra_base.db.DBSession.flush()
+    hydra_base.db.DBSession.expire_all()
 
 
 @pytest.mark.local_only
