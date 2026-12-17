@@ -482,7 +482,8 @@ def test_a_map_that_fails_to_load_is_not_read_again(tmp_path, monkeypatch):
         bad.write_text(json.dumps({"buckets": {}}))  # fixed, but not read again
         with pytest.raises(S3SourceError) as second:
             S3SourceMap.get()
-        assert second.value is first.value
+        assert str(second.value) == str(first.value)
+        assert second.value is not first.value  # a new error each time: the stored one's traceback doesn't grow
         S3SourceMap.reset()
         assert S3SourceMap.get().active
     finally:
@@ -716,3 +717,117 @@ class TestStoredValuesThroughTheAPI:
             client.bulk_insert_data([d])
         import hydra_base
         hydra_base.db.DBSession.rollback()
+
+
+# Review of 6233ee11 ------------------------------------------------------------------------------
+
+def _traceback_length(err):
+    n, tb = 0, err.__traceback__
+    while tb is not None:
+        n, tb = n + 1, tb.tb_next
+    return n
+
+
+def test_a_stored_load_error_does_not_grow_its_traceback(tmp_path, monkeypatch):
+    bad = tmp_path / "s3-buckets.json"
+    bad.write_text("{not json")
+    monkeypatch.setenv("HYDRA_S3_BUCKETS_FILE", str(bad))
+    S3SourceMap.reset()
+    try:
+        with pytest.raises(S3SourceError) as first:
+            S3SourceMap.get()
+        stored = S3SourceMap._error
+        length = _traceback_length(stored)
+        for _ in range(5):
+            with pytest.raises(S3SourceError):
+                S3SourceMap.get()
+        assert _traceback_length(stored) == length
+        assert str(first.value) == str(stored)
+    finally:
+        S3SourceMap.reset()
+
+
+@pytest.mark.parametrize("buckets", ["[]", '{"buckets": []}', '{"buckets": {"b": 1}}', '{"buckets": "x"}'])
+def test_a_buckets_file_of_the_wrong_shape_is_an_error(tmp_path, buckets):
+    f = tmp_path / "s3-buckets.json"
+    f.write_text(buckets)
+    with pytest.raises(S3SourceError, match="buckets map"):
+        S3SourceMap(str(f), None)
+
+
+@pytest.mark.parametrize("credentials", ["[]", '"x"', '{"c1": 1}'])
+def test_a_credentials_file_of_the_wrong_shape_is_an_error(tmp_path, credentials):
+    b, c = tmp_path / "s3-buckets.json", tmp_path / "s3-credentials.json"
+    b.write_text(json.dumps({"buckets": {"b": {"credentials_id": "c1"}}}))
+    c.write_text(credentials)
+    with pytest.raises(S3SourceError, match="credentials file"):
+        S3SourceMap(str(b), str(c))
+
+
+def test_resolve_many_names_every_dataset_that_shares_a_failed_pointer(tmp_path):
+    missing = pointer("s3://store/datasets-v2/71.h5", sha256="b" * 64, fmt=TEXT_FORMAT)
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    with pytest.raises(DatasetStoreError) as err:
+        store.resolve_many([(71, missing), (72, missing), (73, missing)])
+    assert "Datasets 71, 72, 73" in str(err.value)
+    with pytest.raises(DatasetStoreError, match=r"Dataset 5 \("):
+        store.resolve_many([(5, missing)])
+    # One dataset used by several resource scenarios is named once.
+    with pytest.raises(DatasetStoreError, match=r"Dataset 5 \("):
+        store.resolve_many([(5, missing), (5, missing), (5, missing)])
+
+
+def test_a_value_that_is_not_a_pointer_needs_no_store(monkeypatch):
+    from hydra_base.lib.storage.datasetstore import resolve_store_value
+
+    def no_store():
+        raise AssertionError("the store is not needed to read a value that is not a pointer")
+    monkeypatch.setattr(DatasetStore, "get", staticmethod(no_store))
+    for value in ("12.5", "[1, 2]", None, 3, b"bytes"):
+        assert resolve_store_value(value, dataset_id=1) == value
+
+
+@pytest.mark.skipif(not hasattr(os, "getuid"), reason="POSIX ownership and modes")
+class TestCacheDirectory:
+
+    def test_default_is_per_user_and_private(self, tmp_path, monkeypatch):
+        monkeypatch.setattr("tempfile.tempdir", str(tmp_path))
+        store = DatasetStore(sources=LocalSources(str(tmp_path)))
+        assert store.cache_dir == str(tmp_path / f"hydra-datasets-cache-{os.getuid()}")
+        _, _, sha256 = write_store_file(str(tmp_path))
+        store.resolve(pointer("s3://store/datasets/1.h5", sha256=sha256))
+        assert (os.stat(store.cache_dir).st_mode & 0o777) == 0o700
+
+    @pytest.mark.parametrize("mode", [0o777, 0o770, 0o720, 0o702])
+    def test_a_directory_others_can_write_to_is_refused(self, tmp_path, mode):
+        cache = tmp_path / "cache"
+        cache.mkdir()
+        os.chmod(cache, mode)
+        _, _, sha256 = write_store_file(str(tmp_path))
+        # A file planted under the name of a hash is not used.
+        (cache / f"{sha256}.h5").write_bytes(b"planted")
+        store = DatasetStore(cache_dir=str(cache), sources=LocalSources(str(tmp_path)))
+        with pytest.raises(DatasetStoreError, match="must be owned by"):
+            store.resolve(pointer("s3://store/datasets/1.h5", sha256=sha256), dataset_id=1)
+
+    def test_a_directory_of_another_user_is_refused(self, tmp_path, monkeypatch):
+        cache = tmp_path / "cache"
+        cache.mkdir(mode=0o700)
+        _, _, sha256 = write_store_file(str(tmp_path))
+        monkeypatch.setattr(os, "getuid", lambda: os.stat(cache).st_uid + 1)
+        store = DatasetStore(cache_dir=str(cache), sources=LocalSources(str(tmp_path)))
+        with pytest.raises(DatasetStoreError, match="must be owned by"):
+            store.resolve(pointer("s3://store/datasets/1.h5", sha256=sha256))
+
+
+def test_trim_removes_stale_partial_downloads_only(tmp_path):
+    import time
+    store = DatasetStore(cache_dir=str(tmp_path / "cache"), sources=LocalSources(str(tmp_path)))
+    os.makedirs(store.cache_dir)
+    stale, fresh = tmp_path / "cache" / "tmpold.part", tmp_path / "cache" / "tmpnew.part"
+    stale.write_bytes(b"x")
+    fresh.write_bytes(b"x")
+    old = time.time() - 2 * 3600
+    os.utime(stale, (old, old))
+    store._trim()
+    assert not stale.exists() and fresh.exists()

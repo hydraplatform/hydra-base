@@ -110,7 +110,8 @@ class S3SourceMap():
         """
         with cls._lock:
             if cls._error is not None:
-                raise cls._error
+                # A new error each time: re-raising the stored one would grow its traceback on every call.
+                raise S3SourceError(str(cls._error)) from cls._error.__cause__
             if cls._instance is None:
                 try:
                     cls._instance = cls()
@@ -130,15 +131,21 @@ class S3SourceMap():
         try:
             with open(self.buckets_file) as fp:
                 doc = json.load(fp)
-            self.buckets = doc.get("buckets", {}) if isinstance(doc, dict) else {}
         except (OSError, ValueError) as err:
             raise S3SourceError(f"Unable to read the S3 buckets map {self.buckets_file}: {err}") from err
+        self.buckets = doc.get("buckets", {}) if isinstance(doc, dict) else None
+        if not isinstance(self.buckets, dict) or not all(isinstance(e, dict) for e in self.buckets.values()):
+            raise S3SourceError(f"The S3 buckets map {self.buckets_file} must be a JSON object whose "
+                                f"\"buckets\" is an object of bucket entries (objects)")
         if self.credentials_file:
             try:
                 with open(self.credentials_file) as fp:
                     self._keys = json.load(fp)
             except (OSError, ValueError) as err:
                 raise S3SourceError(f"Unable to read the S3 credentials file {self.credentials_file}") from err
+            if not isinstance(self._keys, dict) or not all(isinstance(k, dict) for k in self._keys.values()):
+                raise S3SourceError(f"The S3 credentials file {self.credentials_file} must be a JSON object "
+                                    f"of credentials (objects)")
         log.info("S3 sources: %s bucket(s) from %s%s", len(self.buckets), self.buckets_file,
                  " (strict)" if self.strict else "")
 

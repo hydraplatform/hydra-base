@@ -31,7 +31,8 @@ column queries that return values, through resolve_store_values), never in JSONO
 client sends is not resolved.
 
 Files are cached on local disk by sha256 (content never changes for a given hash), in
-hydra.ini [storage_s3] cache_dir (default: <tmp>/hydra-datasets-cache), at most cache_max_mb
+hydra.ini [storage_s3] cache_dir (default: <tmp>/hydra-datasets-cache-<uid>; it must be owned by the
+process's user and not writable by group or others, as files in it are not hashed again), at most cache_max_mb
 (default 2048; least recently used first out; a file being fetched or read is never removed).
 Decoded texts are also kept in memory: at most memory_cache_items of them (default 128) and
 memory_cache_mb in all (default 256, counted in characters; a text over a quarter of it is not
@@ -48,6 +49,7 @@ import os
 import re
 import tempfile
 import threading
+import time
 from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 
@@ -66,6 +68,8 @@ _MAX_POINTER_LENGTH = 2048
 DATASETS_ROLE = "datasets"
 # Failed datasets named in a bulk read's error message.
 _MAX_ERRORS_SHOWN = 10
+# A partial download (*.part) not written to for this long was left by a killed process.
+_STALE_PART_SECONDS = 3600
 
 
 class DatasetStoreError(HydraError):
@@ -102,6 +106,12 @@ def is_store_pointer(value):
     return _pointer(value) is not None
 
 
+def _user_tag():
+    """ Names the default cache directory per user, so users of one host don't share (or pre-create) it. """
+    getuid = getattr(os, "getuid", None)
+    return str(getuid()) if getuid is not None else "user"
+
+
 class DatasetStore():
     """ Reads store pointers back into values; one per process (get()). """
     _instance = None
@@ -110,7 +120,8 @@ class DatasetStore():
     def __init__(self, cache_dir=None, cache_max_mb=None, memory_items=None, sources=None, fetch_workers=None,
                  memory_mb=None):
         self.cache_dir = cache_dir or config.get("storage_s3", "cache_dir") \
-            or os.path.join(tempfile.gettempdir(), "hydra-datasets-cache")
+            or os.path.join(tempfile.gettempdir(), f"hydra-datasets-cache-{_user_tag()}")
+        self._cache_dir_checked = False
         self.cache_max_bytes = int(cache_max_mb or config.get("storage_s3", "cache_max_mb") or 2048) * 1024 * 1024
         self.memory_items = int(memory_items or config.get("storage_s3", "memory_cache_items") or 128)
         # Texts in memory: at most memory_max_chars in all, and none over a quarter of it.
@@ -153,7 +164,13 @@ class DatasetStore():
         if ptr is None:
             return value
         url, group, sha256, fmt = ptr
-        who = f"Dataset {dataset_id} ({url})" if dataset_id is not None else url
+        if isinstance(dataset_id, (list, tuple)):
+            # Several datasets carry this pointer (resolve_many reads it once): name them all.
+            ids = list(dict.fromkeys(str(i) for i in dataset_id if i is not None))
+            label = f"Datasets {', '.join(ids)}" if len(ids) > 1 else (f"Dataset {ids[0]}" if ids else None)
+        else:
+            label = f"Dataset {dataset_id}" if dataset_id is not None else None
+        who = f"{label} ({url})" if label else url
         bucket = url[len("s3://"):].split("/", 1)[0]
         try:
             return self._resolve(url, bucket, group, sha256, fmt, who)
@@ -244,7 +261,7 @@ class DatasetStore():
         def one(value):
             idx = todo[value]
             try:
-                return value, self.resolve(value, dataset_id=items[idx[0]][0]), None
+                return value, self.resolve(value, dataset_id=[items[i][0] for i in idx]), None
             except DatasetStoreError as err:
                 return value, None, err
 
@@ -280,6 +297,24 @@ class DatasetStore():
         if role != DATASETS_ROLE:
             raise DatasetStoreError(f"{who}: bucket '{bucket}' has role {role!r} in the S3 map, "
                                     f"not {DATASETS_ROLE!r}: the datasets store doesn't read it")
+
+    def _check_cache_dir(self):
+        """
+          Creates the cache directory (mode 0700) and checks, once, that the process's user owns it and
+          that no one else can write to it: files in it are used without being hashed again, so a
+          directory another user could write to could feed this process arbitrary content.
+        """
+        if self._cache_dir_checked:
+            return
+        os.makedirs(self.cache_dir, mode=0o700, exist_ok=True)
+        getuid = getattr(os, "getuid", None)
+        if getuid is not None:
+            st = os.stat(self.cache_dir)
+            if st.st_uid != getuid() or st.st_mode & 0o022:
+                raise DatasetStoreError(f"The datasets cache directory {self.cache_dir} must be owned by the "
+                                        f"user running this process and not writable by group or others "
+                                        f"(set [storage_s3] cache_dir to another directory)")
+        self._cache_dir_checked = True
 
     def _cache_path(self, sha256):
         return os.path.join(self.cache_dir, f"{sha256}.h5")
@@ -318,6 +353,7 @@ class DatasetStore():
 
     def _local_file(self, url, sha256):
         """ The cached file for sha256, fetched and checked when it isn't there yet. """
+        self._check_cache_dir()
         path = self._cache_path(sha256)
         lock = self._fetch_lock(sha256, True)
         try:
@@ -366,13 +402,28 @@ class DatasetStore():
         import pandas as pd
         return pd.read_hdf(path, key=group).to_json()
 
+    def _remove_stale_parts(self, names):
+        """ Removes the partial downloads (*.part) that a killed process left behind. """
+        now = time.time()
+        for name in names:
+            if not name.endswith(".part"):
+                continue
+            path = os.path.join(self.cache_dir, name)
+            try:
+                if now - os.stat(path).st_mtime > _STALE_PART_SECONDS:
+                    os.remove(path)
+            except FileNotFoundError:
+                pass
+
     def _trim(self, keep=None):
         """
           Removes the least recently used files while the cache is over its size; never <keep>
           nor a file another thread of this process is fetching or reading.
         """
         try:
-            files = [os.path.join(self.cache_dir, f) for f in os.listdir(self.cache_dir) if f.endswith(".h5")]
+            names = os.listdir(self.cache_dir)
+            self._remove_stale_parts(names)
+            files = [os.path.join(self.cache_dir, f) for f in names if f.endswith(".h5")]
             stats = []
             for f in files:
                 try:
@@ -410,7 +461,8 @@ def refuse_store_pointer(value, what="A dataset value"):
 
 def resolve_store_value(value, dataset_id=None):
     """ The value, or the stored value when it is a datasets store pointer. """
-    if not isinstance(value, str):
+    if not is_store_pointer(value):
+        # Most values: no store (and no lock) is needed to read them.
         return value
     return DatasetStore.get().resolve(value, dataset_id=dataset_id)
 
