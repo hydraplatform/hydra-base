@@ -374,3 +374,122 @@ class TestGetAllUsersFilter:
                 client.get_all_users()
         finally:
             client.user_id = pytest.root_user_id
+
+
+class TestReassignAndDeleteUser:
+    """ Deleting a user hands what they created or own to another user, and leaves nothing pointing at them """
+
+    @staticmethod
+    def _user(client, prefix):
+        return client.testutils.create_user("%s %s" % (prefix, datetime.datetime.now().timestamp()))
+
+    @staticmethod
+    def _project(client, owner, name):
+        """ Add a project while acting as `owner`, then go back to root """
+        client.user_id = owner.id
+        try:
+            return JSONObject(client.add_project(JSONObject(dict(name=name, description="x"))))
+        finally:
+            client.user_id = pytest.root_user_id
+
+    def test_get_users_activity(self, client):
+        user = self._user(client, "activity")
+        rows = {u.id: u for u in client.get_users_activity()}
+        assert user.id in rows
+        assert rows[user.id].username == user.username
+        assert rows[user.id].cr_date is not None
+        assert rows[user.id].last_login is None
+
+    def test_count_resources_created_by_users(self, client):
+        busy, idle = self._user(client, "busy"), self._user(client, "idle")
+        self._project(client, busy, "Counted A")
+        self._project(client, busy, "Counted B")
+
+        counts = {c.user_id: c for c in client.count_resources_created_by_users([busy.id, idle.id])}
+
+        assert (counts[busy.id].projects, counts[busy.id].networks) == (2, 0)
+        assert (counts[idle.id].projects, counts[idle.id].networks) == (0, 0)
+
+    def test_reassign_and_delete_user(self, client):
+        gone, other, heir = self._user(client, "gone"), self._user(client, "other"), self._user(client, "heir")
+        mine = self._project(client, gone, "Mine")
+        theirs = self._project(client, other, "Theirs")
+        client.user_id = gone.id
+        client.share_project(mine.id, [other.username], 'N', 'N')
+        client.user_id = other.id
+        client.share_project(theirs.id, [gone.username], 'N', 'N')
+        client.user_id = pytest.root_user_id
+
+        summary = client.reassign_and_delete_user(gone.id, heir.id)
+
+        assert client.get_user_by_name(gone.username) in (None, {})
+        moved = JSONObject(client.get_project(mine.id))
+        assert moved.created_by == heir.id
+        assert JSONObject(client.get_project(theirs.id)).created_by == other.id        # not theirs to take
+        assert sorted(o.user_id for o in moved.owners) == sorted([heir.id, other.id])  # the share to `other` survives
+        assert gone.id not in [o.user_id for o in JSONObject(client.get_project(theirs.id)).owners]
+        assert summary['tProject.created_by'] == 1
+
+    def test_projects_of_the_same_name_do_not_collide_under_the_new_owner(self, client):
+        a, b, heir = self._user(client, "a"), self._user(client, "b"), self._user(client, "heir")
+        proj_a = self._project(client, a, "Default")
+        proj_b = self._project(client, b, "Default")
+
+        client.reassign_and_delete_user(a.id, heir.id)
+        client.reassign_and_delete_user(b.id, heir.id)
+
+        names = sorted(JSONObject(client.get_project(p.id)).name for p in (proj_a, proj_b))
+        assert names[0] != names[1]
+        assert all(n.startswith("Default") for n in names)
+
+    def test_an_ownership_row_the_new_owner_already_has_is_dropped(self, client):
+        gone, heir = self._user(client, "gone"), self._user(client, "heir")
+        proj = self._project(client, gone, "Shared")
+        client.user_id = gone.id
+        client.share_project(proj.id, [heir.username], 'N', 'N')
+        client.user_id = pytest.root_user_id
+
+        client.reassign_and_delete_user(gone.id, heir.id)
+
+        owners = [o.user_id for o in JSONObject(client.get_project(proj.id)).owners]
+        assert owners == [heir.id]
+
+    @pytest.mark.local_only  # reads the tables directly
+    def test_the_users_roles_are_deleted_not_handed_on(self, client):
+        from hydra_base import db
+        from hydra_base.db.model import RoleUser
+        #Different roles, so a role handed on rather than deleted could not be mistaken for one the heir already has
+        gone = client.testutils.create_user("gone %s" % datetime.datetime.now().timestamp(), role='admin')
+        heir = client.testutils.create_user("heir %s" % datetime.datetime.now().timestamp(), role='developer')
+        heir_roles = db.DBSession.query(RoleUser).filter(RoleUser.user_id == heir.id).count()
+        assert db.DBSession.query(RoleUser).filter(RoleUser.user_id == gone.id).count() == 1
+
+        client.reassign_and_delete_user(gone.id, heir.id)
+
+        assert db.DBSession.query(RoleUser).filter(RoleUser.user_id == gone.id).count() == 0
+        assert db.DBSession.query(RoleUser).filter(RoleUser.user_id == heir.id).count() == heir_roles
+
+    def test_a_user_cannot_hand_their_data_to_themselves(self, client):
+        user = self._user(client, "self")
+        with pytest.raises(HydraError):
+            client.reassign_and_delete_user(user.id, user.id)
+        assert client.get_user_by_name(user.username) not in (None, {})
+
+    def test_an_unknown_user_is_not_found(self, client):
+        heir = self._user(client, "heir")
+        with pytest.raises(HydraError):
+            client.reassign_and_delete_user(99999999, heir.id)
+        with pytest.raises(HydraError):
+            client.reassign_and_delete_user(heir.id, 99999999)
+
+    def test_user_without_permission_is_denied(self, client):
+        victim, heir = self._user(client, "victim"), self._user(client, "heir")
+        no_role = JSONObject(client.add_user(JSONObject(dict(
+            username="NoRoleDeleter %s" % datetime.datetime.now().timestamp(), password="password", display_name="no role"))))
+        client.user_id = no_role.id
+        try:
+            with pytest.raises(HydraError):
+                client.reassign_and_delete_user(victim.id, heir.id)
+        finally:
+            client.user_id = pytest.root_user_id
+        assert client.get_user_by_name(victim.username) not in (None, {})
