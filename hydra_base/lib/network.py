@@ -28,6 +28,7 @@ from . import scenario, rules
 from . import data
 from . import units
 from .objects import JSONObject
+from .storage import resolve_store_values_in
 
 from ..util.permissions import required_perms
 from hydra_base.lib import template, attributes
@@ -2954,7 +2955,7 @@ def get_all_resource_data(
             else:
                 metadata_dict[m.dataset_id] = [m]
 
-    return_data = []
+    ra_dicts = []
     for ra in all_resource_data:
         ra_dict = ra._asdict()
         if ra.hidden == 'Y':
@@ -2970,7 +2971,11 @@ def get_all_resource_data(
             if include_metadata is True:
                 ra_dict['metadata'] = metadata_dict.get(ra.dataset_id, [])
 
-        return_data.append(namedtuple('ResourceData', ra_dict.keys())(**ra_dict))
+        ra_dicts.append(ra_dict)
+
+    # After paging and the hidden check: only the values returned are read from the store.
+    resolve_store_values_in(ra_dicts)
+    return_data = [namedtuple('ResourceData', d.keys())(**d) for d in ra_dicts]
 
     log.info("Returning %s datasets", len(return_data))
 
